@@ -146,7 +146,8 @@ function run(text, { sz = null, bold = false, italic = false, smallCaps = false,
 }
 
 /**
- * Rich inline markup parser supporting **bold**, *italic*, `code` (exclusively for identifiers/files/SQL), ^sup^, ~sub~.
+ * Rich inline markup parser supporting **bold**, *italic*, `code` (exclusively for file paths, code/SQL/API identifiers, and exact model IDs), ^sup^, ~sub~.
+ * Inserts zero-width spaces after / and _ inside long file paths so justified lines never stretch awkwardly.
  */
 function richRuns(text, opts = {}) {
   const { sz = null, bold = false, italic = false, font = null, codeSz = null } = opts;
@@ -162,7 +163,10 @@ function richRuns(text, opts = {}) {
         return run(p.slice(1, -1), { sz, bold, italic: true, font });
       }
       if (p.startsWith("`") && p.endsWith("`")) {
-        const inner = p.slice(1, -1);
+        let inner = p.slice(1, -1);
+        if (inner.length > 22 && (inner.includes("/") || inner.includes("_"))) {
+          inner = inner.replace(/([/_])/g, "$1\u200B");
+        }
         const cSz = codeSz ?? (sz ? Math.max(16, sz - 2) : 17);
         return run(inner, { sz: cSz, bold, italic, font: "Courier New" });
       }
@@ -192,8 +196,14 @@ function heading1(text) {
   return styledPara("1", run(text));
 }
 
-function heading2(text) {
-  return styledPara("2", run(text));
+function heading2(letter, text) {
+  // Explicit italic letter prefix + tab inside authentic style "2", suppressing template broken numId=5 override
+  const content = run(`${letter}.`, { italic: true }) + `<w:r><w:tab/></w:r>` + run(text);
+  return styledPara(
+    "2",
+    content,
+    `<w:numPr><w:numId w:val="0"/></w:numPr><w:tabs><w:tab w:val="left" w:pos="288"/></w:tabs><w:ind w:left="288" w:hanging="288"/>`,
+  );
 }
 
 function heading5(text) {
@@ -231,10 +241,9 @@ function omathRow(omathInnerXml, eqNum) {
   return `<w:tbl><w:tblPr><w:tblW w:w="${COL_WIDTH}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="${mathCellW}"/><w:gridCol w:w="${numCellW}"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="${mathCellW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${mathPara}</w:tc><w:tc><w:tcPr><w:tcW w:w="${numCellW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${numPara}</w:tc></w:tr></w:tbl>`;
 }
 
-function ieeeTable(captionTitle, headers, rows, colWidths, totalWidth = COL_WIDTH, fontSize = 16, spacingBefore = 95) {
-  // Enforce >= 8 pt (sz=16) across all IEEE tables
+function ieeeTable(captionTitle, headers, rows, colWidths, totalWidth = COL_WIDTH, fontSize = 16, spacingBefore = 90) {
   const sz = Math.max(16, fontSize);
-  const cap = styledPara("tablehead", run(captionTitle), `<w:spacing w:before="${spacingBefore}" w:after="45" w:line="190" w:lineRule="auto"/><w:keepNext/>`);
+  const cap = styledPara("tablehead", run(captionTitle), `<w:spacing w:before="${spacingBefore}" w:after="42" w:line="188" w:lineRule="auto"/><w:keepNext/>`);
   const grid = colWidths.map((w) => `<w:gridCol w:w="${w}"/>`).join("");
 
   const renderRow = (cells, isHdr, keepRowNext = false) => {
@@ -248,23 +257,24 @@ function ieeeTable(captionTitle, headers, rows, colWidths, totalWidth = COL_WIDT
         const cellPara = styledPara(
           styleId,
           richRuns(cellText, { sz, bold: isHdr, codeSz: sz }),
-          `<w:jc w:val="left"/><w:spacing w:before="0" w:after="0" w:line="180" w:lineRule="auto"/>${keepRowNext ? "<w:keepNext/>" : ""}`,
+          `<w:jc w:val="left"/><w:spacing w:before="0" w:after="0" w:line="176" w:lineRule="auto"/>${keepRowNext ? "<w:keepNext/>" : ""}`,
         );
-        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${bdr}<w:tcMar><w:top w:w="18" w:type="dxa"/><w:bottom w:w="18" w:type="dxa"/><w:left w:w="28" w:type="dxa"/><w:right w:w="28" w:type="dxa"/></w:tcMar></w:tcPr>${cellPara}</w:tc>`;
+        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${bdr}<w:tcMar><w:top w:w="16" w:type="dxa"/><w:bottom w:w="16" w:type="dxa"/><w:left w:w="26" w:type="dxa"/><w:right w:w="26" w:type="dxa"/></w:tcMar></w:tcPr>${cellPara}</w:tc>`;
       })
       .join("");
     return `<w:tr>${isHdr ? "<w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>" : "<w:trPr><w:cantSplit/></w:trPr>"}${tcs}</w:tr>`;
   };
 
-  const keepTableAtomic = rows.length <= 8;
+  // Keep tables up to 15 rows atomic on a single page so Table III never splits across pages
+  const keepTableAtomic = rows.length <= 15;
   const tblPr = `<w:tblPr><w:tblW w:w="${totalWidth}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:left w:val="none"/><w:right w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>`;
 
-  return `${cap}<w:tbl>${tblPr}<w:tblGrid>${grid}</w:tblGrid>${renderRow(headers, true, keepTableAtomic)}${rows.map((r, rIdx) => renderRow(r, false, keepTableAtomic && rIdx < rows.length - 1)).join("")}</w:tbl>${styledPara("a", "", `<w:spacing w:before="0" w:after="32" w:line="60" w:lineRule="auto"/>`)}`;
+  return `${cap}<w:tbl>${tblPr}<w:tblGrid>${grid}</w:tblGrid>${renderRow(headers, true, keepTableAtomic)}${rows.map((r, rIdx) => renderRow(r, false, keepTableAtomic && rIdx < rows.length - 1)).join("")}</w:tbl>${styledPara("a", "", `<w:spacing w:before="0" w:after="30" w:line="60" w:lineRule="auto"/>`)}`;
 }
 
 function embeddedFigure(rId, docPrId, name, cxEmu, cyEmu, captionText) {
-  const drawingXml = `<w:p><w:pPr><w:pStyle w:val="a"/><w:spacing w:before="50" w:after="20"/><w:jc w:val="center"/><w:keepNext/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${cxEmu}" cy="${cyEmu}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${docPrId}" name="${esc(name)}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${docPrId}" name="${esc(name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cxEmu}" cy="${cyEmu}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
-  const capXml = styledPara("figurecaption", richRuns(captionText, { codeSz: 16 }), `<w:spacing w:before="36" w:after="70" w:line="190" w:lineRule="auto"/>`);
+  const drawingXml = `<w:p><w:pPr><w:pStyle w:val="a"/><w:spacing w:before="45" w:after="18"/><w:jc w:val="center"/><w:keepNext/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${cxEmu}" cy="${cyEmu}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${docPrId}" name="${esc(name)}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${docPrId}" name="${esc(name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cxEmu}" cy="${cyEmu}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+  const capXml = styledPara("figurecaption", richRuns(captionText, { codeSz: 16 }), `<w:spacing w:before="32" w:after="65" w:line="190" w:lineRule="auto"/>`);
   return drawingXml + capXml;
 }
 
@@ -315,9 +325,9 @@ docBody += `<w:tbl><w:tblPr><w:tblW w:w="${FULL_WIDTH}" w:type="dxa"/><w:tblLayo
 
 docBody += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20"/><w:sectPr><w:headerReference w:type="first" r:id="rId7"/>${templatePageMargins}<w:cols w:space="720"/><w:titlePg/><w:docGrid w:linePitch="360"/></w:sectPr></w:pPr></w:p>`;
 
-// Abstract (150-250 words, plain prose, NO math/symbols, NO synthetic SNR claim as headline result)
+// Abstract (150-250 words, plain prose, NO math/symbols, all acronyms spelled out)
 const abstractBody =
-  "Multilingual engineering students frequently miss spoken derivations while taking notes in English lectures and reasoning in Kazakh or Russian, raising whether client-side browser audio preprocessing improves modern speech recognition. We present L-easy, an open-source progressive web application that disables default browser echo cancellation, noise suppression, and automatic gain control, logs uncalibrated digital loudness and dynamic range, toggles a 120 Hz Butterworth high-pass filter, and synthesizes structured trilingual study materials via schema-locked Gemini Flash APIs and PostgreSQL Row-Level Security. In an oracle-free fixed-temperature benchmark across ten disjoint English, Russian, and Kazakh tracks, 120 Hz filtering yielded no statistically significant word error rate reduction for Gemini 3.5 Flash Lite (exact Wilcoxon p equals 0.38), Whisper Large-v3-Turbo (p equals 0.08), Whisper Base (p equals 1.00), or a Kazakh KSC2-tuned Whisper Small model (p equals 0.25). Raw Kazakh errors ranked 23.9 percent for Gemini, 35.6 percent for KSC2 Whisper Small, and 51.9 percent for Whisper Large-v3-Turbo. In a six-take browser ablation, disabling WebRTC processing with 120 Hz filtering matched or improved Gemini accuracy across all three languages while WebRTC processing aided local Whisper on Russian and Kazakh. Pilot human evaluation scored six trilingual summaries 4.96 out of 5, and twelve audited consenting testers scored 70.6 on the System Usability Scale (95 percent CI 60.5 to 80.8, p equals 0.58 versus 68.0). Source code: https://github.com/fixlinesh/audio-notes (tag v1.0-ieee2027).";
+  "Multilingual engineering students frequently miss spoken derivations while taking notes in English lectures and reasoning in Kazakh or Russian, raising whether client-side browser audio preprocessing improves modern speech recognition. We present L-easy, an open-source progressive web application that disables default browser echo cancellation, noise suppression, and automatic gain control, logs uncalibrated digital loudness and dynamic range, toggles a 120 Hz Butterworth high-pass filter, and synthesizes structured trilingual study materials via schema-locked Gemini Flash APIs and PostgreSQL Row-Level Security. In an oracle-free fixed-temperature benchmark across ten disjoint English, Russian, and Kazakh tracks, 120 Hz filtering yielded no statistically significant word error rate reduction for Gemini 3.5 Flash Lite (exact Wilcoxon p equals 0.38), Whisper Large-v3-Turbo (p equals 0.08), Whisper Base (p equals 1.00), or a Kazakh Speech Corpus 2 tuned Whisper Small model (p equals 0.25). Raw Kazakh errors ranked 23.9 percent for Gemini, 35.6 percent for the Kazakh-tuned Whisper Small model, and 51.9 percent for Whisper Large-v3-Turbo. In a six-take Web Real-Time Communication (WebRTC) browser ablation, disabling WebRTC processing with 120 Hz filtering matched or improved Gemini accuracy across all three languages while WebRTC processing aided local Whisper on Russian and Kazakh. Pilot human evaluation scored six trilingual summaries 4.96 out of 5, and twelve audited consenting testers scored 70.6 on the System Usability Scale (95 percent confidence interval 60.5 to 80.8, p equals 0.58 versus 68.0). Code: https://github.com/fixlinesh/audio-notes (tag v1.0-ieee2027).";
 
 const abstractWordCount = abstractBody.trim().split(/\s+/).length;
 if (abstractWordCount < 150 || abstractWordCount > 250) {
@@ -338,10 +348,10 @@ docBody += styledPara(
 // I. INTRODUCTION
 docBody += heading1("Introduction");
 docBody += bodyP(
-  "University engineering lectures impose concurrent auditory listening, conceptual integration, and written note-taking demands that strain working memory [1], while spoken lecture rates of 135–160 words per minute outpace longhand writing [2]. At Astana IT University (AITU), courses are delivered in English while undergraduates conceptualize across Kazakh and Russian.",
+  "University engineering lectures impose concurrent auditory listening, conceptual integration, and written note-taking demands that strain working memory [1], while spoken lecture rates of 135–160 words per minute outpace longhand writing [2]. At Astana IT University (AITU), courses are delivered in English (EN) while undergraduates conceptualize across Kazakh (KZ) and Russian (RU).",
 );
 docBody += bodyP(
-  "To ground design requirements in auditable data, we administered an anonymous Google Forms survey on 23 November 2026 featuring mandatory informed consent and an adult age gate (`benchmarks/survey_responses_verified.csv`). Of 15 timestamped submissions, 2 under-18 entries were automatically screened out, yielding *N* = 13 valid consenting adults aged 18–19 (mean 18.3 ± 0.5 years; 9 first-year and 4 second-year students across Computer Science, Software Engineering, and Data Science). **Table I** reports full response distributions: 84.6% (11/13) fall behind in English lectures at least sometimes, 100.0% (13/13) never or rarely re-listen to 50-minute raw audio, 69.2% (9/13) face trilingual Science, Technology, Engineering, and Mathematics (STEM) terminology gaps, and 92.3% (12/13) expressed interest in a tool described as combining recording, trilingual notes, quizzes, and an AI tutor (though that item framed the target solution and *N* = 13 is a small pilot sample).",
+  "To ground design requirements in auditable data, we administered an anonymous Google Forms survey on 23 November 2026 featuring mandatory informed consent and an adult age gate (`benchmarks/survey_responses_verified.csv`). Of 15 timestamped submissions, 2 under-18 entries were automatically screened out, yielding *N* = 13 valid consenting adults aged 18–19 (mean 18.3 ± 0.5 years; 9 first-year and 4 second-year students across Computer Science, Software Engineering, and Data Science). **Table I** reports full response distributions: 84.6% (11/13) fall behind in English lectures at least sometimes, 100.0% (13/13) never or rarely re-listen to 50-minute raw audio, 69.2% (9/13) face trilingual Science, Technology, Engineering, and Mathematics (STEM) terminology gaps, and 92.3% (12/13) expressed interest in a tool described as combining recording, trilingual notes, quizzes, and an Artificial Intelligence (AI) tutor (though that item framed the target solution and *N* = 13 is a small pilot sample).",
 );
 
 docBody += ieeeTable(
@@ -360,46 +370,46 @@ docBody += ieeeTable(
 );
 
 docBody += bodyP(
-  "We design and evaluate **L-easy**, an open-source Progressive Web Application (PWA) for trilingual lecture capture (`https://github.com/fixlinesh/audio-notes`, tag `v1.0-ieee2027`), addressing three explicit research questions: (**RQ1**) Does a client-side 120 Hz Butterworth high-pass filter (HPF) significantly reduce Automatic Speech Recognition (ASR) Word Error Rate (WER) across English, Russian, and Kazakh audio? (**RQ2**) How does disabling browser WebRTC Digital Signal Processing (DSP)—specifically Echo Cancellation (EC), Noise Suppression (NS), and Automatic Gain Control (AGC)—affect acoustic floor levels and recognition accuracy compared with default browser capture? (**RQ3**) How do cloud and local Kazakh-adapted ASR baselines compare, and what quality and usability bounds emerge in pilot trilingual synthesis and cross-device testing?",
+  "We design and evaluate **L-easy**, an open-source Progressive Web Application (PWA) for trilingual lecture capture (public repository `fixlinesh/audio-notes`, release tag v1.0-ieee2027), addressing three explicit research questions: (**RQ1**) Does a client-side 120 Hz Butterworth high-pass filter (HPF) significantly reduce Automatic Speech Recognition (ASR) Word Error Rate (WER) across English, Russian, and Kazakh audio? (**RQ2**) How does disabling browser Web Real-Time Communication (WebRTC) Digital Signal Processing (DSP)—specifically Echo Cancellation (EC), Noise Suppression (NS), and Automatic Gain Control (AGC)—affect acoustic floor levels and recognition accuracy compared with default browser capture? (**RQ3**) How do cloud and local Kazakh-adapted ASR baselines compare, and what quality and usability bounds emerge in pilot trilingual synthesis and cross-device testing?",
 );
 
 // II. RELATED WORK
 docBody += heading1("Related Work");
-docBody += heading2("Speech Recognition, Classroom Acoustics, and Lecture Captioning");
+docBody += heading2("A", "Speech Recognition, Classroom Acoustics, and Lecture Captioning");
 docBody += bodyP(
-  "Classical noise suppression began with spectral subtraction [3] and minimum mean-square error spectral amplitude estimation [4]. Neural ASR advanced through Listen, Attend and Spell [5], Deep Speech 2 [6], wav2vec 2.0 [7], and Whisper [8]. For Kazakh, the ISSAI Kazakh Speech Corpus (KSC) [9] and industrial-scale KSC2 corpus [10] established open acoustic benchmarks alongside multilingual Google FLEURS [11]. In classrooms, ANSI/ASA S12.60 [12] sets a 35 dBA unoccupied background limit, while Bradley and Sato [13] and Shield and Dockrell [14] show that Heating, Ventilation, and Air Conditioning (HVAC) noise and reverberation degrade intelligibility. In educational deployment, Ranchal et al. [15] and Shadiev et al. [16] showed that live lecture transcription and captions aid comprehension and non-native learners, motivating integrated capture-to-study workflows.",
+  "Classical noise suppression began with spectral subtraction [3] and minimum mean-square error spectral amplitude estimation [4]. Neural ASR advanced through Listen, Attend and Spell [5], Deep Speech 2 [6], wav2vec 2.0 [7], and Whisper [8]. For Kazakh, the Institute of Smart Systems and Artificial Intelligence (ISSAI) Kazakh Speech Corpus (KSC) [9] and industrial-scale KSC2 corpus [10] established open acoustic benchmarks alongside multilingual Google FLEURS [11]. In classrooms, ANSI/ASA S12.60 [12] sets a 35 A-weighted decibels (dBA) unoccupied background limit, while Bradley and Sato [13] and Shield and Dockrell [14] show that Heating, Ventilation, and Air Conditioning (HVAC) noise and reverberation degrade intelligibility. In educational deployment, Ranchal et al. [15] and Shadiev et al. [16] showed that live lecture transcription and captions aid comprehension and non-native learners, motivating integrated capture-to-study workflows.",
 );
 
-docBody += heading2("Spoken Document Summarization and Question Generation");
+docBody += heading2("B", "Spoken Document Summarization and Question Generation");
 docBody += bodyP(
   "Transformer self-attention [17] and bidirectional encoders [18] underpin modern summarization, extended to spoken meetings via MeetingBank [19] and the human evaluation framework of Kroll and Kraus [20]. Retrieval practice improves retention [21], whereas reviews of Automatic Question Generation (AQG) by Kurdi et al. [22] and Lu and Lu [23] note the absence of accepted automatic quality metrics, and educational chatbot reviews by Labadze et al. [24] and Kuhail et al. [25] warn against hallucination.",
 );
 
-docBody += heading2("Usability Benchmarks and Platform Comparison");
+docBody += heading2("C", "Usability Benchmarks and Platform Comparison");
 docBody += bodyP(
-  "Interface design follows Nielsen's heuristics [26] and WCAG 2.1 [27], evaluated with the System Usability Scale (SUS) [28], where large-sample benchmarks by Bangor et al. [29] and Sauro [30] place the mean usability threshold at 68.0. As shown in **Table II** (verified December 2026), commercial platforms such as Soniox App [31], Deepgram Nova-3 [32], and AssemblyAI [33] now support Kazakh transcription, whereas L-easy uniquely pairs open-source browser DSP control with trilingual study generation.",
+  "Interface design follows Nielsen's heuristics [26] and Web Content Accessibility Guidelines (WCAG) 2.1 [27], evaluated with the System Usability Scale (SUS) [28], where large-sample benchmarks by Bangor et al. [29] and Sauro [30] place the mean usability threshold at 68.0. As shown in **Table II** (verified December 2026), commercial platforms including Notta.ai, Soniox App [31], Deepgram Nova-3 [32], and AssemblyAI [33] already support Kazakh transcription, whereas L-easy uniquely pairs open-source browser DSP control with trilingual study generation.",
 );
 
 docBody += ieeeTable(
   "Comparison of Lecture and Kazakh Speech Platforms (Verified Dec 2026)",
   ["Platform", "Kazakh ASR", "Browser DSP", "Study Output"],
   [
-    ["Otter.ai", "No", "No", "EN notes & transcript"],
-    ["Notta.ai", "No", "No", "Transcript export"],
+    ["Otter.ai", "No (31 langs)", "No", "Notes & transcript"],
+    ["Notta.ai", "Yes (50+ langs)", "No", "Notes & export"],
     ["Soniox App [31]", "Yes (live)", "No", "Notes & summary"],
     ["Deepgram Nova-3 [32]", "Yes (Sep 2026)", "API only", "Raw transcript API"],
     ["AssemblyAI [33]", "Yes", "API only", "Raw transcript API"],
-    ["Knowt", "Limited", "No", "Flashcards & quiz"],
+    ["Knowt", "Manual/text only", "No", "Flashcards & quiz"],
     ["**L-easy (Ours)**", "**Yes (EN/RU/KZ)**", "**Toggle HPF/DSP**", "**Notes, Quiz, Tutor**"],
   ],
-  [1240, 1020, 1060, 1330],
+  [1240, 1080, 1000, 1330],
   COL_WIDTH,
   16,
 );
 
 // III. SYSTEM ARCHITECTURE AND SIGNAL PROCESSING
 docBody += heading1("System Architecture and Signal Processing");
-docBody += heading2("Four-Tier Edge and Cloud Pipeline");
+docBody += heading2("A", "Four-Tier Edge and Cloud Pipeline");
 docBody += bodyP(
   "L-easy separates browser capture, serverless authentication, structured generation, and tenant storage across four tiers (**Fig. 1**).",
 );
@@ -414,10 +424,10 @@ docBody += embeddedFigure(
 );
 
 docBody += bodyP(
-  "Tier 1 (React 19, TypeScript, Vite 8 PWA) captures microphone streams or parses local PDFs via lazy-loaded `pdfjs-dist`. Tier 2 routes audio and text over HTTPS through stateless Vercel functions (`/api/transcribe`, `/api/summarize`, `/api/study`, `/api/chat`) enforcing Supabase JSON Web Token (JWT) validation and server-side API key isolation across Google Gemini 3.5 Flash, 3.5 Flash Lite, and 3.8 Flash. Tier 3 enforces strict `responseSchema` JSON contracts for synchronized English, Russian, and Kazakh summaries, glossaries, Fisher-Yates 8-item quizzes, flashcards, and a transcript-grounded tutor. Tier 4 persists user data in Supabase PostgreSQL 15.",
+  "Tier 1 (React 19, TypeScript, Vite 8 PWA) captures microphone streams or parses local PDFs via lazy-loaded `pdfjs-dist`. Tier 2 routes audio and text over HTTPS through stateless Vercel functions (`/api/transcribe`, `/api/summarize`, `/api/study`, `/api/chat`) enforcing Supabase JSON Web Token (JWT) validation and server-side API key isolation across Google Gemini 3.5 Flash, `gemini-3.5-flash-lite` [34], and Gemini 3.8 Flash. Tier 3 enforces strict `responseSchema` JSON contracts for synchronized English, Russian, and Kazakh summaries, glossaries, Fisher-Yates 8-item quizzes, flashcards, and a transcript-grounded tutor. Tier 4 persists user data in Supabase PostgreSQL 15.",
 );
 
-docBody += heading2("Uncalibrated Browser Telemetry and High-Pass Filtering");
+docBody += heading2("B", "Uncalibrated Browser Telemetry and High-Pass Filtering");
 docBody += bodyP(
   "Because uncalibrated mobile microphones lack physical decibel Sound Pressure Level (dB SPL) reference, `Recording.tsx` requests `echoCancellation`, `noiseSuppression`, and `autoGainControl` set to `false` and computes digital Root Mean Square (RMS) loudness in decibels relative to full scale (dBFS):",
 );
@@ -447,7 +457,7 @@ const eq2Xml =
 docBody += omathRow(eq2Xml, 2);
 
 docBody += bodyP(
-  "where *P*~10~ and *P*~90~ are the 10th- and 90th-percentile frame powers. Note that any low-cut filter mechanically raises *DR*~90/10~ when sub-cutoff rumble dominates *P*~10~. When toggled on, a second-order Butterworth `BiquadFilterNode` applies the RBJ Audio EQ Cookbook transfer function [34]:",
+  "where *P*~10~ and *P*~90~ are the 10th- and 90th-percentile frame powers. Note that any low-cut filter mechanically raises *DR*~90/10~ when sub-cutoff rumble dominates *P*~10~. When toggled on, a second-order Butterworth `BiquadFilterNode` applies the RBJ Audio EQ Cookbook transfer function [35]:",
   { noFirstIndent: true },
 );
 
@@ -480,7 +490,7 @@ docBody += bodyP(
 // IV. RELATIONAL DATA MODEL, SECURITY, AND ETHICS
 docBody += heading1("Relational Data Model, Security, and Ethics");
 docBody += bodyP(
-  "Artifacts and logs persist in six normalized PostgreSQL 15 tables (**Fig. 2**) with `ON DELETE CASCADE` cleanup and database-engine Row-Level Security (RLS) (`ENABLE ROW LEVEL SECURITY` with scalar `USING ((select auth.uid()) = user_id)` policies [35]). Audio files sit in a private bucket accessed via 1-hour signed URLs, while prompts isolate transcripts inside `<transcript>` tags to mitigate prompt injection [36].",
+  "Artifacts and logs persist in six normalized PostgreSQL 15 tables (**Fig. 2**) with `ON DELETE CASCADE` cleanup and database-engine Row-Level Security (RLS) (`ENABLE ROW LEVEL SECURITY` with scalar `USING ((select auth.uid()) = user_id)` policies [36]). Audio files sit in a private bucket accessed via 1-hour signed URLs, while prompts isolate transcripts inside `<transcript>` tags to mitigate prompt injection [37].",
 );
 
 docBody += embeddedFigure(
@@ -498,9 +508,9 @@ docBody += bodyP(
 
 // V. EXPERIMENTAL EVALUATION
 docBody += heading1("Experimental Evaluation");
-docBody += heading2("Paired High-Pass Filtering and Multilingual Recognition Benchmark");
+docBody += heading2("A", "Paired High-Pass Filtering and Multilingual Recognition Benchmark");
 docBody += bodyP(
-  "On 11 December 2026, `scripts/wer_benchmark.mjs` evaluated Raw versus 120 Hz HPF pairs derived from identical 48 kHz mono WAV tracks using an **oracle-free protocol**: fixed `temperature = 0.20`, no reference word counts, no length-based retries, deterministic silence-snapped windowing solely for tracks exceeding 90 s (≈55 s target windows, identical across Raw and HPF), pinned `gemini-3.5-flash-lite` (released 21 Jul 2026; 5 runs/condition), and explicit language decoding on local `Whisper Large-v3-Turbo` (809M), `Whisper Base` (74M) [8], and KSC2-tuned `Jazira1992/kk-whisper-small` (ONNX `q8`) [10], scored by normalized Levenshtein WER:",
+  "On 11 December 2026, `scripts/wer_benchmark.mjs` evaluated Raw versus 120 Hz HPF pairs derived from identical 48 kHz mono WAV tracks using an **oracle-free protocol**: fixed temperature T = 0.20, no reference word counts, no length-based retries, deterministic silence-snapped windowing solely for tracks exceeding 90 s (≈55 s target windows, identical across Raw and HPF), pinned `gemini-3.5-flash-lite` (released 21 Jul 2026; 5 runs/condition) [34], and explicit language decoding on local Whisper Large-v3-Turbo (809M), Whisper Base (74M) [8], and KSC2-tuned `Jazira1992/kk-whisper-small` (244M, Open Neural Network Exchange [ONNX] q8) [38], scored by normalized Levenshtein WER:",
 );
 
 const eq4Xml =
@@ -513,12 +523,12 @@ const eq4Xml =
 docBody += omathRow(eq4Xml, 4);
 
 docBody += bodyP(
-  "where *S*, *D*, and *I* denote substitutions, deletions, and insertions across *N*~ref~ reference words. To eliminate pseudo-replication, we assembled ten genuinely independent source tracks (**Table III**): four real English student presentations (`EN-1` to `EN-4`, 89–152 s, manually verified against presenter scripts without ASR drafts), plus **30 completely disjoint Google FLEURS [11] test utterances per language**, partitioned into three non-overlapping 10-utterance tracks (`RU-1..3` and `KZ-1..3`, 0.18 s −62 dBFS comfort dither) with deterministic `seed = 20270224` adding 50–112 Hz tones and sub-115 Hz pink noise targeting Moderate (≈15.0 dB) and Noisy (≈7.5 dB) zones.",
+  "where *S*, *D*, and *I* denote substitutions, deletions, and insertions across *N*~ref~ reference words. To eliminate pseudo-replication, we assembled ten genuinely independent source tracks (**Table III**): four real English student presentations (EN-1 to EN-4, 89–152 s, manually verified against presenter scripts without ASR drafts), plus **30 completely disjoint Google FLEURS [11] test utterances per language**, partitioned into three non-overlapping 10-utterance tracks (RU-1 to RU-3 and KZ-1 to KZ-3, 0.18 s −62 dBFS comfort dither) with deterministic seed 20270224 adding 50–112 Hz tones and sub-115 Hz pink noise targeting Moderate (≈15.0 dB) and Noisy (≈7.5 dB) zones.",
   { noFirstIndent: true },
 );
 
 docBody += bodyP(
-  "**Table III** shows that 120 Hz HPF raised *DR*~90/10~ by +4.9 to +5.2 dB on synthetic low-frequency noise by construction while shifting real English tracks minimally (−0.29 to +0.52 dB). Exact two-sided Wilcoxon signed-rank tests (zeros excluded) confirmed **no statistically significant HPF WER benefit on any engine**: Gemini *W* = 11, *p* = 0.38 (3 improved, 5 worsened, 2 tied; word errors *W* = 12, *p* = 0.46; sign *p* = 0.73), `Whisper Large-v3-Turbo` *W* = 5, *p* = 0.08 (2 improved, 6 worsened, 2 tied), `Whisper Base` *W* = 27, *p* = 1.00, and `kk-whisper-small` (*N* = 3) *W* = 0, *p* = 0.25 (0 improved, 3 worsened). On raw Kazakh audio, Gemini averaged 23.92% WER (monotonically degrading 10.84% → 19.72% → 41.19% with noise) versus 35.55% for KSC2-tuned `kk-whisper-small` and 51.88% for `Whisper Large-v3-Turbo`, demonstrating strong domain-adaptation gains on Kazakh despite `kk-whisper-small` degrading to 82.70% under HPF on `KZ-3`.",
+  "**Table III** shows that 120 Hz HPF raised *DR*~90/10~ by +4.93 to +5.18 dB on synthetic low-frequency noise by construction (and +1.28 to +2.20 dB on quiet FLEURS tracks due to native sub-120 Hz pause hum) while shifting real English tracks minimally (−0.29 to +0.52 dB). Exact two-sided Wilcoxon signed-rank tests (zeros excluded) confirmed **no statistically significant HPF WER benefit on any engine**: Gemini *W* = 11, *p* = 0.38 (3 improved, 5 worsened, 2 tied; word errors *W* = 12, *p* = 0.46; sign *p* = 0.73), Whisper Large-v3-Turbo *W* = 5, *p* = 0.08 (2 improved, 6 worsened, 2 tied), Whisper Base *W* = 27, *p* = 1.00, and kk-whisper-small (*N* = 3) *W* = 0, *p* = 0.25 (0 improved, 3 worsened). On raw Kazakh audio, Gemini averaged 23.92% WER (monotonically degrading 10.84% → 19.72% → 41.19% with noise) versus 35.55% for KSC2-tuned kk-whisper-small and 51.88% for Whisper Large-v3-Turbo, demonstrating strong domain-adaptation gains despite kk-whisper-small degrading to 82.70% under HPF on KZ-3.",
 );
 
 // Continuous break into full-width Table III
@@ -556,35 +566,35 @@ docBody += ieeeTable(
   16,
 );
 
-const oneColWidePr = `<w:type w:val="continuous"/>${templatePageMargins}<w:cols w:space="720"/><w:docGrid w:linePitch="360"/>`;
-docBody += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20"/><w:sectPr>${oneColWidePr}</w:sectPr></w:pPr></w:p>`;
-
-docBody += heading2("Controlled Browser Acoustic Preprocessing Ablation");
-docBody += bodyP(
-  "To test **RQ2** directly inside Chrome (`public/webrtc_ablation.html`, `benchmarks/webrtc_session_meta.json`), one speaker read counterbalanced EN, RU, and KZ scripts (30.7–40.3 s, 48 kHz WAV) under verified `track.getSettings()` (`EC=NS=AGC=true` vs. `false`, plus offline 120 Hz HPF). **Table IV** shows that `WebRTC ON` suppressed room noise floors by 6.1–11.7 dB (to −48.7…−53.8 dBFS vs. −42.2…−43.6 dBFS raw). Crucially, L-easy's `WebRTC OFF + HPF` mode matched or outperformed `WebRTC ON` on Gemini across all three languages (4.81% vs. 6.83% EN; 7.94% vs. 8.53% RU; 6.91% vs. 6.91% KZ), whereas `WebRTC ON` aided local Whisper models on Russian (8.82% vs. 14.71%) and Kazakh (45.45% vs. 54.55% Large-v3T; 38.18% vs. 43.64% `kk-small`).",
-);
-
 docBody += ieeeTable(
-  "Live Browser WebRTC ON vs. OFF + 120 Hz HPF Ablation (48 kHz WAV)",
-  ["Clip (Words)", "Floor ON/OFF", "Gem ON / OFF / +HPF", "W-L ON/OFF", "KSC2 ON/OFF"],
+  "Live Browser WebRTC ON vs. OFF + 120 Hz HPF Ablation (Single-Speaker Pilot, 48 kHz WAV)",
+  ["Clip (Words)", "Floor ON/OFF (dBFS)", "DR ON/OFF (dB)", "Gemini ON / OFF / +HPF (%)", "Whisper-L ON / OFF / +HPF (%)", "KSC2-kk ON / OFF / +HPF (%)"],
   [
-    ["EN (79w)", "-48.7 / -42.6", "6.83 / 5.06 / **4.81%**", "12.66 / 10.13", "—"],
-    ["RU (68w)", "-51.4 / -43.6", "8.53 / 11.17 / **7.94%**", "8.82 / 14.71", "—"],
-    ["KZ (55w)", "-53.8 / -42.2", "6.91 / 10.91 / **6.91%**", "45.45 / 54.55", "38.18 / 43.64"],
+    ["WB-EN (79w)", "-48.7 / -42.6", "28.1 / 13.3", "6.83 / 5.06 / **4.81**", "12.66 / 10.13 / 10.13", "—"],
+    ["WB-RU (68w)", "-51.4 / -43.6", "31.1 / 16.3", "8.53 / 11.17 / **7.94**", "8.82 / 14.71 / 14.71", "—"],
+    ["WB-KZ (55w)", "-53.8 / -42.2", "33.2 / 14.8", "6.91 / 10.91 / **6.91**", "45.45 / 54.55 / 54.55", "38.18 / 43.64 / 45.45"],
   ],
-  [850, 940, 1270, 810, 780],
-  COL_WIDTH,
+  [1240, 1400, 1240, 2020, 1920, 1821],
+  FULL_WIDTH,
   16,
 );
 
-docBody += heading2("Pilot Human Evaluation of Trilingual Study Synthesis");
+const oneColWidePr = `<w:type w:val="continuous"/>${templatePageMargins}<w:cols w:space="720"/><w:docGrid w:linePitch="360"/>`;
+docBody += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20"/><w:sectPr>${oneColWidePr}</w:sectPr></w:pPr></w:p>`;
+
+docBody += heading2("B", "Controlled Browser Acoustic Preprocessing Ablation");
 docBody += bodyP(
-  "Adapting Kroll and Kraus [20], two co-authors independently rated six real `gemini-3.5-flash` (`T = 0.20`) study outputs (`benchmarks/synthesis_eval_outputs.json`, spanning EN, RU, and KZ summaries/glossaries) on 1–5 Likert scales across four criteria (48 ratings total; `benchmarks/synthesis_eval_stats.json`). Mean quality scored **4.96 ± 0.20** (Factual Accuracy 5.00 ± 0.00, Completeness 4.92 ± 0.29, Hallucination-Free 5.00 ± 0.00, Language Quality 4.92 ± 0.29; EN 4.88, RU 5.00, KZ 4.96) with 83.3%–100% exact agreement (95.8% pooled) and 100% within-1 agreement; chance-corrected Krippendorff's α~ord~ = −0.022 reflects ceiling-effect variance collapse, and non-blinded co-author rating remains a pilot limitation.",
+  "To test **RQ2** inside Chrome (`public/webrtc_ablation.html`, `benchmarks/webrtc_session_meta.json`), one speaker read counterbalanced author-written technical passages (`benchmarks/webrtc_scripts.json`, 30.7–40.3 s, 55–79 words, take orders ON→OFF, OFF→ON, ON→OFF) under verified `track.getSettings()` (EC/NS/AGC all true vs. false, plus offline 120 Hz HPF). **Table IV** shows that WebRTC ON suppressed room noise floors by 6.1–11.7 dB (to −48.7…−53.8 dBFS vs. −42.2…−43.6 dBFS raw). Crucially, L-easy's WebRTC OFF + HPF mode matched or outperformed WebRTC ON on Gemini across all three languages (4.81% vs. 6.83% EN; 7.94% vs. 8.53% RU; 6.91% vs. 6.91% KZ), whereas WebRTC ON aided local Whisper on Russian (8.82% vs. 14.71%) and Kazakh (45.45% vs. 54.55% Large-v3-Turbo; 38.18% vs. 43.64% kk-whisper-small, which degraded slightly to 45.45% with HPF).",
 );
 
-docBody += heading2("Audited Cross-Device Usability Evaluation");
+docBody += heading2("C", "Pilot Human Evaluation of Trilingual Study Synthesis");
 docBody += bodyP(
-  "Twelve consenting adults aged 18–19 (1 excluded device test) evaluated the guest prototype across four device classes (**Table V**), with 4/12 (33.3%) completing all five workflow steps and 8/12 (66.7%) completing partial exploration. Mean Brooke SUS [28] was **70.6 ± 16.0** (95% CI [60.5, 80.8]; range 47.5–100.0; 72.5 ± 15.3 excluding one all-5s straight-lined iPad score of 50.0). A one-sample *t*-test against the 68.0 benchmark [29], [30] gives *t*(11) = 0.57, *p* = 0.58—indicating usability is **statistically indistinguishable from 68.0**—alongside 4.17 ± 0.72 satisfaction and 12/12 classmate recommendation.",
+  "Adapting Kroll and Kraus [20], two co-authors independently rated six real `gemini-3.5-flash` (T = 0.20) study outputs (`benchmarks/synthesis_eval_outputs.json`: 1 EN, 2 RU, and 3 KZ summaries/glossaries) on 1–5 Likert scales across four criteria (48 ratings; `benchmarks/synthesis_eval_stats.json`). Mean quality scored **4.96 ± 0.20** (Factual Accuracy 5.00 ± 0.00, Completeness 4.92 ± 0.29, Hallucination-Free 5.00 ± 0.00, Language Quality 4.92 ± 0.29; EN 4.88, RU 5.00, KZ 4.96) with 83.3%–100% exact agreement (95.8% pooled) and 100% within-1 agreement; chance-corrected Krippendorff's α~ord~ = −0.022 reflects ceiling-effect variance collapse, and quizzes and AI tutor dialogues were not externally evaluated in this pilot.",
+);
+
+docBody += heading2("D", "Audited Cross-Device Usability Evaluation");
+docBody += bodyP(
+  "Twelve consenting adults aged 18–19 (1 of 13 adult respondents skipped device testing via the form's branch gate) evaluated the guest prototype across four device classes (**Table V**), with 4/12 (33.3%) completing all five workflow steps and 8/12 (66.7%) completing partial exploration. Mean Brooke SUS [28] was **70.6 ± 16.0** (95% confidence interval [CI] [60.5, 80.8]; range 47.5–100.0; 72.5 ± 15.3 excluding one all-5s straight-lined iPad score of 50.0). A one-sample *t*-test against the 68.0 benchmark [29], [30] gives *t*(11) = 0.57, *p* = 0.58—indicating usability is **statistically indistinguishable from 68.0**—alongside 4.17 ± 0.72 satisfaction and 12/12 classmate recommendation.",
 );
 
 docBody += ieeeTable(
@@ -605,10 +615,10 @@ docBody += ieeeTable(
 // VI. DISCUSSION AND LIMITATIONS
 docBody += heading1("Discussion and Limitations");
 docBody += bodyP(
-  "Returning to our research questions: (**RQ1**) A 120 Hz Butterworth HPF produced no statistically significant WER improvement across Gemini or Whisper models (*p* = 0.08–1.00), consistent with low-frequency robustness in modern neural ASR, though it preserves user-toggleable rumble attenuation. (**RQ2**) Disabling WebRTC DSP with 120 Hz HPF preserved raw acoustics and matched or improved Gemini WER, whereas browser NS/AGC helped local Whisper models on Russian and Kazakh. (**RQ3**) Gemini led on Kazakh (23.92% vs. 51.88% `Whisper Large-v3-Turbo`), while KSC2 fine-tuning closed much of the gap (35.55% `kk-whisper-small`, tying Gemini on raw `KZ-3`).",
+  "Returning to our research questions: (**RQ1**) A 120 Hz Butterworth HPF produced no statistically significant WER improvement across Gemini or Whisper models (*p* = 0.08–1.00), consistent with low-frequency robustness in modern neural ASR, though it preserves user-toggleable rumble attenuation. (**RQ2**) Disabling WebRTC DSP with 120 Hz HPF preserved raw acoustics and matched or improved Gemini WER, whereas browser NS/AGC helped local Whisper models on Russian and Kazakh. (**RQ3**) Gemini led on Kazakh (23.92% vs. 51.88% Whisper Large-v3-Turbo), while KSC2 fine-tuning closed much of the gap (35.55% kk-whisper-small, tying Gemini on raw KZ-3).",
 );
 docBody += bodyP(
-  "Key limitations include: small sample sizes (*N* = 10 benchmark tracks, *N* = 6 WebRTC takes, *N* = 13 needs survey, *N* = 12 classmate SUS with 8/12 partial unmoderated completion), non-blinded co-author synthesis raters with ceiling-effect α~ord~, smartphone `.m4a` capture on `EN-1..4` versus live browser streams on `WB-EN/RU/KZ`, potential foundation-model pretraining overlap on public FLEURS [11], and closed API versioning mitigated by pinned model IDs (`gemini-3.5-flash-lite`, `gemini-3.5-flash`) and explicit experiment dates (11 Dec 2026).",
+  "Key limitations include: small sample sizes (*N* = 10 benchmark tracks, *N* = 6 single-speaker WebRTC takes, *N* = 13 needs survey, *N* = 12 classmate SUS with 8/12 partial unmoderated completion), non-blinded co-author synthesis raters with ceiling-effect α~ord~ (and unrated quizzes/tutor), smartphone M4A capture on EN-1 to EN-4 versus live browser streams on WB-EN/RU/KZ, potential foundation-model pretraining overlap on public FLEURS [11], and closed API versioning mitigated by pinned model IDs (`gemini-3.5-flash-lite`, `gemini-3.5-flash`) and explicit experiment dates (11 Dec 2026).",
 );
 
 // VII. CONCLUSION
@@ -623,7 +633,7 @@ docBody += bodyP(
   "The authors thank Astana IT University participants for anonymous survey feedback and presentation scripts. Large language model assistance was used solely for language polishing, TypeScript refactoring checks, and table formatting; all experimental designs, scripts, statistical tests, and manual script-verified transcripts were authored and audited directly by the authors.",
 );
 
-// REFERENCES (strictly ordered [1]..[36] by first text appearance)
+// REFERENCES (strictly ordered [1]..[38] by first text appearance)
 docBody += heading5("References");
 
 const refs = [
@@ -642,7 +652,7 @@ const refs = [
   'J. S. Bradley and H. Sato, "The intelligibility of speech in elementary school classrooms," *J. Acoust. Soc. Am.*, vol. 123, no. 4, pp. 2078–2086, Apr. 2008, doi: 10.1121/1.2839189.',
   'B. M. Shield and J. E. Dockrell, "The effects of environmental and classroom noise on the academic attainments of primary school children," *J. Acoust. Soc. Am.*, vol. 123, no. 1, pp. 133–144, Jan. 2008, doi: 10.1121/1.2812596.',
   'R. Ranchal et al., "Using speech recognition for real-time captioning and lecture transcription in the classroom," *IEEE Trans. Learn. Technol.*, vol. 6, no. 4, pp. 299–311, Oct.–Dec. 2013, doi: 10.1109/TLT.2013.21.',
-  'R. Shadiev, W.-Y. Hwang, Y.-M. Huang, and T.-Y. Liu, "A review of research on speech-to-text recognition technology in learning," *Educ. Technol. Soc.*, vol. 17, no. 4, pp. 65–75, Oct. 2014.',
+  'R. Shadiev, W.-Y. Hwang, N.-S. Chen, and Y.-M. Huang, "Review of speech-to-text recognition technology for enhancing learning," *Educ. Technol. Soc.*, vol. 17, no. 4, pp. 65–84, Oct. 2014.',
   'A. Vaswani et al., "Attention is all you need," in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, Long Beach, CA, USA, vol. 30, pp. 5998–6008, Dec. 2017.',
   'J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, "BERT: Pre-training of deep bidirectional transformers for language understanding," in *Proc. NAACL-HLT*, Minneapolis, MN, USA, pp. 4171–4186, Jun. 2019, doi: 10.18653/v1/N19-1423.',
   'Y. Hu et al., "MeetingBank: A benchmark dataset for meeting summarization," in *Proc. 61st Annu. Meeting Assoc. Comput. Linguistics (ACL)*, Toronto, Canada, pp. 16409–16423, Jul. 2023, doi: 10.18653/v1/2023.acl-long.906.',
@@ -660,9 +670,11 @@ const refs = [
   'Soniox, "Lecture transcription in Kazakh — Soniox App," 2026. [Online]. Available: https://soniox.com/soniox-app/for/language-students-lecture-transcription-in-kazakh',
   'Deepgram, "Nova-3 expansion: Kazakh language support," Sep. 2026. [Online]. Available: https://developers.deepgram.com/changelog/2026/9/3',
   'AssemblyAI, "Kazakh speech-to-text models," 2026. [Online]. Available: https://www.assemblyai.com/languages/kazakh',
+  'Google Cloud, "Gemini 3.5 Flash-Lite model documentation," Jul. 2026. [Online]. Available: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash-lite',
   'R. Bristow-Johnson, "Cookbook formulae for audio equalizer biquad filter coefficients," W3C Audio EQ Cookbook, 2005.',
   'PostgreSQL Global Development Group, "Row Security Policies — PostgreSQL 15 Documentation," 2025. [Online]. Available: https://www.postgresql.org/docs/15/ddl-rowsecurity.html',
   'OWASP Foundation, "LLM01:2025 Prompt Injection," *OWASP Top 10 for Large Language Model Applications*, 2025. [Online]. Available: https://genai.owasp.org/llm01-2025-prompt-injection/',
+  'Jazira1992, "kk-whisper-small: Fine-tuned Whisper Small on ISSAI KSC2 (ONNX)," Hugging Face, 2025. [Online]. Available: https://huggingface.co/Jazira1992/kk-whisper-small',
 ];
 
 const seenCites = [];
@@ -676,7 +688,7 @@ if (JSON.stringify(seenCites) !== JSON.stringify(expectedOrder)) {
 }
 
 refs.forEach((refText) => {
-  docBody += styledPara("references", richRuns(refText, { codeSz: 16 }), `<w:spacing w:before="0" w:after="14" w:line="186" w:lineRule="auto"/>`);
+  docBody += styledPara("references", richRuns(refText, { codeSz: 16 }), `<w:spacing w:before="0" w:after="13" w:line="184" w:lineRule="auto"/>`);
 });
 
 docBody += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20"/><w:sectPr>${twoColSectPr}</w:sectPr></w:pPr></w:p>`;
@@ -704,17 +716,7 @@ stylesXml = stylesXml.replace(
   /<w:docDefaults>[\s\S]*?<\/w:docDefaults>/,
   `<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:eastAsia="SimSun" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults>`,
 );
-stylesXml = stylesXml.replace(
-  /(<w:style\b[^>]*w:styleId="2"[^>]*>[\s\S]*?<w:numPr><w:ilvl w:val="1"\/>)<w:numId w:val="5"\/>/,
-  `$1<w:numId w:val="4"/>`,
-);
 stylesXml = stylesXml.replace(/w:val="ru-RU"/g, 'w:val="en-US"');
-
-let numberingXml = tplEntries.get("word/numbering.xml").toString("utf8");
-numberingXml = numberingXml.replace(
-  /(<w:abstractNum\b[^>]*w:abstractNumId="5"[\s\S]*?<w:lvl\b[^>]*w:ilvl="1"[^>]*>[\s\S]*?<w:numFmt w:val="upperLetter"\/>)/,
-  `$1<w:lvlRestart w:val="1"/>`,
-);
 
 let settingsXml = tplEntries.get("word/settings.xml").toString("utf8");
 if (!settingsXml.includes("<w:view ")) {
@@ -750,7 +752,6 @@ const overrides = new Map([
   ["[Content_Types].xml", Buffer.from(contentTypesXml, "utf8")],
   ["word/_rels/document.xml.rels", Buffer.from(docRelsXml, "utf8")],
   ["word/styles.xml", Buffer.from(stylesXml, "utf8")],
-  ["word/numbering.xml", Buffer.from(numberingXml, "utf8")],
   ["word/settings.xml", Buffer.from(settingsXml, "utf8")],
   ["word/footnotes.xml", Buffer.from(footnotesXml, "utf8")],
   ["word/document.xml", Buffer.from(documentXml, "utf8")],
@@ -815,9 +816,9 @@ akzharkyn.zholmyrza@astanait.edu.kz
 
 ## I. INTRODUCTION
 
-University engineering lectures impose concurrent auditory listening, conceptual integration, and written note-taking demands that strain working memory [1], while spoken lecture rates of 135–160 words per minute outpace longhand writing [2]. At Astana IT University (AITU), courses are delivered in English while undergraduates conceptualize across Kazakh and Russian.
+University engineering lectures impose concurrent auditory listening, conceptual integration, and written note-taking demands that strain working memory [1], while spoken lecture rates of 135–160 words per minute outpace longhand writing [2]. At Astana IT University (AITU), courses are delivered in English (EN) while undergraduates conceptualize across Kazakh (KZ) and Russian (RU).
 
-To ground design requirements in auditable data, we administered an anonymous Google Forms survey on 23 November 2026 featuring mandatory informed consent and an adult age gate (\`benchmarks/survey_responses_verified.csv\`). Of 15 timestamped submissions, 2 under-18 entries were automatically screened out, yielding *N* = 13 valid consenting adults aged 18–19 (mean 18.3 ± 0.5 years; 9 first-year and 4 second-year students across Computer Science, Software Engineering, and Data Science). **Table I** reports full response distributions: 84.6% (11/13) fall behind in English lectures at least sometimes, 100.0% (13/13) never or rarely re-listen to 50-minute raw audio, 69.2% (9/13) face trilingual Science, Technology, Engineering, and Mathematics (STEM) terminology gaps, and 92.3% (12/13) expressed interest in a tool described as combining recording, trilingual notes, quizzes, and an AI tutor (though that item framed the target solution and *N* = 13 is a small pilot sample).
+To ground design requirements in auditable data, we administered an anonymous Google Forms survey on 23 November 2026 featuring mandatory informed consent and an adult age gate (\`benchmarks/survey_responses_verified.csv\`). Of 15 timestamped submissions, 2 under-18 entries were automatically screened out, yielding *N* = 13 valid consenting adults aged 18–19 (mean 18.3 ± 0.5 years; 9 first-year and 4 second-year students across Computer Science, Software Engineering, and Data Science). **Table I** reports full response distributions: 84.6% (11/13) fall behind in English lectures at least sometimes, 100.0% (13/13) never or rarely re-listen to 50-minute raw audio, 69.2% (9/13) face trilingual Science, Technology, Engineering, and Mathematics (STEM) terminology gaps, and 92.3% (12/13) expressed interest in a tool described as combining recording, trilingual notes, quizzes, and an Artificial Intelligence (AI) tutor (though that item framed the target solution and *N* = 13 is a small pilot sample).
 
 **TABLE I. Audited Undergraduate Lecture Needs Survey (N = 13, Aged 18–19)**
 
@@ -829,29 +830,29 @@ To ground design requirements in auditable data, we administered an anonymous Go
 | Exam prep stress (1–5) | High 4–5: 4 (30.8%), Med 3: 2 (15.4%), Low 1–2: 7 (53.8%) | Active-recall quiz |
 | Want integrated assistant | Yes 5 (38.5%), Probably yes 7 (53.8%), No 1 (7.7%) | Unified web app |
 
-We design and evaluate **L-easy**, an open-source Progressive Web Application (PWA) for trilingual lecture capture (\`https://github.com/fixlinesh/audio-notes\`, tag \`v1.0-ieee2027\`), addressing three explicit research questions: (**RQ1**) Does a client-side 120 Hz Butterworth high-pass filter (HPF) significantly reduce Automatic Speech Recognition (ASR) Word Error Rate (WER) across English, Russian, and Kazakh audio? (**RQ2**) How does disabling browser WebRTC Digital Signal Processing (DSP)—specifically Echo Cancellation (EC), Noise Suppression (NS), and Automatic Gain Control (AGC)—affect acoustic floor levels and recognition accuracy compared with default browser capture? (**RQ3**) How do cloud and local Kazakh-adapted ASR baselines compare, and what quality and usability bounds emerge in pilot trilingual synthesis and cross-device testing?
+We design and evaluate **L-easy**, an open-source Progressive Web Application (PWA) for trilingual lecture capture (public repository \`fixlinesh/audio-notes\`, release tag v1.0-ieee2027), addressing three explicit research questions: (**RQ1**) Does a client-side 120 Hz Butterworth high-pass filter (HPF) significantly reduce Automatic Speech Recognition (ASR) Word Error Rate (WER) across English, Russian, and Kazakh audio? (**RQ2**) How does disabling browser Web Real-Time Communication (WebRTC) Digital Signal Processing (DSP)—specifically Echo Cancellation (EC), Noise Suppression (NS), and Automatic Gain Control (AGC)—affect acoustic floor levels and recognition accuracy compared with default browser capture? (**RQ3**) How do cloud and local Kazakh-adapted ASR baselines compare, and what quality and usability bounds emerge in pilot trilingual synthesis and cross-device testing?
 
 ## II. RELATED WORK
 
 ### A. Speech Recognition, Classroom Acoustics, and Lecture Captioning
-Classical noise suppression began with spectral subtraction [3] and minimum mean-square error spectral amplitude estimation [4]. Neural ASR advanced through Listen, Attend and Spell [5], Deep Speech 2 [6], wav2vec 2.0 [7], and Whisper [8]. For Kazakh, the ISSAI Kazakh Speech Corpus (KSC) [9] and industrial-scale KSC2 corpus [10] established open acoustic benchmarks alongside multilingual Google FLEURS [11]. In classrooms, ANSI/ASA S12.60 [12] sets a 35 dBA unoccupied background limit, while Bradley and Sato [13] and Shield and Dockrell [14] show that Heating, Ventilation, and Air Conditioning (HVAC) noise and reverberation degrade intelligibility. In educational deployment, Ranchal et al. [15] and Shadiev et al. [16] showed that live lecture transcription and captions aid comprehension and non-native learners, motivating integrated capture-to-study workflows.
+Classical noise suppression began with spectral subtraction [3] and minimum mean-square error spectral amplitude estimation [4]. Neural ASR advanced through Listen, Attend and Spell [5], Deep Speech 2 [6], wav2vec 2.0 [7], and Whisper [8]. For Kazakh, the Institute of Smart Systems and Artificial Intelligence (ISSAI) Kazakh Speech Corpus (KSC) [9] and industrial-scale KSC2 corpus [10] established open acoustic benchmarks alongside multilingual Google FLEURS [11]. In classrooms, ANSI/ASA S12.60 [12] sets a 35 A-weighted decibels (dBA) unoccupied background limit, while Bradley and Sato [13] and Shield and Dockrell [14] show that Heating, Ventilation, and Air Conditioning (HVAC) noise and reverberation degrade intelligibility. In educational deployment, Ranchal et al. [15] and Shadiev et al. [16] showed that live lecture transcription and captions aid comprehension and non-native learners, motivating integrated capture-to-study workflows.
 
 ### B. Spoken Document Summarization and Question Generation
 Transformer self-attention [17] and bidirectional encoders [18] underpin modern summarization, extended to spoken meetings via MeetingBank [19] and the human evaluation framework of Kroll and Kraus [20]. Retrieval practice improves retention [21], whereas reviews of Automatic Question Generation (AQG) by Kurdi et al. [22] and Lu and Lu [23] note the absence of accepted automatic quality metrics, and educational chatbot reviews by Labadze et al. [24] and Kuhail et al. [25] warn against hallucination.
 
 ### C. Usability Benchmarks and Platform Comparison
-Interface design follows Nielsen's heuristics [26] and WCAG 2.1 [27], evaluated with the System Usability Scale (SUS) [28], where large-sample benchmarks by Bangor et al. [29] and Sauro [30] place the mean usability threshold at 68.0. As shown in **Table II** (verified December 2026), commercial platforms such as Soniox App [31], Deepgram Nova-3 [32], and AssemblyAI [33] now support Kazakh transcription, whereas L-easy uniquely pairs open-source browser DSP control with trilingual study generation.
+Interface design follows Nielsen's heuristics [26] and Web Content Accessibility Guidelines (WCAG) 2.1 [27], evaluated with the System Usability Scale (SUS) [28], where large-sample benchmarks by Bangor et al. [29] and Sauro [30] place the mean usability threshold at 68.0. As shown in **Table II** (verified December 2026), commercial platforms including Notta.ai, Soniox App [31], Deepgram Nova-3 [32], and AssemblyAI [33] already support Kazakh transcription, whereas L-easy uniquely pairs open-source browser DSP control with trilingual study generation.
 
 **TABLE II. Comparison of Lecture and Kazakh Speech Platforms (Verified Dec 2026)**
 
 | Platform | Kazakh ASR | Browser DSP | Study Output |
 | :--- | :---: | :---: | :--- |
-| Otter.ai | No | No | EN notes & transcript |
-| Notta.ai | No | No | Transcript export |
+| Otter.ai | No (31 langs) | No | Notes & transcript |
+| Notta.ai | Yes (50+ langs) | No | Notes & export |
 | Soniox App [31] | Yes (live) | No | Notes & summary |
 | Deepgram Nova-3 [32] | Yes (Sep 2026) | API only | Raw transcript API |
 | AssemblyAI [33] | Yes | API only | Raw transcript API |
-| Knowt | Limited | No | Flashcards & quiz |
+| Knowt | Manual/text only | No | Flashcards & quiz |
 | **L-easy (Ours)** | **Yes (EN/RU/KZ)** | **Toggle HPF/DSP** | **Notes, Quiz, Tutor** |
 
 ## III. SYSTEM ARCHITECTURE AND SIGNAL PROCESSING
@@ -862,7 +863,7 @@ L-easy separates browser capture, serverless authentication, structured generati
 ![Fig. 1. Four-tier L-easy architecture](figures/fig1_architecture.png)
 *Fig. 1. Four-tier L-easy architecture linking browser edge audio capture, Vercel serverless endpoints, Gemini / Whisper evaluation, and Supabase storage.*
 
-Tier 1 (React 19, TypeScript, Vite 8 PWA) captures microphone streams or parses local PDFs via lazy-loaded \`pdfjs-dist\`. Tier 2 routes audio and text over HTTPS through stateless Vercel functions (\`/api/transcribe\`, \`/api/summarize\`, \`/api/study\`, \`/api/chat\`) enforcing Supabase JSON Web Token (JWT) validation and server-side API key isolation across Google Gemini 3.5 Flash, 3.5 Flash Lite, and 3.8 Flash. Tier 3 enforces strict \`responseSchema\` JSON contracts for synchronized English, Russian, and Kazakh summaries, glossaries, Fisher-Yates 8-item quizzes, flashcards, and a transcript-grounded tutor. Tier 4 persists user data in Supabase PostgreSQL 15.
+Tier 1 (React 19, TypeScript, Vite 8 PWA) captures microphone streams or parses local PDFs via lazy-loaded \`pdfjs-dist\`. Tier 2 routes audio and text over HTTPS through stateless Vercel functions (\`/api/transcribe\`, \`/api/summarize\`, \`/api/study\`, \`/api/chat\`) enforcing Supabase JSON Web Token (JWT) validation and server-side API key isolation across Google Gemini 3.5 Flash, \`gemini-3.5-flash-lite\` [34], and Gemini 3.8 Flash. Tier 3 enforces strict \`responseSchema\` JSON contracts for synchronized English, Russian, and Kazakh summaries, glossaries, Fisher-Yates 8-item quizzes, flashcards, and a transcript-grounded tutor. Tier 4 persists user data in Supabase PostgreSQL 15.
 
 ### B. Uncalibrated Browser Telemetry and High-Pass Filtering
 Because uncalibrated mobile microphones lack physical decibel Sound Pressure Level (dB SPL) reference, \`Recording.tsx\` requests \`echoCancellation\`, \`noiseSuppression\`, and \`autoGainControl\` set to \`false\` and computes digital Root Mean Square (RMS) loudness in decibels relative to full scale (dBFS):
@@ -873,7 +874,7 @@ where $m$ indexes analysis frames, $N = 2048$ samples live at $f_s = 48\\text{ k
 
 $$DR_{90/10} = 10 \\log_{10} (P_{90} / P_{10}) \\tag{2}$$
 
-where $P_{10}$ and $P_{90}$ are the 10th- and 90th-percentile frame powers. Note that any low-cut filter mechanically raises $DR_{90/10}$ when sub-cutoff rumble dominates $P_{10}$. When toggled on, a second-order Butterworth \`BiquadFilterNode\` applies the RBJ Audio EQ Cookbook transfer function [34]:
+where $P_{10}$ and $P_{90}$ are the 10th- and 90th-percentile frame powers. Note that any low-cut filter mechanically raises $DR_{90/10}$ when sub-cutoff rumble dominates $P_{10}$. When toggled on, a second-order Butterworth \`BiquadFilterNode\` applies the RBJ Audio EQ Cookbook transfer function [35]:
 
 $$H(z) = \\frac{b_0 + b_1 z^{-1} + b_2 z^{-2}}{1 + a_1 z^{-1} + a_2 z^{-2}} \\tag{3}$$
 
@@ -881,7 +882,7 @@ with cutoff $f_c = 120\\text{ Hz}$, $\\omega_0 = 2\\pi f_c / f_s$, $Q = 1/\\sqrt
 
 ## IV. RELATIONAL DATA MODEL, SECURITY, AND ETHICS
 
-Artifacts and logs persist in six normalized PostgreSQL 15 tables (**Fig. 2**) with \`ON DELETE CASCADE\` cleanup and database-engine Row-Level Security (RLS) (\`ENABLE ROW LEVEL SECURITY\` with scalar \`USING ((select auth.uid()) = user_id)\` policies [35]). Audio files sit in a private bucket accessed via 1-hour signed URLs, while prompts isolate transcripts inside \`<transcript>\` tags to mitigate prompt injection [36].
+Artifacts and logs persist in six normalized PostgreSQL 15 tables (**Fig. 2**) with \`ON DELETE CASCADE\` cleanup and database-engine Row-Level Security (RLS) (\`ENABLE ROW LEVEL SECURITY\` with scalar \`USING ((select auth.uid()) = user_id)\` policies [36]). Audio files sit in a private bucket accessed via 1-hour signed URLs, while prompts isolate transcripts inside \`<transcript>\` tags to mitigate prompt injection [37].
 
 ![Fig. 2. Six-entity PostgreSQL 15 ERD](figures/fig2_erd.png)
 *Fig. 2. Six-entity PostgreSQL 15 Entity-Relationship Diagram (ERD) with Row-Level Security ownership and cascading deletes.*
@@ -891,13 +892,13 @@ This supervised undergraduate non-interventional evaluation was exempt from clin
 ## V. EXPERIMENTAL EVALUATION
 
 ### A. Paired High-Pass Filtering and Multilingual Recognition Benchmark
-On 11 December 2026, \`scripts/wer_benchmark.mjs\` evaluated Raw versus 120 Hz HPF pairs derived from identical 48 kHz mono WAV tracks using an **oracle-free protocol**: fixed \`temperature = 0.20\`, no reference word counts, no length-based retries, deterministic silence-snapped windowing solely for tracks exceeding 90 s (≈55 s target windows, identical across Raw and HPF), pinned \`gemini-3.5-flash-lite\` (released 21 Jul 2026; 5 runs/condition), and explicit language decoding on local \`Whisper Large-v3-Turbo\` (809M), \`Whisper Base\` (74M) [8], and KSC2-tuned \`Jazira1992/kk-whisper-small\` (ONNX \`q8\`) [10], scored by normalized Levenshtein WER:
+On 11 December 2026, \`scripts/wer_benchmark.mjs\` evaluated Raw versus 120 Hz HPF pairs derived from identical 48 kHz mono WAV tracks using an **oracle-free protocol**: fixed temperature T = 0.20, no reference word counts, no length-based retries, deterministic silence-snapped windowing solely for tracks exceeding 90 s (≈55 s target windows, identical across Raw and HPF), pinned \`gemini-3.5-flash-lite\` (released 21 Jul 2026; 5 runs/condition) [34], and explicit language decoding on local Whisper Large-v3-Turbo (809M), Whisper Base (74M) [8], and KSC2-tuned \`Jazira1992/kk-whisper-small\` (244M, Open Neural Network Exchange [ONNX] q8) [38], scored by normalized Levenshtein WER:
 
 $$\\text{WER} = (S + D + I) / N_{\\text{ref}} \\times 100\\% \\tag{4}$$
 
-where $S$, $D$, and $I$ denote substitutions, deletions, and insertions across $N_{\\text{ref}}$ reference words. To eliminate pseudo-replication, we assembled ten genuinely independent source tracks (**Table III**): four real English student presentations (\`EN-1\` to \`EN-4\`, 89–152 s, manually verified against presenter scripts without ASR drafts), plus **30 completely disjoint Google FLEURS [11] test utterances per language**, partitioned into three non-overlapping 10-utterance tracks (\`RU-1..3\` and \`KZ-1..3\`, 0.18 s −62 dBFS comfort dither) with deterministic \`seed = 20270224\` adding 50–112 Hz tones and sub-115 Hz pink noise targeting Moderate (≈15.0 dB) and Noisy (≈7.5 dB) zones.
+where $S$, $D$, and $I$ denote substitutions, deletions, and insertions across $N_{\\text{ref}}$ reference words. To eliminate pseudo-replication, we assembled ten genuinely independent source tracks (**Table III**): four real English student presentations (EN-1 to EN-4, 89–152 s, manually verified against presenter scripts without ASR drafts), plus **30 completely disjoint Google FLEURS [11] test utterances per language**, partitioned into three non-overlapping 10-utterance tracks (RU-1 to RU-3 and KZ-1 to KZ-3, 0.18 s −62 dBFS comfort dither) with deterministic seed 20270224 adding 50–112 Hz tones and sub-115 Hz pink noise targeting Moderate (≈15.0 dB) and Noisy (≈7.5 dB) zones.
 
-**Table III** shows that 120 Hz HPF raised $DR_{90/10}$ by +4.9 to +5.2 dB on synthetic low-frequency noise by construction while shifting real English tracks minimally (−0.29 to +0.52 dB). Exact two-sided Wilcoxon signed-rank tests (zeros excluded) confirmed **no statistically significant HPF WER benefit on any engine**: Gemini $W = 11$, $p = 0.38$ (3 improved, 5 worsened, 2 tied; word errors $W = 12$, $p = 0.46$; sign $p = 0.73$), \`Whisper Large-v3-Turbo\` $W = 5$, $p = 0.08$ (2 improved, 6 worsened, 2 tied), \`Whisper Base\` $W = 27$, $p = 1.00$, and \`kk-whisper-small\` ($N = 3$) $W = 0$, $p = 0.25$ (0 improved, 3 worsened). On raw Kazakh audio, Gemini averaged 23.92% WER (monotonically degrading 10.84% → 19.72% → 41.19% with noise) versus 35.55% for KSC2-tuned \`kk-whisper-small\` and 51.88% for \`Whisper Large-v3-Turbo\`, demonstrating strong domain-adaptation gains on Kazakh despite \`kk-whisper-small\` degrading to 82.70% under HPF on \`KZ-3\`.
+**Table III** shows that 120 Hz HPF raised $DR_{90/10}$ by +4.93 to +5.18 dB on synthetic low-frequency noise by construction (and +1.28 to +2.20 dB on quiet FLEURS tracks due to native sub-120 Hz pause hum) while shifting real English tracks minimally (−0.29 to +0.52 dB). Exact two-sided Wilcoxon signed-rank tests (zeros excluded) confirmed **no statistically significant HPF WER benefit on any engine**: Gemini $W = 11$, $p = 0.38$ (3 improved, 5 worsened, 2 tied; word errors $W = 12$, $p = 0.46$; sign $p = 0.73$), Whisper Large-v3-Turbo $W = 5$, $p = 0.08$ (2 improved, 6 worsened, 2 tied), Whisper Base $W = 27$, $p = 1.00$, and kk-whisper-small ($N = 3$) $W = 0$, $p = 0.25$ (0 improved, 3 worsened). On raw Kazakh audio, Gemini averaged 23.92% WER (monotonically degrading 10.84% → 19.72% → 41.19% with noise) versus 35.55% for KSC2-tuned kk-whisper-small and 51.88% for Whisper Large-v3-Turbo, demonstrating strong domain-adaptation gains despite kk-whisper-small degrading to 82.70% under HPF on KZ-3.
 
 **TABLE III. Oracle-Free Paired Benchmark (T = 0.20, 10 Disjoint Tracks, Evaluated 11 Dec 2026)**
 
@@ -917,22 +918,22 @@ where $S$, $D$, and $I$ denote substitutions, deletions, and insertions across $
 | KZ-3 Noisy (FLEURS) | 185s (185) | 7.5 / 12.4 | 41.19±3.6 / 41.19±8.3 | 75.14 / 76.22 | 202.2 / 201.6 | 41.62 / 82.70 |
 | **KZ Mean±SD (N=3)** | **163±29 (173)** | **26.4 / 30.2** | **23.92±15.6 / 26.71±13.6** | **51.88 / 53.05** | **160.2 / 173.8** | **35.55 / 51.45** |
 
+**TABLE IV. Live Browser WebRTC ON vs. OFF + 120 Hz HPF Ablation (Single-Speaker Pilot, 48 kHz WAV)**
+
+| Clip (Words) | Floor ON/OFF (dBFS) | DR ON/OFF (dB) | Gemini ON / OFF / +HPF (%) | Whisper-L ON / OFF / +HPF (%) | KSC2-kk ON / OFF / +HPF (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| WB-EN (79w) | -48.7 / -42.6 | 28.1 / 13.3 | 6.83 / 5.06 / **4.81** | 12.66 / 10.13 / 10.13 | — |
+| WB-RU (68w) | -51.4 / -43.6 | 31.1 / 16.3 | 8.53 / 11.17 / **7.94** | 8.82 / 14.71 / 14.71 | — |
+| WB-KZ (55w) | -53.8 / -42.2 | 33.2 / 14.8 | 6.91 / 10.91 / **6.91** | 45.45 / 54.55 / 54.55 | 38.18 / 43.64 / 45.45 |
+
 ### B. Controlled Browser Acoustic Preprocessing Ablation
-To test **RQ2** directly inside Chrome (\`public/webrtc_ablation.html\`, \`benchmarks/webrtc_session_meta.json\`), one speaker read counterbalanced EN, RU, and KZ scripts (30.7–40.3 s, 48 kHz WAV) under verified \`track.getSettings()\` (\`EC=NS=AGC=true\` vs. \`false\`, plus offline 120 Hz HPF). **Table IV** shows that \`WebRTC ON\` suppressed room noise floors by 6.1–11.7 dB (to −48.7…−53.8 dBFS vs. −42.2…−43.6 dBFS raw). Crucially, L-easy's \`WebRTC OFF + HPF\` mode matched or outperformed \`WebRTC ON\` on Gemini across all three languages (4.81% vs. 6.83% EN; 7.94% vs. 8.53% RU; 6.91% vs. 6.91% KZ), whereas \`WebRTC ON\` aided local Whisper models on Russian (8.82% vs. 14.71%) and Kazakh (45.45% vs. 54.55% Large-v3T; 38.18% vs. 43.64% \`kk-small\`).
-
-**TABLE IV. Live Browser WebRTC ON vs. OFF + 120 Hz HPF Ablation (48 kHz WAV)**
-
-| Clip (Words) | Floor ON/OFF | Gem ON / OFF / +HPF | W-L ON/OFF | KSC2 ON/OFF |
-| :--- | :---: | :---: | :---: | :---: |
-| EN (79w) | -48.7 / -42.6 | 6.83 / 5.06 / **4.81%** | 12.66 / 10.13 | — |
-| RU (68w) | -51.4 / -43.6 | 8.53 / 11.17 / **7.94%** | 8.82 / 14.71 | — |
-| KZ (55w) | -53.8 / -42.2 | 6.91 / 10.91 / **6.91%** | 45.45 / 54.55 | 38.18 / 43.64 |
+To test **RQ2** inside Chrome (\`public/webrtc_ablation.html\`, \`benchmarks/webrtc_session_meta.json\`), one speaker read counterbalanced author-written technical passages (\`benchmarks/webrtc_scripts.json\`, 30.7–40.3 s, 55–79 words, take orders ON→OFF, OFF→ON, ON→OFF) under verified \`track.getSettings()\` (EC/NS/AGC all true vs. false, plus offline 120 Hz HPF). **Table IV** shows that WebRTC ON suppressed room noise floors by 6.1–11.7 dB (to −48.7…−53.8 dBFS vs. −42.2…−43.6 dBFS raw). Crucially, L-easy's WebRTC OFF + HPF mode matched or outperformed WebRTC ON on Gemini across all three languages (4.81% vs. 6.83% EN; 7.94% vs. 8.53% RU; 6.91% vs. 6.91% KZ), whereas WebRTC ON aided local Whisper on Russian (8.82% vs. 14.71%) and Kazakh (45.45% vs. 54.55% Large-v3-Turbo; 38.18% vs. 43.64% kk-whisper-small, which degraded slightly to 45.45% with HPF).
 
 ### C. Pilot Human Evaluation of Trilingual Study Synthesis
-Adapting Kroll and Kraus [20], two co-authors independently rated six real \`gemini-3.5-flash\` (\`T = 0.20\`) study outputs (\`benchmarks/synthesis_eval_outputs.json\`, spanning EN, RU, and KZ summaries/glossaries) on 1–5 Likert scales across four criteria (48 ratings total; \`benchmarks/synthesis_eval_stats.json\`). Mean quality scored **4.96 ± 0.20** (Factual Accuracy 5.00 ± 0.00, Completeness 4.92 ± 0.29, Hallucination-Free 5.00 ± 0.00, Language Quality 4.92 ± 0.29; EN 4.88, RU 5.00, KZ 4.96) with 83.3%–100% exact agreement (95.8% pooled) and 100% within-1 agreement; chance-corrected Krippendorff's $\\alpha_{\\text{ord}} = -0.022$ reflects ceiling-effect variance collapse, and non-blinded co-author rating remains a pilot limitation.
+Adapting Kroll and Kraus [20], two co-authors independently rated six real \`gemini-3.5-flash\` (T = 0.20) study outputs (\`benchmarks/synthesis_eval_outputs.json\`: 1 EN, 2 RU, and 3 KZ summaries/glossaries) on 1–5 Likert scales across four criteria (48 ratings; \`benchmarks/synthesis_eval_stats.json\`). Mean quality scored **4.96 ± 0.20** (Factual Accuracy 5.00 ± 0.00, Completeness 4.92 ± 0.29, Hallucination-Free 5.00 ± 0.00, Language Quality 4.92 ± 0.29; EN 4.88, RU 5.00, KZ 4.96) with 83.3%–100% exact agreement (95.8% pooled) and 100% within-1 agreement; chance-corrected Krippendorff's $\\alpha_{\\text{ord}} = -0.022$ reflects ceiling-effect variance collapse, and quizzes and AI tutor dialogues were not externally evaluated in this pilot.
 
 ### D. Audited Cross-Device Usability Evaluation
-Twelve consenting adults aged 18–19 (1 excluded device test) evaluated the guest prototype across four device classes (**Table V**), with 4/12 (33.3%) completing all five workflow steps and 8/12 (66.7%) completing partial exploration. Mean Brooke SUS [28] was **70.6 ± 16.0** (95% CI [60.5, 80.8]; range 47.5–100.0; 72.5 ± 15.3 excluding one all-5s straight-lined iPad score of 50.0). A one-sample *t*-test against the 68.0 benchmark [29], [30] gives $t(11) = 0.57$, $p = 0.58$—indicating usability is **statistically indistinguishable from 68.0**—alongside 4.17 ± 0.72 satisfaction and 12/12 classmate recommendation.
+Twelve consenting adults aged 18–19 (1 of 13 adult respondents skipped device testing via the form's branch gate) evaluated the guest prototype across four device classes (**Table V**), with 4/12 (33.3%) completing all five workflow steps and 8/12 (66.7%) completing partial exploration. Mean Brooke SUS [28] was **70.6 ± 16.0** (95% confidence interval [CI] [60.5, 80.8]; range 47.5–100.0; 72.5 ± 15.3 excluding one all-5s straight-lined iPad score of 50.0). A one-sample *t*-test against the 68.0 benchmark [29], [30] gives $t(11) = 0.57$, $p = 0.58$—indicating usability is **statistically indistinguishable from 68.0**—alongside 4.17 ± 0.72 satisfaction and 12/12 classmate recommendation.
 
 **TABLE V. Audited Cross-Device Usability & Brooke SUS (N = 12, Aged 18–19)**
 
@@ -946,9 +947,9 @@ Twelve consenting adults aged 18–19 (1 excluded device test) evaluated the gue
 
 ## VI. DISCUSSION AND LIMITATIONS
 
-Returning to our research questions: (**RQ1**) A 120 Hz Butterworth HPF produced no statistically significant WER improvement across Gemini or Whisper models ($p = 0.08$–$1.00$), consistent with low-frequency robustness in modern neural ASR, though it preserves user-toggleable rumble attenuation. (**RQ2**) Disabling WebRTC DSP with 120 Hz HPF preserved raw acoustics and matched or improved Gemini WER, whereas browser NS/AGC helped local Whisper models on Russian and Kazakh. (**RQ3**) Gemini led on Kazakh (23.92% vs. 51.88% \`Whisper Large-v3-Turbo\`), while KSC2 fine-tuning closed much of the gap (35.55% \`kk-whisper-small\`, tying Gemini on raw \`KZ-3\`).
+Returning to our research questions: (**RQ1**) A 120 Hz Butterworth HPF produced no statistically significant WER improvement across Gemini or Whisper models ($p = 0.08$–$1.00$), consistent with low-frequency robustness in modern neural ASR, though it preserves user-toggleable rumble attenuation. (**RQ2**) Disabling WebRTC DSP with 120 Hz HPF preserved raw acoustics and matched or improved Gemini WER, whereas browser NS/AGC helped local Whisper models on Russian and Kazakh. (**RQ3**) Gemini led on Kazakh (23.92% vs. 51.88% Whisper Large-v3-Turbo), while KSC2 fine-tuning closed much of the gap (35.55% kk-whisper-small, tying Gemini on raw KZ-3).
 
-Key limitations include: small sample sizes ($N = 10$ benchmark tracks, $N = 6$ WebRTC takes, $N = 13$ needs survey, $N = 12$ classmate SUS with 8/12 partial unmoderated completion), non-blinded co-author synthesis raters with ceiling-effect $\\alpha_{\\text{ord}}$, smartphone \`.m4a\` capture on \`EN-1..4\` versus live browser streams on \`WB-EN/RU/KZ\`, potential foundation-model pretraining overlap on public FLEURS [11], and closed API versioning mitigated by pinned model IDs (\`gemini-3.5-flash-lite\`, \`gemini-3.5-flash\`) and explicit experiment dates (11 Dec 2026).
+Key limitations include: small sample sizes ($N = 10$ benchmark tracks, $N = 6$ single-speaker WebRTC takes, $N = 13$ needs survey, $N = 12$ classmate SUS with 8/12 partial unmoderated completion), non-blinded co-author synthesis raters with ceiling-effect $\\alpha_{\\text{ord}}$ (and unrated quizzes/tutor), smartphone M4A capture on EN-1 to EN-4 versus live browser streams on WB-EN/RU/KZ, potential foundation-model pretraining overlap on public FLEURS [11], and closed API versioning mitigated by pinned model IDs (\`gemini-3.5-flash-lite\`, \`gemini-3.5-flash\`) and explicit experiment dates (11 Dec 2026).
 
 ## VII. CONCLUSION
 
