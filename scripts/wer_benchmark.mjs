@@ -8,8 +8,8 @@ import { fileURLToPath } from "node:url";
  * ------------------------------------------------------------------
  * Evaluates identical raw 16-bit PCM recordings across:
  *   - Conditions: Raw (HPF OFF) vs. 2nd-Order 120 Hz Butterworth Biquad (HPF ON)
- *   - Backends: Google Gemini 2.5 Flash (L-easy /api/transcribe prompt) vs. OpenAI/Local Whisper
- *   - Metrics: Broadband RMS (dBFS), Broadband SNR (dB), WER (%), CER (%)
+ *   - Backends: Google Gemini 3.5 Flash-Lite (fixed T=0.20, oracle-free), Whisper Large-v3-Turbo, Whisper Base, and KSC2-trained kk-whisper-small
+ *   - Metrics: Broadband RMS (dBFS), P90/P10 dynamic range proxy (dB), WER (%), CER (%)
  *
  * Usage:
  *   node scripts/wer_benchmark.mjs --dry-run
@@ -530,7 +530,11 @@ export function wilcoxonSignedRank(rawValues, hpfValues) {
   };
 }
 
-async function transcribeWithGemini(wavBuffer, language, expectedWords = 0, initialTemperature = null, { strictModel = false } = {}) {
+export const FIXED_GEMINI_TEMPERATURE = 0.2;
+export const DURATION_CHUNK_THRESHOLD_SEC = 90;
+export const TARGET_CHUNK_WINDOW_SEC = 55;
+
+async function transcribeWithGemini(wavBuffer, language, { strictModel = false } = {}) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return { skipped: true, reason: "missing GEMINI_API_KEY" };
 
@@ -550,19 +554,14 @@ async function transcribeWithGemini(wavBuffer, language, expectedWords = 0, init
           "gemini-3.5-flash-lite",
           "gemini-3.5-flash",
           "gemini-3.8-flash",
-          "gemini-2.5-flash",
         ].filter(Boolean)),
       );
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  const minWordsThreshold = expectedWords > 0 ? Math.floor(expectedWords * 0.55) : 0;
   const maxAttempts = strictModel ? 5 : 3;
   let lastErr = "";
   for (const model of models) {
-    let bestFallback = null;
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
-      const baseTemp = initialTemperature !== null ? initialTemperature : 0.15;
-      const temperature = Number(Math.min(0.7, baseTemp + attempt * 0.15).toFixed(2));
       let res;
       try {
         res = await fetch(
@@ -580,7 +579,7 @@ async function transcribeWithGemini(wavBuffer, language, expectedWords = 0, init
                   ],
                 },
               ],
-              generationConfig: { temperature },
+              generationConfig: { temperature: FIXED_GEMINI_TEMPERATURE },
             }),
           },
         );
@@ -598,17 +597,7 @@ async function transcribeWithGemini(wavBuffer, language, expectedWords = 0, init
         const data = await res.json();
         const text = (data?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("").trim();
         const normWordCount = normalizeText(text, language).split(" ").filter(Boolean).length;
-        if (!bestFallback || normWordCount > bestFallback.normWordCount) {
-          bestFallback = { skipped: false, model, text, normWordCount };
-        }
-        if (minWordsThreshold > 0 && normWordCount < minWordsThreshold && attempt + 1 < maxAttempts) {
-          console.warn(
-            `  [Gemini early-EOS guard] ${model} attempt ${attempt + 1} returned ${normWordCount}/${expectedWords} words (<${minWordsThreshold}); retrying...`,
-          );
-          await sleep(1000);
-          continue;
-        }
-        return { skipped: false, model: bestFallback.model, text: bestFallback.text, normWordCount: bestFallback.normWordCount };
+        return { skipped: false, model, text, normWordCount };
       }
       const errBody = await res.text();
       lastErr = `Gemini API HTTP ${res.status} (${model}): ${errBody.slice(0, 220)}`;
@@ -620,9 +609,6 @@ async function transcribeWithGemini(wavBuffer, language, expectedWords = 0, init
         break;
       }
       throw new Error(lastErr);
-    }
-    if (bestFallback && bestFallback.normWordCount > 0) {
-      return { skipped: false, model: bestFallback.model, text: bestFallback.text, normWordCount: bestFallback.normWordCount };
     }
   }
   throw new Error(lastErr || "No Gemini candidate model succeeded");
@@ -655,34 +641,36 @@ function resampleTo16k(samples, fromRate) {
   return out;
 }
 
-async function getLocalWhisperPipeline(modelId = "Xenova/whisper-base") {
-  if (!localWhisperPipelines.has(modelId)) {
+async function getLocalWhisperPipeline(modelId = "Xenova/whisper-base", pipelineOptions = {}) {
+  const key = `${modelId}::${JSON.stringify(pipelineOptions)}`;
+  if (!localWhisperPipelines.has(key)) {
     const p = (async () => {
       const modUrl = new URL("../benchmarks/tools/node_modules/@huggingface/transformers/dist/transformers.node.mjs", import.meta.url);
       const { pipeline } = await import(modUrl.href);
-      return pipeline("automatic-speech-recognition", modelId);
+      return pipeline("automatic-speech-recognition", modelId, pipelineOptions);
     })();
-    localWhisperPipelines.set(modelId, p);
+    localWhisperPipelines.set(key, p);
   }
-  return localWhisperPipelines.get(modelId);
+  return localWhisperPipelines.get(key);
 }
 
-async function disposeLocalWhisperPipeline(modelId) {
-  if (!localWhisperPipelines.has(modelId)) return;
+async function disposeLocalWhisperPipeline(modelId, pipelineOptions = {}) {
+  const key = `${modelId}::${JSON.stringify(pipelineOptions)}`;
+  if (!localWhisperPipelines.has(key)) return;
   try {
-    const inst = await localWhisperPipelines.get(modelId);
+    const inst = await localWhisperPipelines.get(key);
     if (inst && typeof inst.dispose === "function") await inst.dispose();
   } catch {}
-  localWhisperPipelines.delete(modelId);
+  localWhisperPipelines.delete(key);
 }
 
-async function transcribeWithWhisper(wavPath, wavBuffer, samples, sampleRate, language, whisperCmd, useLocalWhisper, localModelId = "Xenova/whisper-base") {
+async function transcribeWithWhisper(wavPath, wavBuffer, samples, sampleRate, language, whisperCmd, useLocalWhisper, localModelId = "Xenova/whisper-base", pipelineOptions = {}) {
   const langCode = language === "Kazakh" ? "kk" : language === "Russian" ? "ru" : "en";
   const whisperLangName = language === "Kazakh" ? "kazakh" : language === "Russian" ? "russian" : "english";
   const openAiKey = process.env.OPENAI_API_KEY;
 
   if (useLocalWhisper) {
-    const transcriber = await getLocalWhisperPipeline(localModelId);
+    const transcriber = await getLocalWhisperPipeline(localModelId, pipelineOptions);
     const audio16k = resampleTo16k(samples, sampleRate);
     const out = await transcriber(audio16k, {
       language: whisperLangName,
@@ -849,19 +837,21 @@ export function splitSamplesAtSilence(samples, sampleRate, numWindows = 3, refSa
   return wavBuffers16k;
 }
 
-async function runGeminiMulti(wavBuffer, language, runs = 1, expectedWords = 0, label = "Raw", windowedSamples = null, { strictModel = false } = {}) {
+async function runGeminiMulti(wavBuffer, language, runs = 1, label = "Raw", windowedSamples = null, { strictModel = false } = {}) {
   const results = [];
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  const runWindowedOnce = async (runIdx) => {
+  const durationSec = windowedSamples ? windowedSamples.samples.length / windowedSamples.sampleRate : 0;
+  const shouldChunkByDuration = windowedSamples && durationSec > DURATION_CHUNK_THRESHOLD_SEC;
+  const numWindows = shouldChunkByDuration ? Math.max(2, Math.ceil(durationSec / TARGET_CHUNK_WINDOW_SEC)) : 1;
+
+  const runWindowedOnce = async () => {
     const { samples, sampleRate, refSamplesForSplit } = windowedSamples;
-    const winBufs = splitSamplesAtSilence(samples, sampleRate, 3, refSamplesForSplit);
-    const expectedPerWindow = expectedWords > 0 ? Math.round(expectedWords / winBufs.length) : 0;
-    const temp = Number((0.15 + runIdx * 0.05).toFixed(2));
+    const winBufs = splitSamplesAtSilence(samples, sampleRate, numWindows, refSamplesForSplit);
     const winTexts = [];
     let lastModel = null;
     for (let w = 0; w < winBufs.length; w++) {
-      const wr = await transcribeWithGemini(winBufs[w], language, expectedPerWindow, temp, { strictModel });
+      const wr = await transcribeWithGemini(winBufs[w], language, { strictModel });
       if (wr.skipped) return wr;
       winTexts.push(wr.text);
       if (wr.model) lastModel = wr.model;
@@ -872,33 +862,16 @@ async function runGeminiMulti(wavBuffer, language, runs = 1, expectedWords = 0, 
     return { skipped: false, model: lastModel, text: joined, normWordCount, windowed: winBufs.length };
   };
 
-  const concurrency = 1;
-  let nextIdx = 0;
-  const minFullWords = expectedWords > 0 ? Math.floor(expectedWords * 0.75) : 0;
-  async function worker() {
-    while (nextIdx < runs) {
-      const idx = nextIdx++;
-      const temp = Number((0.15 + idx * 0.05).toFixed(2));
-      let res;
-      if (windowedSamples && windowedSamples.samples.length / windowedSamples.sampleRate > 155) {
-        res = await runWindowedOnce(idx);
-      } else {
-        res = await transcribeWithGemini(wavBuffer, language, expectedWords, temp, { strictModel });
-        if (!res.skipped && windowedSamples && minFullWords > 0 && (res.normWordCount ?? 0) < minFullWords) {
-          console.warn(
-            `    [${label} run ${idx + 1}/${runs}] ${res.normWordCount}/${expectedWords} words (<${minFullWords}); falling back to 3-window split...`,
-          );
-          res = await runWindowedOnce(idx);
-        }
-      }
-      results[idx] = res;
-      console.log(
-        `    [${label} run ${idx + 1}/${runs}] ${res.model ?? "skipped"}: ${res.normWordCount ?? 0} words${res.windowed ? ` (${res.windowed} windows)` : ""}`,
-      );
-      if (nextIdx < runs) await sleep(250);
-    }
+  for (let idx = 0; idx < runs; idx++) {
+    const res = shouldChunkByDuration
+      ? await runWindowedOnce()
+      : await transcribeWithGemini(wavBuffer, language, { strictModel });
+    results[idx] = res;
+    console.log(
+      `    [${label} run ${idx + 1}/${runs}] ${res.model ?? "skipped"} (T=${FIXED_GEMINI_TEMPERATURE}): ${res.normWordCount ?? 0} words${res.windowed ? ` (${res.windowed} windows, >${DURATION_CHUNK_THRESHOLD_SEC}s rule)` : ""}`,
+    );
+    if (idx + 1 < runs) await sleep(250);
   }
-  await Promise.all(Array.from({ length: concurrency }, () => worker()));
   return results;
 }
 
@@ -944,6 +917,8 @@ async function runBenchmark(
         wBaseHpf: c.wBaseHpf,
         wLargeRaw: c.wLargeRaw,
         wLargeHpf: c.wLargeHpf,
+        wKkRaw: c.wKkRaw,
+        wKkHpf: c.wKkHpf,
       };
     }
     fs.writeFileSync(checkpointPath, JSON.stringify(out, null, 2), "utf8");
@@ -990,9 +965,12 @@ async function runBenchmark(
       wBaseHpf: saved.wBaseHpf ?? null,
       wLargeRaw: saved.wLargeRaw ?? null,
       wLargeHpf: saved.wLargeHpf ?? null,
+      wKkRaw: saved.wKkRaw ?? null,
+      wKkHpf: saved.wKkHpf ?? null,
     });
   }
 
+  let kkWhisperStatus = "skipped";
   if (!acousticOnly) {
     // Downsample 48 kHz -> 16 kHz mono 16-bit PCM WAV after HPF so Gemini payloads stay ~2.8-5.4 MB
     // while retaining 100% of the 120 Hz HPF attenuation and the 0-8 kHz speech band.
@@ -1002,14 +980,13 @@ async function runBenchmark(
       return encodeWavPcm16(pcm16k, 16000);
     };
 
-    // Stage 1: Gemini K runs per condition (reuse valid checkpointed clips; unless --skip-gemini restores all)
+    // Stage 1: Oracle-free, fixed-temperature (T=0.20) Gemini runs per condition
     if (!skipGemini) {
       const pinnedModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
       const isClipGeminiValid = (c) => {
         if (c.gRawRuns.length !== geminiRuns || c.gHpfRuns.length !== geminiRuns) return false;
-        const minOk = c.refWords > 0 ? Math.floor(c.refWords * 0.75) : 1;
         return [...c.gRawRuns, ...c.gHpfRuns].every(
-          (r) => r && !r.skipped && (r.normWordCount ?? 0) >= minOk && (!strictModel || r.model === pinnedModel),
+          (r) => r && !r.skipped && (!strictModel || r.model === pinnedModel),
         );
       };
 
@@ -1018,17 +995,17 @@ async function runBenchmark(
           console.log(`\n[Gemini x${geminiRuns}] ${c.item.id} (${c.item.language}, ${c.item.zone}) -> reused valid checkpoint.`);
           continue;
         }
-        console.log(`\n[Gemini x${geminiRuns}] ${c.item.id} (${c.item.language}, ${c.item.zone}, ${c.refWords} words)`);
+        console.log(`\n[Gemini x${geminiRuns}] ${c.item.id} (${c.item.language}, ${c.item.zone}, ${c.durationSec}s, T=${FIXED_GEMINI_TEMPERATURE})`);
         const gRawBuf = toGeminiBuf(c.rawWavBuf, c.decoded.samples, c.decoded.sampleRate);
         const gHpfBuf = toGeminiBuf(c.filteredWavBuf, c.filteredSamples, c.decoded.sampleRate);
         console.log(`  Payload size: ${(gRawBuf.length / (1024 * 1024)).toFixed(2)} MB (16 kHz PCM WAV)`);
         c.geminiModelsUsed.clear();
-        c.gRawRuns = await runGeminiMulti(gRawBuf, c.item.language, geminiRuns, c.refWords, `${c.item.id} Raw`, {
+        c.gRawRuns = await runGeminiMulti(gRawBuf, c.item.language, geminiRuns, `${c.item.id} Raw`, {
           samples: c.decoded.samples,
           sampleRate: c.decoded.sampleRate,
           refSamplesForSplit: c.decoded.samples,
         }, { strictModel });
-        c.gHpfRuns = await runGeminiMulti(gHpfBuf, c.item.language, geminiRuns, c.refWords, `${c.item.id} HPF`, {
+        c.gHpfRuns = await runGeminiMulti(gHpfBuf, c.item.language, geminiRuns, `${c.item.id} HPF`, {
           samples: c.filteredSamples,
           sampleRate: c.decoded.sampleRate,
           refSamplesForSplit: c.decoded.samples,
@@ -1051,6 +1028,10 @@ async function runBenchmark(
     if (!skipWhisper && (useLocalWhisper || process.env.OPENAI_API_KEY || whisperCmd)) {
       console.log(`\n[Whisper Base] Transcribing ${clipItems.length} clips (Raw + HPF)...`);
       for (const c of clipItems) {
+        if (c.wBaseRaw && !c.wBaseRaw.skipped && c.wBaseHpf && !c.wBaseHpf.skipped) {
+          console.log(`  ${c.item.id}: reused Whisper Base checkpoint.`);
+          continue;
+        }
         c.wBaseRaw = await transcribeWithWhisper(c.item.wavPath, c.rawWavBuf, c.decoded.samples, c.decoded.sampleRate, c.item.language, whisperCmd, useLocalWhisper, "Xenova/whisper-base");
         c.wBaseHpf = await transcribeWithWhisper(c.hpfPath, c.filteredWavBuf, c.filteredSamples, c.decoded.sampleRate, c.item.language, whisperCmd, useLocalWhisper, "Xenova/whisper-base");
         saveCheckpoint();
@@ -1065,6 +1046,10 @@ async function runBenchmark(
     if (!skipWhisper && useLocalWhisper && !skipLargeWhisper) {
       console.log(`\n[Whisper Large-v3-Turbo] Transcribing ${clipItems.length} clips (Raw + HPF)...`);
       for (const c of clipItems) {
+        if (c.wLargeRaw && !c.wLargeRaw.skipped && c.wLargeHpf && !c.wLargeHpf.skipped) {
+          console.log(`  ${c.item.id}: reused Whisper Large-v3-Turbo checkpoint.`);
+          continue;
+        }
         c.wLargeRaw = await transcribeWithWhisper(c.item.wavPath, c.rawWavBuf, c.decoded.samples, c.decoded.sampleRate, c.item.language, whisperCmd, true, "onnx-community/whisper-large-v3-turbo");
         c.wLargeHpf = await transcribeWithWhisper(c.hpfPath, c.filteredWavBuf, c.filteredSamples, c.decoded.sampleRate, c.item.language, whisperCmd, true, "onnx-community/whisper-large-v3-turbo");
         saveCheckpoint();
@@ -1073,6 +1058,28 @@ async function runBenchmark(
         console.log(`  ${c.item.id}: Raw=${mRaw.werPct}% (${mRaw.distance}w) | HPF=${mHpf.werPct}% (${mHpf.distance}w)`);
       }
       await disposeLocalWhisperPipeline("onnx-community/whisper-large-v3-turbo");
+    }
+
+    // Stage 4: KSC2-trained Kazakh Whisper baseline (Jazira1992/kk-whisper-small, ONNX Q8)
+    const kkClips = clipItems.filter((c) => c.item.language === "Kazakh");
+    if (!skipWhisper && useLocalWhisper && kkClips.length > 0) {
+      console.log(`\n[KSC2 Kazakh Whisper (Jazira1992/kk-whisper-small, q8)] Transcribing ${kkClips.length} Kazakh clips (Raw + HPF)...`);
+      try {
+        for (const c of kkClips) {
+          c.wKkRaw = await transcribeWithWhisper(c.item.wavPath, c.rawWavBuf, c.decoded.samples, c.decoded.sampleRate, c.item.language, whisperCmd, true, "Jazira1992/kk-whisper-small", { dtype: "q8" });
+          c.wKkHpf = await transcribeWithWhisper(c.hpfPath, c.filteredWavBuf, c.filteredSamples, c.decoded.sampleRate, c.item.language, whisperCmd, true, "Jazira1992/kk-whisper-small", { dtype: "q8" });
+          saveCheckpoint();
+          const mRaw = computeWerCer(c.item.referenceText, c.wKkRaw.text, c.item.language);
+          const mHpf = computeWerCer(c.item.referenceText, c.wKkHpf.text, c.item.language);
+          console.log(`  ${c.item.id} [kk-whisper-small]: Raw=${mRaw.werPct}% (${mRaw.distance}w) | HPF=${mHpf.werPct}% (${mHpf.distance}w)`);
+        }
+        kkWhisperStatus = "completed";
+      } catch (err) {
+        kkWhisperStatus = `failed: ${err?.message || String(err)}`;
+        console.warn(`  [KSC2 Kazakh Whisper skipped] ${kkWhisperStatus}`);
+      } finally {
+        await disposeLocalWhisperPipeline("Jazira1992/kk-whisper-small", { dtype: "q8" });
+      }
     }
   }
 
@@ -1108,6 +1115,8 @@ async function runBenchmark(
     const wBaseHpfM = c.wBaseHpf && !c.wBaseHpf.skipped ? computeWerCer(c.item.referenceText, c.wBaseHpf.text, c.item.language) : null;
     const wLargeRawM = c.wLargeRaw && !c.wLargeRaw.skipped ? computeWerCer(c.item.referenceText, c.wLargeRaw.text, c.item.language) : null;
     const wLargeHpfM = c.wLargeHpf && !c.wLargeHpf.skipped ? computeWerCer(c.item.referenceText, c.wLargeHpf.text, c.item.language) : null;
+    const wKkRawM = c.wKkRaw && !c.wKkRaw.skipped ? computeWerCer(c.item.referenceText, c.wKkRaw.text, c.item.language) : null;
+    const wKkHpfM = c.wKkHpf && !c.wKkHpf.skipped ? computeWerCer(c.item.referenceText, c.wKkHpf.text, c.item.language) : null;
 
     rows.push({
       id: c.item.id,
@@ -1139,6 +1148,10 @@ async function runBenchmark(
       wBaseHpfWer: wBaseHpfM?.werPct ?? "",
       wBaseRawErr: wBaseRawM?.distance ?? "",
       wBaseHpfErr: wBaseHpfM?.distance ?? "",
+      wKkRawWer: wKkRawM?.werPct ?? "",
+      wKkHpfWer: wKkHpfM?.werPct ?? "",
+      wKkRawErr: wKkRawM?.distance ?? "",
+      wKkHpfErr: wKkHpfM?.distance ?? "",
     });
 
     transcriptLogs.push({
@@ -1154,6 +1167,8 @@ async function runBenchmark(
       whisperLargeHpfText: c.wLargeHpf?.text ?? "",
       whisperBaseRawText: c.wBaseRaw?.text ?? "",
       whisperBaseHpfText: c.wBaseHpf?.text ?? "",
+      kkWhisperSmallRawText: c.wKkRaw?.text ?? "",
+      kkWhisperSmallHpfText: c.wKkHpf?.text ?? "",
     });
   }
 
@@ -1178,31 +1193,45 @@ async function runBenchmark(
   };
 
   const md = [
-    `# Paired Acoustic Filtering & ASR Benchmark (${outPrefix}, geminiRuns=${geminiRuns})`,
+    `# Paired Acoustic Filtering & ASR Benchmark (${outPrefix}, geminiRuns=${geminiRuns}, T=${FIXED_GEMINI_TEMPERATURE}, oracleFree=true)`,
     "",
-    "| Recording ID | Lang | Zone | Dur (s) | Ref Words | SNR_bb Raw -> HPF (dB) | Gemini Raw WER (%) | Gemini HPF WER (%) | Gemini Errs (R->H) | Whisper-Large-v3T WER (R->H) | Whisper-Base WER (R->H) |",
-    "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+    "| Recording ID | Lang | Zone | Dur (s) | Ref Words | P90/P10 Raw -> HPF (dB) | Gemini Raw WER (%) | Gemini HPF WER (%) | Gemini Errs (R->H) | Whisper-Large-v3T WER (R->H) | Whisper-Base WER (R->H) | KSC2-kk-small (R->H) |",
+    "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
   ];
   for (const r of rows) {
+    const kkCol = r.wKkRawWer !== "" ? `${r.wKkRawWer} -> ${r.wKkHpfWer}` : "—";
     md.push(
       `| ${r.id} | ${r.language} | ${r.zone} | ${r.durationSec} | ${r.refWords} | ${r.rawSnrDb} -> ${r.hpfSnrDb} | ` +
         `${r.geminiRawWerMean}±${r.geminiRawWerSd} | ${r.geminiHpfWerMean}±${r.geminiHpfWerSd} | ${r.geminiRawErrMean} -> ${r.geminiHpfErrMean} | ` +
-        `${r.wLargeRawWer} -> ${r.wLargeHpfWer} | ${r.wBaseRawWer} -> ${r.wBaseHpfWer} |`,
+        `${r.wLargeRawWer} -> ${r.wLargeHpfWer} | ${r.wBaseRawWer} -> ${r.wBaseHpfWer} | ${kkCol} |`,
     );
   }
   const langs = Array.from(new Set(rows.map((r) => r.language)));
   for (const lang of langs) {
     const sub = rows.filter((r) => r.language === lang);
+    const kkMeanCol = lang === "Kazakh" ? `${fmt(sub.map((x) => x.wKkRawWer))} -> ${fmt(sub.map((x) => x.wKkHpfWer))}` : "—";
     md.push(
       `| **${lang} Mean±SD** | **${lang}** | **N=${sub.length}** | ${fmt(sub.map((x) => x.durationSec))} | ${fmt(sub.map((x) => x.refWords))} | ` +
         `${fmt(sub.map((x) => x.rawSnrDb))} -> ${fmt(sub.map((x) => x.hpfSnrDb))} | ` +
         `${fmt(sub.map((x) => x.geminiRawWerMean))} | ${fmt(sub.map((x) => x.geminiHpfWerMean))} | ${fmt(sub.map((x) => x.geminiRawErrMean))} -> ${fmt(sub.map((x) => x.geminiHpfErrMean))} | ` +
-        `${fmt(sub.map((x) => x.wLargeRawWer))} -> ${fmt(sub.map((x) => x.wLargeHpfWer))} | ${fmt(sub.map((x) => x.wBaseRawWer))} -> ${fmt(sub.map((x) => x.wBaseHpfWer))} |`,
+        `${fmt(sub.map((x) => x.wLargeRawWer))} -> ${fmt(sub.map((x) => x.wLargeHpfWer))} | ${fmt(sub.map((x) => x.wBaseRawWer))} -> ${fmt(sub.map((x) => x.wBaseHpfWer))} | ${kkMeanCol} |`,
     );
   }
 
   let statsObj = {};
   if (!acousticOnly) {
+    statsObj.metadata = {
+      experimentDate: new Date().toISOString().slice(0, 10),
+      geminiModel: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+      fixedTemperature: FIXED_GEMINI_TEMPERATURE,
+      oracleFree: true,
+      whisperExplicitLanguage: true,
+      durationChunkThresholdSec: DURATION_CHUNK_THRESHOLD_SEC,
+      targetChunkWindowSec: TARGET_CHUNK_WINDOW_SEC,
+      kkWhisperModel: "Jazira1992/kk-whisper-small",
+      kkWhisperStatus,
+    };
+
     const computeSuite = (subset, label) => {
       const out = { label, n: subset.length };
       const addTest = (key, rawKey, hpfKey) => {
@@ -1217,6 +1246,8 @@ async function runBenchmark(
       addTest("whisperLargeErr", "wLargeRawErr", "wLargeHpfErr");
       addTest("whisperBaseWer", "wBaseRawWer", "wBaseHpfWer");
       addTest("whisperBaseErr", "wBaseRawErr", "wBaseHpfErr");
+      addTest("whisperKkWer", "wKkRawWer", "wKkHpfWer");
+      addTest("whisperKkErr", "wKkRawErr", "wKkHpfErr");
       return out;
     };
 

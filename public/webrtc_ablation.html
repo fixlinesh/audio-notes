@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L-easy — Controlled Browser WebRTC Ablation Recorder (EC/NS/AGC ON vs OFF)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .script-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 15px;
+      margin: 12px 0;
+      color: #e2e8f0;
+    }
+    .take-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px) { .take-grid { grid-template-columns: 1fr; } }
+    .take-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .take-box h3 { margin: 0 0 6px; font-size: 14px; }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 8px;
+    }
+    .btn-rec { background: var(--accent); color: #0f172a; }
+    .btn-stop { background: var(--red); color: #fff; }
+    .btn-dl { background: var(--green); color: #052e16; text-decoration: none; display: inline-block; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .meter-wrap {
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .meter-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #38bdf8, #f59e0b);
+      transition: width 60ms linear;
+    }
+    code { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Controlled WebRTC Ablation Recorder (L-easy)</h1>
+    <p class="muted">
+      Запишите по порядку 3 коротких отрывка (<strong>EN → RU → KZ</strong>), по 2 дубля каждый (~40–50 сек) в реальной комнате/аудитории:
+      один с включённым браузерным DSP (<code>WebRTC ON</code>) и один с отключённым (<code>WebRTC OFF</code>, как в L-easy).
+      Порядок дублей чередуется для баланса (counterbalanced: <code>ON→OFF</code>, <code>OFF→ON</code>, <code>ON→OFF</code>).
+      Страница проверяет реальные <code>track.getSettings()</code> и сохраняет чистый <code>48 kHz mono 16-bit PCM WAV</code>.
+    </p>
+    <div id="liveBar" style="margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;">
+        <span id="recState">Ожидание записи...</span>
+        <span id="recStats">0.0 s · — dBFS</span>
+      </div>
+      <div class="meter-wrap"><div class="meter-bar" id="meterBar"></div></div>
+      <div id="settingsCheck" class="muted"></div>
+    </div>
+    <button class="btn btn-rec" id="dlMetaBtn" type="button">⬇ Скачать webrtc_session_meta.json</button>
+  </div>
+
+  <div id="clipsContainer"></div>
+</div>
+
+<script>
+const SCRIPTS = [
+  {
+    clipId: "WB_EN",
+    language: "English",
+    title: "1. English — Discrete-Time Signal Sampling & Nyquist Limit",
+    takes: [
+      { key: "on", label: "Take A — WebRTC ON (EC=true, NS=true, AGC=true)", webRtc: true, fileName: "wb_en_on.wav" },
+      { key: "off", label: "Take B — WebRTC OFF (EC=false, NS=false, AGC=false)", webRtc: false, fileName: "wb_en_off.wav" }
+    ],
+    referenceText: "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog to digital converter samples the voltage at fixed intervals. According to the Nyquist Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below eight kilohertz, browser capture at forty eight kilohertz preserves vocal formants cleanly while still retaining room rumble below one hundred twenty hertz."
+  },
+  {
+    clipId: "WB_RU",
+    language: "Russian",
+    title: "2. Russian — Хеш-таблицы и разрешение коллизий (сначала OFF, затем ON)",
+    takes: [
+      { key: "off", label: "Take A — WebRTC OFF (EC=false, NS=false, AGC=false)", webRtc: false, fileName: "wb_ru_off.wav" },
+      { key: "on", label: "Take B — WebRTC ON (EC=true, NS=true, AGC=true)", webRtc: true, fileName: "wb_ru_on.wav" }
+    ],
+    referenceText: "На сегодняшней лекции разберем хеш таблицы и способы разрешения коллизий при поиске данных. Когда хеш функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже семидесяти процентов."
+  },
+  {
+    clipId: "WB_KZ",
+    language: "Kazakh",
+    title: "3. Kazakh — Алгоритмдердің уақыттық күрделілігі және сұрыптау",
+    takes: [
+      { key: "on", label: "Take A — WebRTC ON (EC=true, NS=true, AGC=true)", webRtc: true, fileName: "wb_kz_on.wav" },
+      { key: "off", label: "Take B — WebRTC OFF (EC=false, NS=false, AGC=false)", webRtc: false, fileName: "wb_kz_off.wav" }
+    ],
+    referenceText: "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады, сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді."
+  }
+];
+
+const sessionMeta = { recordedAt: new Date().toISOString(), userAgent: navigator.userAgent, takes: {} };
+let activeRec = null;
+
+function encodeWav16(chunks, sampleRate) {
+  const totalLen = chunks.reduce((s, c) => s + c.length, 0);
+  const dataBytes = totalLen * 2;
+  const buf = new ArrayBuffer(44 + dataBytes);
+  const v = new DataView(buf);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+  writeStr(0, "RIFF"); v.setUint32(4, 36 + dataBytes, true); writeStr(8, "WAVE");
+  writeStr(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  writeStr(36, "data"); v.setUint32(40, dataBytes, true);
+  let offset = 44;
+  for (const ch of chunks) {
+    for (let i = 0; i < ch.length; i++) {
+      const clamped = Math.max(-1, Math.min(1, ch[i]));
+      v.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+      offset += 2;
+    }
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+async function startTake(clip, take, statusEl, dlSlot) {
+  if (activeRec) {
+    alert("Сначала остановите текущую запись.");
+    return;
+  }
+  const constraints = {
+    audio: {
+      echoCancellation: take.webRtc,
+      noiseSuppression: take.webRtc,
+      autoGainControl: take.webRtc,
+      channelCount: 1
+    }
+  };
+  const stream = await navigator.mediaDevices.getUserMedia(constraints);
+  const track = stream.getAudioTracks()[0];
+  const settings = track.getSettings ? track.getSettings() : {};
+  document.getElementById("settingsCheck").innerHTML =
+    `Verified <code>getSettings()</code>: <code>EC=${settings.echoCancellation}</code>, <code>NS=${settings.noiseSuppression}</code>, <code>AGC=${settings.autoGainControl}</code>, <code>rate=${settings.sampleRate}</code>`;
+
+  const ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+  const src = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(4096, 1, 1);
+  const mute = ctx.createGain();
+  mute.gain.value = 0;
+  const chunks = [];
+  const startedAt = performance.now();
+
+  proc.onaudioprocess = (ev) => {
+    const input = ev.inputBuffer.getChannelData(0);
+    chunks.push(new Float32Array(input));
+    let sq = 0;
+    for (let i = 0; i < input.length; i++) sq += input[i] * input[i];
+    const rms = Math.sqrt(sq / input.length) || 1e-5;
+    const dbfs = 20 * Math.log10(rms);
+    const sec = (performance.now() - startedAt) / 1000;
+    document.getElementById("recStats").textContent = `${sec.toFixed(1)} s · ${dbfs.toFixed(1)} dBFS`;
+    const pct = Math.max(0, Math.min(100, ((dbfs + 60) / 60) * 100));
+    document.getElementById("meterBar").style.width = `${pct}%`;
+  };
+
+  src.connect(proc);
+  proc.connect(mute);
+  mute.connect(ctx.destination);
+
+  document.getElementById("recState").textContent = `● Идёт запись: ${take.fileName}`;
+  statusEl.textContent = "Запись идёт...";
+
+  activeRec = {
+    stop: async () => {
+      proc.disconnect(); src.disconnect(); mute.disconnect();
+      stream.getTracks().forEach(t => t.stop());
+      const sr = ctx.sampleRate;
+      await ctx.close();
+      const durSec = chunks.reduce((s, c) => s + c.length, 0) / sr;
+      const blob = encodeWav16(chunks, sr);
+      const url = URL.createObjectURL(blob);
+      dlSlot.innerHTML = `<a class="btn btn-dl" href="${url}" download="${take.fileName}">⬇ ${take.fileName} (${durSec.toFixed(1)}s)</a>`;
+      statusEl.textContent = `✓ Готово (${durSec.toFixed(1)} s @ ${sr} Hz)`;
+      document.getElementById("recState").textContent = "Запись остановлена.";
+      document.getElementById("meterBar").style.width = "0%";
+      sessionMeta.takes[take.fileName] = { clipId: clip.clipId, language: clip.language, webRtc: take.webRtc, sampleRate: sr, durationSec: Number(durSec.toFixed(2)), verifiedTrackSettings: settings };
+      activeRec = null;
+    }
+  };
+}
+
+const container = document.getElementById("clipsContainer");
+for (const clip of SCRIPTS) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <h2 style="margin:0 0 6px;font-size:16px;">${clip.title}</h2>
+    <div class="script-box">${clip.referenceText}</div>
+    <div class="take-grid" id="grid_${clip.clipId}"></div>
+  `;
+  const grid = card.querySelector(`#grid_${clip.clipId}`);
+  for (const take of clip.takes) {
+    const domKey = `${clip.clipId}_${take.key}`;
+    const box = document.createElement("div");
+    box.className = "take-box";
+    box.innerHTML = `
+      <h3>${take.label}</h3>
+      <div class="muted" id="st_${domKey}">Не записано</div>
+      <div>
+        <button class="btn btn-rec" id="rec_${domKey}" type="button">● Записать</button>
+        <button class="btn btn-stop" id="stp_${domKey}" type="button" disabled>■ Стоп</button>
+      </div>
+      <div id="dl_${domKey}"></div>
+    `;
+    const stEl = box.querySelector(`#st_${domKey}`);
+    const recBtn = box.querySelector(`#rec_${domKey}`);
+    const stpBtn = box.querySelector(`#stp_${domKey}`);
+    const dlSlot = box.querySelector(`#dl_${domKey}`);
+    recBtn.addEventListener("click", async () => {
+      try {
+        recBtn.disabled = true; stpBtn.disabled = false;
+        await startTake(clip, take, stEl, dlSlot);
+      } catch (e) {
+        recBtn.disabled = false; stpBtn.disabled = true;
+        alert("Ошибка доступа к микрофону: " + e.message);
+      }
+    });
+    stpBtn.addEventListener("click", async () => {
+      if (activeRec) await activeRec.stop();
+      recBtn.disabled = false; stpBtn.disabled = true;
+    });
+    grid.appendChild(box);
+  }
+  container.appendChild(card);
+}
+
+document.getElementById("dlMetaBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(sessionMeta, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "webrtc_session_meta.json";
+  a.click();
+});
+</script>
+</body>
+</html>

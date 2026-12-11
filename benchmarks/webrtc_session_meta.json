@@ -1,0 +1,120 @@
+{
+  "recordedAt": "2026-12-11T15:14:09.635Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "takes": {
+    "wb_en_on.wav": {
+      "clipId": "WB_EN",
+      "language": "English",
+      "webRtc": true,
+      "sampleRate": 48000,
+      "durationSec": 39.85,
+      "verifiedTrackSettings": {
+        "autoGainControl": true,
+        "channelCount": 1,
+        "deviceId": "ab1c8c6f5f61cd1eb596e84969519bd2e6623574b62547b82fa433c4982efb90",
+        "echoCancellation": true,
+        "groupId": "6c81a98670e2db76cef3b9a3f888ec0e762484acf34a3d247c1dcee237b34276",
+        "latency": 0.01,
+        "noiseSuppression": true,
+        "sampleRate": 48000,
+        "sampleSize": 16,
+        "voiceIsolation": false
+      }
+    },
+    "wb_en_off.wav": {
+      "clipId": "WB_EN",
+      "language": "English",
+      "webRtc": false,
+      "sampleRate": 48000,
+      "durationSec": 40.28,
+      "verifiedTrackSettings": {
+        "autoGainControl": false,
+        "channelCount": 2,
+        "deviceId": "ab1c8c6f5f61cd1eb596e84969519bd2e6623574b62547b82fa433c4982efb90",
+        "echoCancellation": false,
+        "groupId": "6c81a98670e2db76cef3b9a3f888ec0e762484acf34a3d247c1dcee237b34276",
+        "latency": 0.01,
+        "noiseSuppression": false,
+        "sampleRate": 48000,
+        "sampleSize": 16,
+        "voiceIsolation": false
+      }
+    },
+    "wb_ru_off.wav": {
+      "clipId": "WB_RU",
+      "language": "Russian",
+      "webRtc": false,
+      "sampleRate": 48000,
+      "durationSec": 32.94,
+      "verifiedTrackSettings": {
+        "autoGainControl": false,
+        "channelCount": 2,
+        "deviceId": "ab1c8c6f5f61cd1eb596e84969519bd2e6623574b62547b82fa433c4982efb90",
+        "echoCancellation": false,
+        "groupId": "6c81a98670e2db76cef3b9a3f888ec0e762484acf34a3d247c1dcee237b34276",
+        "latency": 0.01,
+        "noiseSuppression": false,
+        "sampleRate": 48000,
+        "sampleSize": 16,
+        "voiceIsolation": false
+      }
+    },
+    "wb_ru_on.wav": {
+      "clipId": "WB_RU",
+      "language": "Russian",
+      "webRtc": true,
+      "sampleRate": 48000,
+      "durationSec": 33.96,
+      "verifiedTrackSettings": {
+        "autoGainControl": true,
+        "channelCount": 1,
+        "deviceId": "ab1c8c6f5f61cd1eb596e84969519bd2e6623574b62547b82fa433c4982efb90",
+        "echoCancellation": true,
+        "groupId": "6c81a98670e2db76cef3b9a3f888ec0e762484acf34a3d247c1dcee237b34276",
+        "latency": 0.01,
+        "noiseSuppression": true,
+        "sampleRate": 48000,
+        "sampleSize": 16,
+        "voiceIsolation": false
+      }
+    },
+    "wb_kz_on.wav": {
+      "clipId": "WB_KZ",
+      "language": "Kazakh",
+      "webRtc": true,
+      "sampleRate": 48000,
+      "durationSec": 33.79,
+      "verifiedTrackSettings": {
+        "autoGainControl": true,
+        "channelCount": 1,
+        "deviceId": "ab1c8c6f5f61cd1eb596e84969519bd2e6623574b62547b82fa433c4982efb90",
+        "echoCancellation": true,
+        "groupId": "6c81a98670e2db76cef3b9a3f888ec0e762484acf34a3d247c1dcee237b34276",
+        "latency": 0.01,
+        "noiseSuppression": true,
+        "sampleRate": 48000,
+        "sampleSize": 16,
+        "voiceIsolation": false
+      }
+    },
+    "wb_kz_off.wav": {
+      "clipId": "WB_KZ",
+      "language": "Kazakh",
+      "webRtc": false,
+      "sampleRate": 48000,
+      "durationSec": 30.72,
+      "verifiedTrackSettings": {
+        "autoGainControl": false,
+        "channelCount": 2,
+        "deviceId": "ab1c8c6f5f61cd1eb596e84969519bd2e6623574b62547b82fa433c4982efb90",
+        "echoCancellation": false,
+        "groupId": "6c81a98670e2db76cef3b9a3f888ec0e762484acf34a3d247c1dcee237b34276",
+        "latency": 0.01,
+        "noiseSuppression": false,
+        "sampleRate": 48000,
+        "sampleSize": 16,
+        "voiceIsolation": false
+      }
+    }
+  }
+}

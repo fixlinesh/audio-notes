@@ -1,26 +1,28 @@
-# Paired Acoustic Filtering & ASR Benchmark (all_10, geminiRuns=5)
+# Paired Acoustic Filtering & ASR Benchmark (all_10, geminiRuns=5, T=0.2, oracleFree=true)
 
-| Recording ID | Lang | Zone | Dur (s) | Ref Words | SNR_bb Raw -> HPF (dB) | Gemini Raw WER (%) | Gemini HPF WER (%) | Gemini Errs (R->H) | Whisper-Large-v3T WER (R->H) | Whisper-Base WER (R->H) |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| EN_01_STATS | English | Quiet | 89.09 | 208 | 27.58 -> 27.59 | 6.25±1.52 | 5.67±1.42 | 13 -> 11.8 | 8.17 -> 8.65 | 24.52 -> 23.08 |
-| EN_02_SOURCES | English | Moderate | 127.47 | 282 | 30.29 -> 30 | 10.56±1.19 | 9.29±0.95 | 29.8 -> 26.2 | 10.64 -> 17.73 | 21.63 -> 21.28 |
-| EN_03_MUSEUM | English | Noisy_1 | 152.41 | 275 | 28.47 -> 28.77 | 3.93±0.9 | 4.51±1.05 | 10.8 -> 12.4 | 5.45 -> 5.82 | 12.36 -> 18.55 |
-| EN_04_BUMPS | English | Noisy_2 | 137.9 | 299 | 29.92 -> 30.44 | 10.3±1.09 | 9.63±1.02 | 30.8 -> 28.8 | 9.7 -> 9.36 | 22.41 -> 20.74 |
-| RU_01_QUIET | Russian | Quiet | 122.64 | 208 | 38.19 -> 43.54 | 5±1.05 | 4.62±0.55 | 10.4 -> 9.6 | 6.73 -> 8.17 | 33.65 -> 33.17 |
-| RU_02_MODERATE | Russian | Moderate | 122.64 | 208 | 15 -> 20.13 | 7.5±1.58 | 5.87±1.33 | 15.6 -> 12.2 | 11.54 -> 12.5 | 34.62 -> 33.17 |
-| RU_03_NOISY | Russian | Noisy | 122.64 | 208 | 7.51 -> 12.36 | 14.52±1.2 | 19.13±1.29 | 30.2 -> 39.8 | 17.79 -> 17.31 | 47.6 -> 47.6 |
-| KZ_01_QUIET | Kazakh | Quiet | 171.42 | 201 | 53.9 -> 55.02 | 15.52±4.79 | 15.52±5.94 | 31.2 -> 31.2 | 28.86 -> 24.88 | 179.6 -> 155.72 |
-| KZ_02_MODERATE | Kazakh | Moderate | 171.42 | 201 | 15.01 -> 20.25 | 25.97±5.91 | 16.92±7.81 | 52.2 -> 34 | 52.74 -> 48.76 | 180.1 -> 134.83 |
-| KZ_03_NOISY | Kazakh | Noisy | 171.42 | 201 | 7.51 -> 12.32 | 16.32±2.42 | 17.71±2.07 | 32.8 -> 35.6 | 58.21 -> 70.65 | 133.83 -> 158.71 |
-| **English Mean±SD** | **English** | **N=4** | 126.72 ± 27.09 | 266 ± 39.96 | 29.07 ± 1.26 -> 29.2 ± 1.29 | 7.76 ± 3.23 | 7.28 ± 2.57 | 21.1 ± 10.67 -> 19.8 ± 8.96 | 8.49 ± 2.27 -> 10.39 ± 5.13 | 20.23 ± 5.39 -> 20.91 ± 1.87 |
-| **Russian Mean±SD** | **Russian** | **N=3** | 122.64 ± 0 | 208 ± 0 | 20.23 ± 16 -> 25.34 ± 16.23 | 9.01 ± 4.94 | 9.87 ± 8.04 | 18.73 ± 10.27 -> 20.53 ± 16.74 | 12.02 ± 5.55 -> 12.66 ± 4.57 | 38.62 ± 7.79 -> 37.98 ± 8.33 |
-| **Kazakh Mean±SD** | **Kazakh** | **N=3** | 171.42 ± 0 | 201 ± 0 | 25.47 ± 24.9 -> 29.2 ± 22.71 | 19.27 ± 5.82 | 16.72 ± 1.11 | 38.73 ± 11.69 -> 33.6 ± 2.23 | 46.6 ± 15.61 -> 48.1 ± 22.89 | 164.51 ± 26.57 -> 149.75 ± 13.01 |
+| Recording ID | Lang | Zone | Dur (s) | Ref Words | P90/P10 Raw -> HPF (dB) | Gemini Raw WER (%) | Gemini HPF WER (%) | Gemini Errs (R->H) | Whisper-Large-v3T WER (R->H) | Whisper-Base WER (R->H) | KSC2-kk-small (R->H) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| EN_01_STATS | English | Quiet | 89.09 | 208 | 27.58 -> 27.59 | 6.92±2.08 | 6.92±1.42 | 14.4 -> 14.4 | 8.17 -> 8.65 | 24.52 -> 23.08 | — |
+| EN_02_SOURCES | English | Moderate | 127.47 | 282 | 30.29 -> 30 | 10.78±1.05 | 12.27±1.14 | 30.4 -> 34.6 | 10.64 -> 17.73 | 21.63 -> 21.28 | — |
+| EN_03_MUSEUM | English | Noisy_1 | 152.41 | 275 | 28.47 -> 28.77 | 7.35±0.54 | 6.33±0.75 | 20.2 -> 17.4 | 5.45 -> 5.82 | 12.36 -> 18.55 | — |
+| EN_04_BUMPS | English | Noisy_2 | 137.9 | 299 | 29.92 -> 30.44 | 9.43±0.49 | 8.36±0.94 | 28.2 -> 25 | 9.7 -> 9.36 | 22.41 -> 20.74 | — |
+| RU_01_QUIET | Russian | Quiet | 113.76 | 164 | 38.18 -> 40.38 | 2.56±0.9 | 3.17±1 | 4.2 -> 5.2 | 8.54 -> 8.54 | 16.46 -> 18.29 | — |
+| RU_02_MODERATE | Russian | Moderate | 105.96 | 173 | 15 -> 20.18 | 12.37±2.47 | 10.17±2.23 | 21.4 -> 17.6 | 12.14 -> 12.14 | 41.62 -> 42.2 | — |
+| RU_03_NOISY | Russian | Noisy | 109.86 | 197 | 7.5 -> 12.48 | 9.64±0.95 | 10.76±1.1 | 19 -> 21.2 | 11.68 -> 11.17 | 41.62 -> 40.61 | — |
+| KZ_01_QUIET | Kazakh | Quiet | 174.9 | 190 | 56.78 -> 58.06 | 10.84±1.61 | 14.21±4.81 | 20.6 -> 27 | 26.32 -> 27.37 | 115.79 -> 177.37 | 26.84 -> 27.89 |
+| KZ_02_MODERATE | Kazakh | Moderate | 130.86 | 144 | 15 -> 20.06 | 19.72±3.13 | 24.72±1.26 | 28.4 -> 35.6 | 54.17 -> 55.56 | 162.5 -> 142.36 | 38.19 -> 43.75 |
+| KZ_03_NOISY | Kazakh | Noisy | 184.5 | 185 | 7.5 -> 12.43 | 41.19±3.55 | 41.19±8.34 | 76.2 -> 76.2 | 75.14 -> 76.22 | 202.16 -> 201.62 | 41.62 -> 82.7 |
+| **English Mean±SD** | **English** | **N=4** | 126.72 ± 27.09 | 266 ± 39.96 | 29.07 ± 1.26 -> 29.2 ± 1.29 | 8.62 ± 1.81 | 8.47 ± 2.67 | 23.3 ± 7.38 -> 22.85 ± 9.01 | 8.49 ± 2.27 -> 10.39 ± 5.13 | 20.23 ± 5.39 -> 20.91 ± 1.87 | — |
+| **Russian Mean±SD** | **Russian** | **N=3** | 109.86 ± 3.9 | 178 ± 17.06 | 20.23 ± 15.99 -> 24.35 ± 14.41 | 8.19 ± 5.06 | 8.03 ± 4.22 | 14.87 ± 9.32 -> 14.67 ± 8.39 | 10.79 ± 1.96 -> 10.62 ± 1.86 | 33.23 ± 14.53 -> 33.7 ± 13.37 | — |
+| **Kazakh Mean±SD** | **Kazakh** | **N=3** | 163.42 ± 28.6 | 173 ± 25.24 | 26.43 ± 26.55 -> 30.18 ± 24.44 | 23.92 ± 15.6 | 26.71 ± 13.6 | 41.73 ± 30.1 -> 46.27 ± 26.28 | 51.88 ± 24.49 -> 53.05 ± 24.52 | 160.15 ± 43.23 -> 173.78 ± 29.79 | 35.55 ± 7.74 -> 51.45 ± 28.2 |
 
 ## Paired Wilcoxon Signed-Rank & Sign Test Summary (Raw vs. 120 Hz HPF)
 
-- **geminiWer (N=10, n_eff=9, exact_twosided)**: improved=6, worsened=3, tied=1 | W=16.5, exact p=0.52 (0.5156), approx p=0.4768, Sign test p=0.51
-- **geminiErr (N=10, n_eff=9, exact_twosided)**: improved=6, worsened=3, tied=1 | W=16, exact p=0.50 (0.4961), approx p=0.4413, Sign test p=0.51
-- **whisperLargeWer (N=10, n_eff=10, exact_twosided)**: improved=4, worsened=6, tied=0 | W=19.5, exact p=0.45 (0.4492), approx p=0.4142, Sign test p=0.75
-- **whisperLargeErr (N=10, n_eff=10, exact_twosided)**: improved=4, worsened=6, tied=0 | W=20, exact p=0.49 (0.4941), approx p=0.4413, Sign test p=0.75
-- **whisperBaseWer (N=10, n_eff=9, exact_twosided)**: improved=7, worsened=2, tied=1 | W=14, exact p=0.36 (0.3594), approx p=0.3139, Sign test p=0.18
-- **whisperBaseErr (N=10, n_eff=9, exact_twosided)**: improved=7, worsened=2, tied=1 | W=14, exact p=0.34 (0.3438), approx p=0.3131, Sign test p=0.18
+- **geminiWer (N=10, n_eff=8, exact_twosided)**: improved=3, worsened=5, tied=2 | W=11, exact p=0.38 (0.3828), approx p=0.327, Sign test p=0.73
+- **geminiErr (N=10, n_eff=8, exact_twosided)**: improved=3, worsened=5, tied=2 | W=12, exact p=0.46 (0.4609), approx p=0.4008, Sign test p=0.73
+- **whisperLargeWer (N=10, n_eff=8, exact_twosided)**: improved=2, worsened=6, tied=2 | W=5, exact p=0.08 (0.0781), approx p=0.0687, Sign test p=0.29
+- **whisperLargeErr (N=10, n_eff=8, exact_twosided)**: improved=2, worsened=6, tied=2 | W=5, exact p=0.09 (0.0859), approx p=0.064, Sign test p=0.29
+- **whisperBaseWer (N=10, n_eff=10, exact_twosided)**: improved=6, worsened=4, tied=0 | W=27, exact p=1.00 (1), approx p=0.9594, Sign test p=0.75
+- **whisperBaseErr (N=10, n_eff=10, exact_twosided)**: improved=6, worsened=4, tied=0 | W=25.5, exact p=0.86 (0.8613), approx p=0.8379, Sign test p=0.75
+- **whisperKkWer (N=3, n_eff=3, exact_twosided)**: improved=0, worsened=3, tied=0 | W=0, exact p=0.25 (0.25), approx p=0.1088, Sign test p=0.25
+- **whisperKkErr (N=3, n_eff=3, exact_twosided)**: improved=0, worsened=3, tied=0 | W=0, exact p=0.25 (0.25), approx p=0.1088, Sign test p=0.25

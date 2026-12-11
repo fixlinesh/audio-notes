@@ -1,0 +1,212 @@
+{
+  "protocol": "Kroll & Kraus (Interspeech 2024) 4-criterion 1-5 human evaluation",
+  "generatedAt": "2026-12-11T14:51:44.615Z",
+  "itemCount": 6,
+  "items": [
+    {
+      "itemId": "SYN_01_EN_EN",
+      "clipId": "EN_01_STATS",
+      "sourceLanguage": "English",
+      "outputLanguage": "English",
+      "modelUsed": "gemini-3.5-flash",
+      "temperature": 0.2,
+      "generatedAt": "2026-12-11T14:47:16.153Z",
+      "sourceTranscript": "To measure Kazakhstan's transformation, we created original graphs using data from the Central State Archive and Kozybayev research. Graph 1 shows Kazakhstan's share in Soviet wartime production: 85% of lead, 35% of copper, 60% of molybdenum, and 65% of bismuth. Nine out of ten Soviet bullets were made from Kazakh lead, while Karaganda coal output grew by 80% to replace occupied Donbas. Graph 2 shows 220 factories and over 20 cultural institutions evacuated to Kazakhstan. Alma-Ata became the wartime cinema capital. Mosfilm and Lenfilm merged there into the Central United Film Studio, producing 80% of Soviet wartime films, including Eisenstein Ivan the Terrible. Scientific evacuation also led to the founding out of the Kazakh Academy of Sciences in 1946. In conclusion, World War II turned Kazakhs from agrarian region into an industrial and scientific center, but at the cost over 600,000 lives. The front and the rear worked as one. Kazakh soldiers fought with the weapons made from Kazakh metal. For our team division, Yeraly researched the historiography, Tangirkhan made the comparative analysis, Aldiyar analyzed primary sources, and I created the statistic graphs. Thank you for watching.",
+      "output": {
+        "topicTitle": "Kazakhstan Industrial and Cultural Wartime Transformation",
+        "explanation": "During World War II, Kazakhstan underwent a profound structural transformation from an agrarian region into a major industrial, cultural, and scientific center for the Soviet Union. Based on data from the Central State Archive and Kozybayev research, the republic contributed massive proportions of vital strategic metals, including eighty-five percent of lead and sixty-five percent of bismuth. Significantly, nine out of ten Soviet bullets utilized during the war were manufactured using Kazakh lead. Furthermore, Karaganda coal production expanded by eighty percent to offset the loss of the occupied Donbas region. Industrial and cultural evacuation brought 220 factories and over twenty cultural institutions to Kazakhstan, turning Alma-Ata into the wartime cinema capital of the USSR. The merger of Mosfilm and Lenfilm into the Central United Film Studio in Alma-Ata resulted in the production of eighty percent of Soviet wartime feature films, such as Sergei Eisenstein's Ivan the Terrible. The concentration of evacuated scholars directly facilitated the establishment of the Kazakh Academy of Sciences in 1946. Ultimately, this wartime industrialization and academic expansion occurred alongside immense personal sacrifice, costing over 600,000 Kazakh lives.",
+        "simplified": "Think of Kazakhstan during World War II as a quiet countryside region that suddenly transformed into a massive powerhouse factory and creative hub to help survive a major crisis. When war broke out, Soviet leaders moved important industrial resources and creators away from dangerous frontlines directly to safety in Kazakhstan. Because of this move, Kazakh mines provided almost all the raw lead needed to make battlefield bullets, while local coal mines boosted output to keep national energy flowing. At the same time, famous movie studios combined forces in Alma-Ata to keep national entertainment alive by making top films. Scientists who relocated there helped build permanent research institutions, laying the foundation for future education and science. Although this shift brought incredible industrial growth, it also came at a deeply painful human cost of over 600,000 lives.",
+        "keyPoints": [
+          "Kazakhstan supplied 85 percent of lead, 35 percent of copper, 60 percent of molybdenum, and 65 percent of bismuth for the Soviet war effort.",
+          "Nine out of every ten bullets used by Soviet soldiers during World War II were manufactured using Kazakh lead.",
+          "Karaganda coal output expanded by 80 percent to compensate for energy losses caused by the Nazi occupation of the Donbas region.",
+          "Over 220 industrial factories and more than 20 cultural institutions were evacuated to Kazakhstan during the war.",
+          "Alma-Ata served as the Soviet cinema capital, hosting the Central United Film Studio formed by the merger of Mosfilm and Lenfilm.",
+          "The Central United Film Studio in Alma-Ata produced 80 percent of all Soviet wartime feature films, including Sergei Eisenstein's Ivan the Terrible.",
+          "The influx of evacuated academics and researchers directly led to the establishment of the Kazakh Academy of Sciences in 1946.",
+          "The wartime mobilization transformed Kazakhstan from an agrarian territory into a prominent industrial and scientific center.",
+          "This massive transformation came at a profound human cost, resulting in the sacrifice of over 600,000 Kazakh lives."
+        ],
+        "terms": [
+          "Central State Archive - The primary historical repository providing archival data on Kazakhstan's Soviet wartime economic output and institutional relocation.",
+          "Kozybayev Research - Academic historical research and statistical analysis used to evaluate Kazakhstan's wartime demographic and industrial changes.",
+          "Central United Film Studio - The consolidated wartime film production entity formed in Alma-Ata by merging the evacuated Mosfilm and Lenfilm studios.",
+          "Kazakh Academy of Sciences - The premier scientific institution in Kazakhstan, officially established in 1946 following the wartime concentration of evacuated scholars.",
+          "Karaganda Coal Basin - A major energy-producing hub in Kazakhstan whose output grew by 80 percent to replace the lost production of the occupied Donbas.",
+          "Evacuation - The large-scale strategic relocation of industrial infrastructure, cultural organizations, and academic personnel from western Soviet territories to Kazakhstan."
+        ],
+        "example": "A prominent example of Kazakhstan's wartime cultural leadership was the relocation of premier film studios Mosfilm and Lenfilm to Alma-Ata. Merging into the Central United Film Studio, this facility produced 80 percent of Soviet wartime movies, including Sergei Eisenstein's acclaimed film Ivan the Terrible."
+      }
+    },
+    {
+      "itemId": "SYN_02_EN_RU",
+      "clipId": "EN_01_STATS",
+      "sourceLanguage": "English",
+      "outputLanguage": "Russian",
+      "modelUsed": "gemini-3.5-flash",
+      "temperature": 0.2,
+      "generatedAt": "2026-12-11T14:47:55.693Z",
+      "sourceTranscript": "To measure Kazakhstan's transformation, we created original graphs using data from the Central State Archive and Kozybayev research. Graph 1 shows Kazakhstan's share in Soviet wartime production: 85% of lead, 35% of copper, 60% of molybdenum, and 65% of bismuth. Nine out of ten Soviet bullets were made from Kazakh lead, while Karaganda coal output grew by 80% to replace occupied Donbas. Graph 2 shows 220 factories and over 20 cultural institutions evacuated to Kazakhstan. Alma-Ata became the wartime cinema capital. Mosfilm and Lenfilm merged there into the Central United Film Studio, producing 80% of Soviet wartime films, including Eisenstein Ivan the Terrible. Scientific evacuation also led to the founding out of the Kazakh Academy of Sciences in 1946. In conclusion, World War II turned Kazakhs from agrarian region into an industrial and scientific center, but at the cost over 600,000 lives. The front and the rear worked as one. Kazakh soldiers fought with the weapons made from Kazakh metal. For our team division, Yeraly researched the historiography, Tangirkhan made the comparative analysis, Aldiyar analyzed primary sources, and I created the statistic graphs. Thank you for watching.",
+      "output": {
+        "topicTitle": "Вклад Казахстана в советское военное производство",
+        "explanation": "В лекции рассматривается масштабная трансформация Казахстана из аграрного региона в ключевой промышленный и научный центр СССР в годы Второй мировой войны. Согласно архивным данным и исследованиям института имени Козыбаева, республика обеспечивала львиную долю поставок стратегических металлов, включая 85% свинца, 35% меди, 60% молибдена и 65% висмута. Из казахстанского свинца изготавливались девять из десяти советских пуль, а добыча угля в Карагандинском бассейне выросла на 80%, полностью компенсировав потерю оккупированного Донбасса. В регион было эвакуировано 220 промышленных предприятий и более 20 культурных учреждений, что придало мощный импульс местной инфраструктуре. Алма-Ата стала кинематографической столицей военного времени благодаря объединению студий Мосфильм и Ленфильм в Центральную объединенную киностудию, выпустившую 80% советских военных фильмов. В научной сфере эвакуация советских ученых заложила фундамент для создания Академии наук Казахской ССР в 1946 году. Эта глубокая модернизация промышленности и науки была достигнута высокой ценой — республика потеряла свыше 600 000 человеческих жизней. Презентация также иллюстрирует распределение обязанностей в исследовательском коллективе, изучавшем историографию, архивные первоисточники и статистику.",
+        "simplified": "Представьте, что страна оказалась в критической ситуации и её главные заводы вместе с учеными и режиссерами пришлось срочно перевезти в безопасный тыл — именно это произошло с Казахстаном во время войны. Казахские рудники и шахты взяли на себя основную нагрузку по снабжению армии: почти все пули делались из местного свинца, а карагандинский уголь заменил потерянный Донбасс. Алма-Ата превратилась в настоящий «Голливуд» того времени, где эвакуированные студии создавали подавляющее большинство советских кинокартин. Приезд крупнейших ученых страны помог создать национальную Академию наук сразу после завершения войны. Таким образом, регион совершил гигантский прыжок от сельского хозяйства к тяжелой индустрии и высокой науке. Однако этот невероятный рывок и помощь фронту обошлись огромной ценой — гибелью сотен тысяч жителей республики.",
+        "keyPoints": [
+          "Казахстан обеспечивал 85% свинца, 35% меди, 60% молибдена и 65% висмута в военном производстве СССР.",
+          "Девять из десяти советских пуль в годы войны были отлиты из свинца, добытого в Казахстане.",
+          "Добыча угля в Караганде увеличилась на 80%, успешно заменив ресурсы оккупированного Донбасса.",
+          "В республику перевезли 220 промышленных предприятий и свыше 20 эвакуированных учреждений культуры.",
+          "Объединенная в Алма-Ате киностудия из Мосфильма и Ленфильма выпустила 80% всех советских фильмов военного времени.",
+          "Эвакуация научного сообщества способствовала последующему открытию Академии наук Казахстана в 1946 году.",
+          "Цена индустриальной и военной мобилизации составила более 600 000 жизней жителей Казахстана.",
+          "Исследование опиралось на материалы Центрального государственного архива и научные труды института имени Козыбаева."
+        ],
+        "terms": [
+          "Центральная объединенная киностудия (ЦОКС) — эвакуационное объединение киностудий Мосфильм и Ленфильм в Алма-Ате, выпустившее 80% советских фильмов военных лет.",
+          "Карагандинский угольный бассейн — ключевой промышленный регион Казахстана, добыча угля в котором выросла на 80% для замещения оккупированного Донбасса.",
+          "Стратегические металлы — важнейшие элементы промышленности (свинец, медь, молибден, висмут), поставляемые Казахстаном для нужд советского оборонного комплекса.",
+          "Академия наук Казахской ССР — высшее научное учреждение республики, основанное в 1946 году на базе эвакуированных научных институтов и кадров.",
+          "Историографический анализ — метод исторического исследования, примененный командой для систематизации научных трудов о военном периоде."
+        ],
+        "example": "Создание фильма Сергея Эйзенштейна «Иван Грозный» на базе Центральной объединенной киностудии в Алма-Ате служит ярким примером культурной эвакуации, когда объединение ресурсов «Мосфильма» и «Ленфильма» в Казахстане позволило произвести 80% советских кинокартин военных лет."
+      }
+    },
+    {
+      "itemId": "SYN_03_EN_KZ",
+      "clipId": "EN_01_STATS",
+      "sourceLanguage": "English",
+      "outputLanguage": "Kazakh",
+      "modelUsed": "gemini-3.5-flash",
+      "temperature": 0.2,
+      "generatedAt": "2026-12-11T14:48:36.581Z",
+      "sourceTranscript": "To measure Kazakhstan's transformation, we created original graphs using data from the Central State Archive and Kozybayev research. Graph 1 shows Kazakhstan's share in Soviet wartime production: 85% of lead, 35% of copper, 60% of molybdenum, and 65% of bismuth. Nine out of ten Soviet bullets were made from Kazakh lead, while Karaganda coal output grew by 80% to replace occupied Donbas. Graph 2 shows 220 factories and over 20 cultural institutions evacuated to Kazakhstan. Alma-Ata became the wartime cinema capital. Mosfilm and Lenfilm merged there into the Central United Film Studio, producing 80% of Soviet wartime films, including Eisenstein Ivan the Terrible. Scientific evacuation also led to the founding out of the Kazakh Academy of Sciences in 1946. In conclusion, World War II turned Kazakhs from agrarian region into an industrial and scientific center, but at the cost over 600,000 lives. The front and the rear worked as one. Kazakh soldiers fought with the weapons made from Kazakh metal. For our team division, Yeraly researched the historiography, Tangirkhan made the comparative analysis, Aldiyar analyzed primary sources, and I created the statistic graphs. Thank you for watching.",
+      "output": {
+        "topicTitle": "Қазақстанның соғыс жылдарындағы индустриялық дамуы",
+        "explanation": "Екінші дүниежүзілік соғыс жылдарында Қазақстан аграрлық аймақтан КСРО-ның маңызды индустриялық және ғылыми орталығына айналды. Орталық мемлекеттік архив пен М. Қозыбаев зерттеулерінің деректеріне сәйкес, елдің майданды қамтамасыз етудегі үлесі өте жоғары болды. Кеңестік соғыс өндірісіндегі қорғасынның 85%-ы, мыстың 35%-ы, молибденнің 60%-ы және висмуттың 65%-ы Қазақстанда өндірілді. Майданға жіберілген 10 оқтың тоғызы қазақстандық қорғасыннан құйылды, ал Қарағанды көмір бассейні оккупацияланған Донбастың орнын басып, өндірісті 80%-ға арттырды. Сонымен қатар, республикаға 220 зауыт пен фабрика, сондай-ақ 20-дан астам мәдени мекеме көшіріліп орналастырылды. Алматы қаласы соғыс жылдарындағы кино өндірісінің орталығына айналып, Мосфильм мен Ленфильм біріккен Орталық Біріккен киностудияны құрды. Эвакуацияланған ғылыми потенциалдың арқасында 1946 жылы Қазақ КСР Ғылым академиясы негізделді. Бұл зор трансформация 600 мыңнан астам адамның өмірі мен маңдай терінің бағасымен келді.",
+        "simplified": "Екінші дүниежүзілік соғыс кез келген мемлекет үшін үлкен сынақ болды және Қазақстан бұл кезде майданның сенімді тылына айналды. Егер соғысты үлкен машина деп елестетсек, бұл машинаны отынмен және металмен қамтамасыз еткен негізгі қозғалтқыштардың бірі Қазақстан болды. Әскерде атылған он оқтың тоғызы біздің қорғасыннан жасалды, бұл елдің соғыс өнеркәсібіндегі өте маңызды орнын көрсетеді. Соғыс кезінде батыс аймақтардағы фабрикалар мен зауыттар, киностудиялар мен ғылыми мекемелер қауіпсіз жер ретінде Қазақстанға көшірілді. Нәтижесінде, бұрын негізінен ауыл шаруашылығымен айналысқан аймақ қысқа мерзімде ірі өнеркәсіптік және ғылыми орталыққа айналды. Майдан мен тыл бір денедей жұмыс істеп, жеңісті жақындатуға зор үлес қосты.",
+        "keyPoints": [
+          "Қазақстан соғыс жылдарында КСРО-дағы қорғасын өндірісінің 85%-ын қамтамасыз етті.",
+          "Майдан шебінде атылған әрбір он оқтың тоғызы қазақстандық металдан дайындалды.",
+          "Қарағанды көмір бассейні оккупацияланған Донбасс орнын басып, көмір өндірісін 80%-ға арттырды.",
+          "Республикаға 220 өнеркәсіптік зауыт пен фабрика және 20-дан астам мәдени мекеме эвакуацияланды.",
+          "Мосфильм мен Ленфильм Алматыда бірігіп, соғыс кезіндегі кеңестік фильмдердің 80%-ын шығарды.",
+          "Ғалымдар мен ғылыми мекемелердің эвакуациялануы 1946 жылы Қазақ КСР Ғылым академиясының ашылуына негіз болды.",
+          "Индустриялық өрлеу мен Жеңіске қол жеткізу 600 мыңнан астам қазақстандықтың өмірі қиылған ауыр шығынмен келді.",
+          "Студенттік зерттеу тобы архивтік деректер мен М. Қозыбаевтың еңбектеріне сүйене отырып, салыстырмалы және статистикалық талдау жүргізді."
+        ],
+        "terms": [
+          "Эвакуация - соғыс қаупі төнген аймақтардан өнеркәсіп орындарын, мекемелерді және халықты қауіпсіз тылға көшіру процесі.",
+          "Тыл - соғысып жатқан армияны қару-жарақпен, азық-түлікпен және шикізатпен қамтамасыз ететін майданнан тыс аумақ.",
+          "Орталық Біріккен киностудия (ЦОКС) - Алматыда Мосфильм мен Ленфильм киностудияларының бірігуінен құрылған соғыс кезіндегі басты кино өндірісі орталығы.",
+          "Қазақ КСР Ғылым академиясы - 1946 жылы эвакуацияланған ғылыми потенциал мен жергілікті ғалымдардың негізінде құрылған республиканың бас ғылыми мекемесі.",
+          "Статистикалық графика - архивтік және тарихи деректерді көрнекі түрде салыстыру үшін қолданылған диаграммалар мен графиктер."
+        ],
+        "example": "Алматыға эвакуацияланған Мосфильм мен Ленфильм студияларының негізінде Орталық Біріккен киностудия құрылып, онда Сергей Эйзенштейннің Иван Грозный сияқты әйгілі туындылары түсірілді және соғыс кезіндегі кеңес фильмдерінің 80%-ы өндірілді."
+      }
+    },
+    {
+      "itemId": "SYN_04_EN_KZ",
+      "clipId": "EN_03_MUSEUM",
+      "sourceLanguage": "English",
+      "outputLanguage": "Kazakh",
+      "modelUsed": "gemini-3.5-flash",
+      "temperature": 0.2,
+      "generatedAt": "2026-12-11T14:49:10.046Z",
+      "sourceTranscript": "Between 1941 and 1945, the Kazakh SSR played a decisive dual role in World War II, serving both as a major supplier of frontline troops for the Red Army and as a strategic industrial and cultural arsenal in the Soviet rear. Historians have examined this period from different angles. Soviet era scholar Manash Kozybayev, in his book Kazakhstan Arsenal of the Front, focused on industrial mobilization and party leadership. In contrast, modern Kazakhstani historian Kaidar Aldazhumanov analyzed the immense demographic cost and the fate of Kazakh prisoners of war. Meanwhile, Western historian Roberto Carmack, in his book Kazakhstan in World War II: Mobilization and Ethnicity in the Soviet Empire, explored how Soviet nationality policy shaped both military conscription and life on the home front. Our research question is how did total wartime mobilization transform Kazakhstan from an agrarian periphery into an industrial and cultural hub, and how did the sacrifices of the Kazakhstani front lines compare to the economic contributions of the home front. Our goal is to prove using the comparative method and statistical data that victory was achieved through an inseparable link between frontline heroism and rear area industrialization. Look at the authentic 1941 Red Army infantry equipment and weapons displayed right behind me here at the Military Historical Museum of the Armed Forces in Astana. These artifacts, the steel helmet, soldier's tunic, and Mosin rifle, represent the material link between our two themes. While Kazakh soldiers carried these weapons into battle near Moscow and Stalingrad, the raw metals used to manufacture their ammunition were mined and smelted on the Kazakh home front.",
+      "output": {
+        "topicTitle": "Екінші дүниежүзілік соғыстағы Қазақстанның рөлі",
+        "explanation": "1941-1945 жылдар аралығында Қазақ КСР-і Екінші дүниежүзілік соғыста Қызыл Армияны майдандық әскермен қамтамасыз етуші әрі кеңестік тылдың стратегиялық өнеркәсіптік және мәдени арсеналы ретінде шешуші қос рөл атқарды. Бұл кезеңді кеңестік тарихшы Манаш Қозыбаев өзінің «Майдан арсеналы – Қазақстан» атты еңбегінде өнеркәсіптік жұмылдыру мен партиялық басшылық тұрғысынан қарастырды. Ал заманауи отандық тарихшы Қайдар Алдажұманов елдің зор демографиялық шығындары мен қазақ соғыс тұтқындарының қайғылы тағдырына талдау жасады. Сондай-ақ батыс тарихшысы Роберто Кармак кеңестік ұлт саясатының әскери міндеттілік пен тылдағы өмірді қалай қалыптастырғанын зерттеді. Дәрісте қойылған басты зерттеу сұрағы – соғыс уақытындағы жаппай жұмылдырудың Қазақстанды аграрлық шет аймақтан өнеркәсіптік және мәдени орталыққа қалай айналдырғанын анықтау болып табылады. Зерттеудің басты мақсаты – салыстырмалы әдіс пен статистикалық мәліметтерге сүйене отырып, жеңістің майдан қаһармандығы мен тылдағы индустрияландырудың ажырамас байланысы арқылы келгенін дәлелдеу. Астанадағы Қарулы Күштердің Әскери-тарихи музейіндегі Мосин винтовкасы, болот шлем және гимнастерка сияқты жәдігерлер майдан мен тыл арасындағы материалдық байланысты көрсетеді. Мәскеу мен Сталинград түбінде майдангерлер осы қарулармен шайқасқанымен, олардың оқ-дәрілеріне қажетті металдар Қазақстан тылында өндіріліп, балқытылған болатын.",
+        "simplified": "Екінші дүниежүзілік соғыс кезінде Қазақстан бір мезгілде әрі майданға сарбаз даярлайтын қалқан, әрі майданды азық-түлік пен қару-жарақпен қамтамасыз ететін үлкен зауыт рөлін атқарды. Бұл жағдайды бір жеңісті екі жағынан сүйеп тұрған алып көпір ретінде елестетуге болады: бір жағында Мәскеу мен Сталинградта шайқасқан майдангерлер болса, екінші жағында металл өндірген тыл еңбеккерлері тұрды. Тарихшылар бұл кезеңді түрліше зерттейді: біреулері өнеркәсіптің дамуын жазса, екіншілері адам шығыны мен тұтқындардың тағдырын, ал үшіншілері ұлт саясатының әсерін сөз етеді. Астанадағы музейде сақталған ескі винтовка мен сарбаз дулығасы майдан мен тылдың бір-бірінен бөлінбейтінін көрсетеді. Майданда атылған әрбір оқтың металы Қазақстан жерінде қазылып балқытылғандықтан, тылдағы еңбексіз майдандағы жеңіске жету мүмкін емес еді.",
+        "keyPoints": [
+          "Қазақ КСР-і 1941-1945 жылдардағы соғыста майданға сарбаздар беруші және тылдағы өнеркәсіптік-мәдени арсенал ретінде қос рөл атқарды.",
+          "Манаш Қозыбаев өзінің «Майдан арсеналы – Қазақстан» кітабында өнеркәсіптік жұмылдыру мен партиялық басшылықты талдады.",
+          "Қайдар Алдажұманов соғыстың орасан зор демографиялық шығындары мен қазақ соғыс тұтқындарының тағдырын зерттеді.",
+          "Роберто Кармак «Қазақстан Екінші дүниежүзілік соғыста: Кеңес империясындағы жұмылдыру мен этнос» еңбегінде кеңестік ұлт саясатының ықпалын зерделеді.",
+          "Зерттеу сұрағы соғыс уақытындағы жұмылдырудың Қазақстанды аграрлық шет аймақтан өнеркәсіптік және мәдени орталыққа айналдыру процесіне бағытталған.",
+          "Мақсат – майдандағы ерлік пен тылдағы индустрияландыру арасындағы тығыз байланысты статистикалық мәліметтермен дәлелдеу.",
+          "Астанадағы Қарулы Күштердің Әскери-тарихи музейінде сақталған 1941 жылғы жәдігерлер соғыс тарихының материалдық айғағы болып табылады.",
+          "Қазақ сарбаздары Мәскеу мен Сталинград түбінде қолданған қару-жарақтардың оқ-дәрілік металдары Қазақстан тылында өндірілген."
+        ],
+        "terms": [
+          "Майдан арсеналы - Соғыс жүргізуге қажетті қару-жарақ, оқ-дәрі және ресурстармен майданды қамтамасыз ететін стратегиялық тыл аймағы.",
+          "Жаппай жұмылдыру (Мобилизация) - Мемлекеттің барлық экономикалық, өнеркәсіптік және азаматтық ресурстарын соғыс қажеттіліктеріне қайта бағыттау процесі.",
+          "Демографиялық шығындар - Соғыс, әскери қақтығыстар немесе дағдарыстар салдарынан халық санының кемуі мен өлім-жітім көрсеткіші.",
+          "Соғыс тұтқындары (POW) - Шайқас барысында қарсылас тараптың қолына түскен әскери қызметшілер.",
+          "Кеңестік ұлт саясаты - КСРО-дағы әртүрлі этнос өкілдерін әскерге шақыру мен тыл жұмыстарына ұйымдастыруды реттейтін мемлекеттік саясат.",
+          "Аграрлық шет аймақ - Негізгі экономикасы ауыл шаруашылығына негізделген және орталықтан шалғай орналасқан аймақ."
+        ],
+        "example": "Астанадағы Қарулы Күштердің Әскери-тарихи музейінде қойылған 1941 жылғы Қызыл Армия сарбазының болат дулығасы, гимнастеркасы және Мосин винтовкасы майдан мен тылдың ажырамас байланысын көрсетеді: қазақ сарбаздары бұл қаруларды Мәскеу мен Сталинград түбіндегі шайқастарда қолданса, соған қажетті оқ-дәрілердің металдары Қазақстанның тылында қазылып, балқытылған."
+      }
+    },
+    {
+      "itemId": "SYN_05_RU_RU",
+      "clipId": "RU_01_QUIET",
+      "sourceLanguage": "Russian",
+      "outputLanguage": "Russian",
+      "modelUsed": "gemini-3.5-flash",
+      "temperature": 0.2,
+      "generatedAt": "2026-12-11T14:49:39.820Z",
+      "sourceTranscript": "В древнем Китае использовали уникальный способ обозначения периодов времени; каждый этап Китая или каждая семья, находившаяся у власти, были особой династией. Мадагаскар намного больше других и  является самобытным континентом в том, что касается дикой природы. Во всех научных вопросах, включая психологию, были приняты взгляды Аристотеля. В различных местах Рима были установлены большие телевизионные экраны, с помощью которых люди могли наблюдать за церемонией. Причиной дебатов стали разногласия относительно затрат на оказание материальной поддержки и восстановление зданий после урагана Катрина, который некоторые фискальные консерваторы в шутку назвали \"новоорлеанской сделкой Буша\". Согласно ядерному управлению Японии, на заводе были обнаружены радиоактивный цезий и йод. Только мутации в клетках зародышевой линии могут передаваться далее детям, в то время как мутации где-то ещё могут привести к гибели клеток или раку. Не оскверняйте это место, нанося или выцарапывая граффити на объекты вокруг. Когда все доступные ресурсы эффективно используются во всех функциональных подразделениях организации, то могут проявиться креативность и изобретательность. Переносчиками являются свиньи, от которых через комаров болезнь затем передаётся человеку.",
+      "output": {
+        "topicTitle": "Разнородные темы корпуса русской речи",
+        "explanation": "Данный фрагмент корпуса речи охватывает множество разнородных академических и общественно-исторических тем. В области истории упоминаются династии древнего Китая как способ деления периодов времени, а также исторические взгляды Аристотеля, доминировавшие в науке и психологии. Естественнонаучный блок включает описания уникальной дикой природы острова Мадагаскар и генетические механизмы передачи мутаций исключительно через клетки зародышевой линии. В сфере экологии и техногенных рисков рассматривается обнаружение радиоактивного цезия и йода на японском заводе, а также передача заболеваний от свиней человеку через комаров. Общественно-политические темы затрагивают дебаты фискальных консерваторов вокруг расходов на восстановление после урагана Катрина и публичные трансляции церемоний на экранах в Риме. Наконец, освещаются вопросы корпоративного управления, где эффективное использование ресурсов раскрывает креативность, а также призывы к сохранению объектов от граффити.",
+        "simplified": "Представьте себе сборник коротких фактов из совершенно разных областей знаний, собранных в одну аудиозапись. В нем рассказывается про правившие семьи Китая, авторитет Аристотеля в древней науке и особый мир природы Мадагаскара. Также объясняется, что только мутации в половых клетках передаются потомству, а болезни могут переноситься от свиней к людям через укусы комаров. В записи упоминаются и современные события: от дебатов вокруг последствий урагана Катрина до следов радиации на заводе в Японии. Наконец, затрагиваются темы грамотной работы организаций и уважительного отношения к общественным местам.",
+        "keyPoints": [
+          "Династии древнего Китая использовались как уникальный метод обозначения временных периодов и смены власти.",
+          "Взгляды Аристотеля долгое время являлись общепринятой основой для многих научных дисциплин, включая психологию.",
+          "Мадагаскар обладает уникальной дикой природой и выделяется своими размерами среди других островов.",
+          "Наследование генетических мутаций детьми возможно только в том случае, если они произошли в клетках зародышевой линии.",
+          "Фискальные консерваторы критиковали финансовые затраты на восстановление после урагана Катрина, именуя их новоорлеанской сделкой Буша.",
+          "На японском заводе были обнаружены опасные радиоактивные изотопы цезия и йода.",
+          "Инфекционные заболевания могут передаваться от свиней к людям с участием комаров в качестве переносчиков.",
+          "Эффективное распределение доступных ресурсов во всех подразделениях компании стимулирует проявление изобретательности и креативности."
+        ],
+        "terms": [
+          "Династия — ряд последовательно правящих монархов из одного рода, определяющий исторический период времени.",
+          "Клетки зародышевой линии — половые клетки, генетические мутации в которых передаются по наследству потомству.",
+          "Фискальный консерватор — сторонник ограничения государственных расходов и строгого контроля над бюджетом.",
+          "Радиоактивный цезий и йод — изотопы химических элементов, являющиеся опасными источниками радиации при авариях.",
+          "Переносчик инфекции — организм (например, комар), который передает возбудителя болезни от одного хозяина к другому.",
+          "Взгляды Аристотеля — философская и научная система античного мыслителя, служившая доминирующей основой в науке."
+        ],
+        "example": "В качестве примера передачи опасных патогенов в транскрипте описана цепочка, при которой свиньи выступают источником вируса, а комары переносят заболевание конечному хозяину — человеку."
+      }
+    },
+    {
+      "itemId": "SYN_06_KZ_KZ",
+      "clipId": "KZ_01_QUIET",
+      "sourceLanguage": "Kazakh",
+      "outputLanguage": "Kazakh",
+      "modelUsed": "gemini-3.5-flash",
+      "temperature": 0.2,
+      "generatedAt": "2026-12-11T14:51:44.615Z",
+      "sourceTranscript": "АҚШ-тың Гимнастика федерациясы АҚШ Олимпиада комитетінің хатын қолдайды және біздің барлық спортсмендер үшін қоршаған ортаның қауіпсіздігін арттырудың абсолютті қажеттілігін мойындайды. Хьюн қызметтен кетуді сұранды және оны кабинетте Эд Дэви МП ауыстырады. Норман Лэмб МП Дэви босатып жатқан Бизнес министрі жұмысын алады деп күтілуде. Егер сіз романдық тілді білсеңіз, сізге португал тілін үйрену оңайырақ болатынын айтпай-ақ қойса да болады. Тауарларды тасымалдау үшін кемелерді пайдалану әзірше адамдардың және тауарлардың үлкен мөлшерлерін мұхиттарда жылжытудың ең тиімді жолы болып табылады. Олар қауіпсіз жүзуге арналған құмды жағажайлардың барлығына дерлік, және олардың көпшілігінде похутукава ағаштарымен қамтамасыз етілген. Дәстүрлірек шіркеулер Пасха демалыс күндері сенбі түні пасхалық таңғы ғибадатты өткізеді, жиналыстар жиі түн ортасында Мәсіхтің қайта тірілуін мерекелеуге айналады. Ежелгі мәдениеттер мен тайпалар сүтке, жүнге, етке және терілерге оңай қол жеткізу үшін оларды өсіре бастады. Орта ғасырлардың соңына қарай Батыс Еуропа өз стилін дамыта бастады. Бұл уақыттағы кірескерлердің нәтижесіндегі ең үлкен дамуларының бірі болып адамдардың киімін жабу үшін түймелерді пайдалануы табылады. АҚШ президенті Дональд Трамп жексенбі күні кешкі баспасөз хатшысы арқылы жасаған мәлімдемесінде АҚШ қарушы күштерін Сириядан алып шығуы туралы мәлімдеді. Кейбір маршруттарда үлкенірек компаниялардың өз ұшақтары бар, бірақ басқа маршруттарда және кішірек фирмаларда мәселе болған.",
+      "output": {
+        "topicTitle": "Әртүрлі салалық сөйлеу корпусының тақырыптары",
+        "explanation": "Бұл дәріс таныстырылымы әртүрлі салаларды қамтитын сөйлеу корпусының мәтіндік үзінділерінен тұрады. Оның ішінде спорт саласындағы спортшылардың қауіпсіздігін арттыру мәселелері мен АҚШ Гимнастика федерациясының қолдауы сөз болады. Саяси салада Улыбритания кабинетіндегі Эд Дэви мен Норман Лэмб сияқты депутаттардың қызметтік ауысулары мен АҚШ президенті Дональд Трамптың Сириядан әскерді шығару туралы мәлімдемесі талқыланады. Лингвистика тұрғысынан роман тілдерін білу португал тілін меңгеруді жеңілдететіні атап өтіледі. Логистика және көлік саласында мұхит арқылы жүк пен адамдарды тасымалдауда кемелердің тиімділігі, сондай-ақ әуе компанияларының ұшақтарды пайдалану мәселелері қарастырылады. Сондай-ақ, жағажайлар мен похутукава ағаштары сияқты табиғи орындар сипатталады. Дін мен тарих саласында пасхалық таңғы ғибадаттар, ежелгі тайпалардың мал шаруашылығын дамытуы және Орта ғасырлар соңында Еуропада киім түймелерін қолданудың таралуы айтылады. Мұның бәрі әртүрлі саладағы ақпараттарды кешенді түрде байланыстырады.",
+        "simplified": "Бұл дәрісті әртүрлі тақырыптардан құралған ақпараттық калейдоскоп ретінде түсінуге болады. Мысалы, егер сіз испан немесе француз тілін білсеңіз, португал тілін оңай үйренесіз, себебі олар бір тіл тобына жатады. Логистикада мұхитта жүк тасу үшін кемелерден асқан тиімді көлік түрі әлі жоқ екені түсіндіріледі. Саясатта шенеуніктердің орнын ауыстыруы мен халықаралық шешімдердің қалай қабылданатыны көрсетіледі. Сонымен бірге, адамзаттың ежелде сүт пен ет алу үшін мал өсіруді бастауы және киімге түйме қадау сияқты қарапайым тарихи жаңалықтар баяндалады. Дінде болса пасхалық түнгі мерекелеу сияқты дәстүрлердің маңыздылығы атап өтіледі.",
+        "keyPoints": [
+          "АҚШ Гимнастика федерациясы спортшылардың қауіпсіздігін қамтамасыз ету бастамаларын қолдайды.",
+          "Ұлыбритания үкіметінде Эд Дэви Хьюнның орнына келіп, Бизнес министрі лауазымына Норман Лэмб шақырылды.",
+          "Роман тілдерін білу португал тілін үйрену процесін едәуір жеңілдетеді.",
+          "Кемелер халықаралық мұхит тасымалында жүк пен адамдарды жеткізудің ең тиімді құралы болып табылады.",
+          "Шіркеулерде Пасха демалыс күндері сенбі түні Мәсіхтің қайта тірілуін атап өту ғибадаттары өтеді.",
+          "Ежелгі мәдениеттер сүт, жүн, ет және тері алу мақсатында жануарларды қолда өсіре бастаған.",
+          "Бұтақтарында похутукава ағаштары бар құмды жағажайлар жүзу үшін қауіпсіз орта қалыптастырады.",
+          "Орта ғасырлар соңында крестшілердің ықпалымен Еуропада киімді жабу үшін түймелер кеңінен қолданыла бастады.",
+          "Дональд Трамп АҚШ қарулы күштерін Сирия аумағынан алып шығу туралы шешім қабылдады.",
+          "Шағын және ірі фирмалар арасында әртүрлі бағыттар бойынша ұшақтарға иелік етуде айырмашылықтар бар."
+        ],
+        "terms": [
+          "Роман тілдері - латын тілінен бастау алатын, португал, испан, француз сияқты тілдер тобы.",
+          "Похутукава - жағажайларда жиі кездесетін тропиктік ағаш түрі.",
+          "Пасхалық таңғы ғибадат - Мәсіхтің қайта тірілуін мерекелеуге арналған дәстүрлі шіркеулік түнгі рәсім.",
+          "Сөйлеу корпусы - лингвистикалық талдау немесе модельдеу жасауға арналған сөйленген сөздер мен мәтіндер жинағы.",
+          "Крестшілер - Орта ғасырлардағы әскери жорықтарға қатысушылар, олар еуропалық киім стиліне түйме сияқты жаңалықтар енгізді.",
+          "Әуе маршруты - ұшақтар мен фирмалар жүзеге асыратын белгілі бір бағыттағы тасымал жолы."
+        ],
+        "example": "Мәселен, Орта ғасырлар соңында крестшілер жорықтарының нәтижесінде Еуропада киімді түймелеу технологиясы пайда болып, Батыс Еуропаның киім кию стилі түбегейлі өзгерді."
+      }
+    }
+  ]
+}

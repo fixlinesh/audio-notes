@@ -1,0 +1,184 @@
+{
+  "raterCount": 2,
+  "raters": [
+    "Amangeldinov Yeraly",
+    "Klenov Askhat"
+  ],
+  "itemCount": 6,
+  "criteria": {
+    "factual_accuracy": {
+      "n": 12,
+      "mean": 5,
+      "sd": 0,
+      "min": 5,
+      "max": 5,
+      "exactPct": 100,
+      "within1Pct": 100,
+      "meanWeightedKappa": 1,
+      "krippendorffAlphaOrd": 1
+    },
+    "completeness": {
+      "n": 12,
+      "mean": 4.92,
+      "sd": 0.29,
+      "min": 4,
+      "max": 5,
+      "exactPct": 83.3,
+      "within1Pct": 100,
+      "meanWeightedKappa": 0,
+      "krippendorffAlphaOrd": 0
+    },
+    "hallucination_free": {
+      "n": 12,
+      "mean": 5,
+      "sd": 0,
+      "min": 5,
+      "max": 5,
+      "exactPct": 100,
+      "within1Pct": 100,
+      "meanWeightedKappa": 1,
+      "krippendorffAlphaOrd": 1
+    },
+    "language_terminology_quality": {
+      "n": 12,
+      "mean": 4.92,
+      "sd": 0.29,
+      "min": 4,
+      "max": 5,
+      "exactPct": 83.3,
+      "within1Pct": 100,
+      "meanWeightedKappa": 0,
+      "krippendorffAlphaOrd": 0
+    }
+  },
+  "byOutputLanguage": {
+    "English": {
+      "itemCount": 1,
+      "overall": {
+        "n": 8,
+        "mean": 4.88,
+        "sd": 0.35,
+        "min": 4,
+        "max": 5
+      },
+      "criteria": {
+        "factual_accuracy": {
+          "n": 2,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        },
+        "completeness": {
+          "n": 2,
+          "mean": 4.5,
+          "sd": 0.71,
+          "min": 4,
+          "max": 5
+        },
+        "hallucination_free": {
+          "n": 2,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        },
+        "language_terminology_quality": {
+          "n": 2,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        }
+      }
+    },
+    "Russian": {
+      "itemCount": 2,
+      "overall": {
+        "n": 16,
+        "mean": 5,
+        "sd": 0,
+        "min": 5,
+        "max": 5
+      },
+      "criteria": {
+        "factual_accuracy": {
+          "n": 4,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        },
+        "completeness": {
+          "n": 4,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        },
+        "hallucination_free": {
+          "n": 4,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        },
+        "language_terminology_quality": {
+          "n": 4,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        }
+      }
+    },
+    "Kazakh": {
+      "itemCount": 3,
+      "overall": {
+        "n": 24,
+        "mean": 4.96,
+        "sd": 0.2,
+        "min": 4,
+        "max": 5
+      },
+      "criteria": {
+        "factual_accuracy": {
+          "n": 6,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        },
+        "completeness": {
+          "n": 6,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        },
+        "hallucination_free": {
+          "n": 6,
+          "mean": 5,
+          "sd": 0,
+          "min": 5,
+          "max": 5
+        },
+        "language_terminology_quality": {
+          "n": 6,
+          "mean": 4.83,
+          "sd": 0.41,
+          "min": 4,
+          "max": 5
+        }
+      }
+    }
+  },
+  "pooledOverall": {
+    "n": 48,
+    "mean": 4.96,
+    "sd": 0.2,
+    "min": 4,
+    "max": 5,
+    "krippendorffAlphaOrd": -0.022
+  }
+}

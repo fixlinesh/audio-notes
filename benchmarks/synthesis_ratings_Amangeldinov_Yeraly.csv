@@ -1,0 +1,7 @@
+﻿"timestamp","rater","item_id","clip_id","source_lang","output_lang","model_used","factual_accuracy","completeness","hallucination_free","language_terminology_quality","notes"
+"2026-12-11T15:03:08.938Z","Amangeldinov Yeraly","SYN_01_EN_EN","EN_01_STATS","English","English","gemini-3.5-flash","5","5","5","5",""
+"2026-12-11T15:03:08.938Z","Amangeldinov Yeraly","SYN_02_EN_RU","EN_01_STATS","English","Russian","gemini-3.5-flash","5","5","5","5",""
+"2026-12-11T15:03:08.938Z","Amangeldinov Yeraly","SYN_03_EN_KZ","EN_01_STATS","English","Kazakh","gemini-3.5-flash","5","5","5","5",""
+"2026-12-11T15:03:08.938Z","Amangeldinov Yeraly","SYN_04_EN_KZ","EN_03_MUSEUM","English","Kazakh","gemini-3.5-flash","5","5","5","5",""
+"2026-12-11T15:03:08.938Z","Amangeldinov Yeraly","SYN_05_RU_RU","RU_01_QUIET","Russian","Russian","gemini-3.5-flash","5","5","5","5",""
+"2026-12-11T15:03:08.938Z","Amangeldinov Yeraly","SYN_06_KZ_KZ","KZ_01_QUIET","Kazakh","Kazakh","gemini-3.5-flash","5","5","5","5",""

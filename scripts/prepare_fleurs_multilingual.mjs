@@ -162,9 +162,9 @@ async function fetchFleursTsvCandidates(config) {
   return candidateMap;
 }
 
-async function streamFleursTarGzCandidates(config, candidateMap, targetCount = 16, maxDownloadBytes = 90 * 1024 * 1024) {
+async function streamFleursTarGzCandidates(config, candidateMap, targetCount = 30, maxDownloadBytes = 250 * 1024 * 1024) {
   const tarUrl = `https://huggingface.co/datasets/google/fleurs/resolve/main/data/${config}/audio/test.tar.gz`;
-  console.log(`[FLEURS] Streaming tar.gz (${candidateMap.size} clean TSV candidates): ${tarUrl}`);
+  console.log(`[FLEURS] Streaming tar.gz (${candidateMap.size} clean TSV candidates, target=${targetCount}): ${tarUrl}`);
   fs.mkdirSync(RAW_DIR, { recursive: true });
 
   const controller = new AbortController();
@@ -203,12 +203,12 @@ async function streamFleursTarGzCandidates(config, candidateMap, targetCount = 1
       transform(chunk, _enc, cb) {
         downloadedBytes += chunk.length;
         if (downloadedBytes > maxDownloadBytes) {
-          if (extracted.length >= 12) {
+          if (extracted.length >= targetCount) {
             finish(null);
           } else {
             finish(
               new Error(
-                `Streamed ${(downloadedBytes / (1024 * 1024)).toFixed(1)} MB from ${config}/audio/test.tar.gz but only matched ${extracted.length} clean clips.`,
+                `Streamed ${(downloadedBytes / (1024 * 1024)).toFixed(1)} MB from ${config}/audio/test.tar.gz but only matched ${extracted.length}/${targetCount} clean clips.`,
               ),
             );
           }
@@ -222,7 +222,7 @@ async function streamFleursTarGzCandidates(config, candidateMap, targetCount = 1
     const handleStreamErr = (err) => {
       if (settled) return;
       if (err?.name === "AbortError" || err?.code === "ERR_STREAM_PREMATURE_CLOSE") {
-        if (extracted.length >= 12) finish(null);
+        if (extracted.length >= targetCount) finish(null);
         else finish(err);
         return;
       }
@@ -331,43 +331,6 @@ async function streamFleursTarGzCandidates(config, candidateMap, targetCount = 1
   });
 }
 
-function chooseTwelveUtterances(decodedList) {
-  // Pick 12 utterances whose total duration falls near 100-145 s and total words near 180-240.
-  if (decodedList.length < 12) {
-    throw new Error(`Only ${decodedList.length} clean FLEURS utterances available; expected >= 12.`);
-  }
-  const pool = decodedList.slice(0, Math.min(decodedList.length, 16));
-  const targetCount = 12;
-  let bestCombo = null;
-  let bestScore = Infinity;
-  const current = [];
-
-  function search(startIdx) {
-    if (current.length === targetCount) {
-      const totalDur = current.reduce((s, x) => s + x.durationSec, 0) + (targetCount - 1) * 0.5;
-      const totalWords = current.reduce((s, x) => s + x.words, 0);
-      let penalty = 0;
-      if (totalDur < 100) penalty += (100 - totalDur) * 4;
-      else if (totalDur > 145) penalty += (totalDur - 145) * 4;
-      if (totalWords < 180) penalty += (180 - totalWords) * 2;
-      else if (totalWords > 240) penalty += (totalWords - 240) * 2;
-      penalty += Math.abs(totalDur - 122) * 0.2 + Math.abs(totalWords - 210) * 0.15;
-      if (penalty < bestScore) {
-        bestScore = penalty;
-        bestCombo = current.slice();
-      }
-      return;
-    }
-    const need = targetCount - current.length;
-    for (let i = startIdx; i <= pool.length - need; i++) {
-      current.push(pool[i]);
-      search(i + 1);
-      current.pop();
-    }
-  }
-  search(0);
-  return bestCombo;
-}
 
 function concatenateWithGaps(selected, gapSeconds = 0.18, seed = SEED + 777) {
   const gapLen = Math.round(SAMPLE_RATE * gapSeconds);
@@ -410,133 +373,101 @@ function concatenateWithGaps(selected, gapSeconds = 0.18, seed = SEED + 777) {
   return joined;
 }
 
-function findNewestWavForFleursId(config, fleursId) {
-  if (!fs.existsSync(RAW_DIR)) return null;
-  const re = new RegExp(`^${config}_utt_\\d+_id${fleursId}\\.48k\\.wav$`);
-  const candidates = fs
-    .readdirSync(RAW_DIR)
-    .filter((f) => re.test(f))
-    .map((f) => {
-      const fullPath = path.join(RAW_DIR, f);
-      return { fullPath, mtimeMs: fs.statSync(fullPath).mtimeMs };
-    })
-    .sort((a, b) => b.mtimeMs - a.mtimeMs);
-  return candidates.length ? candidates[0].fullPath : null;
-}
 
-async function loadOrFetchLanguageSelection(langSpec) {
-  const { language, config, seedOffset } = langSpec;
-  const metaCachePath = path.join(RAW_DIR, `${config}_meta.json`);
+async function loadOrFetchDisjointPartitions(langSpec) {
+  const { language, config } = langSpec;
+  const metaCachePath = path.join(RAW_DIR, `${config}_meta_30.json`);
 
-  // 1. Try cached _meta.json (save/load 16 utterances offline)
+  let decodedList = null;
   if (fs.existsSync(metaCachePath)) {
     const cached = JSON.parse(fs.readFileSync(metaCachePath, "utf8"));
-    if (Array.isArray(cached) && cached.length >= 12 && cached.every((c) => fs.existsSync(c.wav48File))) {
-      const decodedList = cached.map((c) => {
+    if (Array.isArray(cached) && cached.length >= 30 && cached.every((c) => fs.existsSync(c.wav48File))) {
+      decodedList = cached.slice(0, 30).map((c) => {
         const decoded = decodeWavOrRawPcm(fs.readFileSync(c.wav48File), SAMPLE_RATE);
         return { ...c, durationSec: decoded.samples.length / decoded.sampleRate, samples: decoded.samples };
       });
-      const chosen = chooseTwelveUtterances(decodedList);
-      console.log(`[FLEURS Cache] ${language}: loaded ${decodedList.length} cached clips from ${metaCachePath}.`);
-      return {
-        chosen,
-        referenceText: chosen.map((c) => c.text).join(" "),
-        fleursIds: chosen.map((c) => c.fleursId),
-      };
+      console.log(`[FLEURS Cache] ${language}: loaded ${decodedList.length} disjoint clips from ${metaCachePath}.`);
     }
   }
 
-  // 2. Fallback offline reconstruction from existing manifest_ru_kz_fleurs.json + RAW_DIR .48k.wav files
-  if (fs.existsSync(MANIFEST_PATH)) {
-    const prevManifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
-    const match = prevManifest.find((m) => m.language === language && Array.isArray(m.fleursIds) && m.fleursIds.length >= 12);
-    if (match) {
-      const wavFiles = match.fleursIds.map((id) => ({ id, wav48File: findNewestWavForFleursId(config, id) }));
-      if (wavFiles.every((w) => w.wav48File && fs.existsSync(w.wav48File))) {
-        const chosen = wavFiles.map((w) => {
-          const decoded = decodeWavOrRawPcm(fs.readFileSync(w.wav48File), SAMPLE_RATE);
-          return {
-            fleursId: w.id,
-            wav48File: w.wav48File,
-            durationSec: decoded.samples.length / decoded.sampleRate,
-            samples: decoded.samples,
-          };
-        });
-        const metaOut = chosen.map((c) => ({
-          fleursId: c.fleursId,
-          wav48File: c.wav48File,
-          durationSec: c.durationSec,
-        }));
-        fs.writeFileSync(
-          path.join(RAW_DIR, `${config}_selected_meta.json`),
-          JSON.stringify({ fleursIds: match.fleursIds, referenceText: match.referenceText, clips: metaOut }, null, 2),
-          "utf8",
-        );
-        console.log(
-          `[FLEURS Cache] ${language}: reconstructed ${chosen.length} unique cached WAVs offline from ${MANIFEST_PATH} + RAW_DIR.`,
-        );
-        return {
-          chosen,
-          referenceText: match.referenceText,
-          fleursIds: match.fleursIds,
-        };
-      }
+  if (!decodedList) {
+    const candidateMap = await fetchFleursTsvCandidates(config);
+    const { extracted, downloadedBytes } = await streamFleursTarGzCandidates(config, candidateMap, 30, 250 * 1024 * 1024);
+    console.log(
+      `[FLEURS] ${language}: extracted ${extracted.length} distinct clips using ${(downloadedBytes / (1024 * 1024)).toFixed(2)} MB downloaded.`,
+    );
+    if (extracted.length < 30) {
+      throw new Error(`Expected >= 30 clean distinct utterances for ${language}, got ${extracted.length}`);
     }
+    decodedList = extracted.slice(0, 30);
+    const metaToCache = decodedList.map(({ samples: _s, ...rest }) => rest);
+    fs.writeFileSync(metaCachePath, JSON.stringify(metaToCache, null, 2), "utf8");
   }
 
-  // 3. Network stream from Hugging Face FLEURS and save _meta.json
-  const candidateMap = await fetchFleursTsvCandidates(config);
-  const { extracted: decodedList, downloadedBytes } = await streamFleursTarGzCandidates(config, candidateMap, 16, 90 * 1024 * 1024);
-  console.log(
-    `[FLEURS] ${language}: extracted ${decodedList.length} clean clips using ${(downloadedBytes / (1024 * 1024)).toFixed(2)} MB downloaded.`,
-  );
-  const metaToCache = decodedList.map(({ samples: _s, ...rest }) => rest);
-  fs.writeFileSync(metaCachePath, JSON.stringify(metaToCache, null, 2), "utf8");
-  const chosen = chooseTwelveUtterances(decodedList);
+  const quietSet = decodedList.slice(0, 10);
+  const modSet = decodedList.slice(10, 20);
+  const noisySet = decodedList.slice(20, 30);
+  const allIds = [...quietSet, ...modSet, ...noisySet].map((u) => u.fleursId);
+  if (new Set(allIds).size !== 30) {
+    throw new Error(`Overlap detected in 30 disjoint FLEURS IDs for ${language}!`);
+  }
+
+  const packZone = (list) => ({
+    chosen: list,
+    fleursIds: list.map((c) => c.fleursId),
+    referenceText: list.map((c) => c.text).join(" "),
+  });
+
   return {
-    chosen,
-    referenceText: chosen.map((c) => c.text).join(" "),
-    fleursIds: chosen.map((c) => c.fleursId),
-    seedOffset,
+    quiet: packZone(quietSet),
+    moderate: packZone(modSet),
+    noisy: packZone(noisySet),
   };
 }
 
 async function prepareLanguage(langSpec) {
   const { language, prefix, idPrefix, seedOffset } = langSpec;
-  const { chosen, referenceText, fleursIds } = await loadOrFetchLanguageSelection(langSpec);
+  const partitions = await loadOrFetchDisjointPartitions(langSpec);
   const gapSec = 0.18;
-  const chosenDur = chosen.reduce((s, x) => s + x.durationSec, 0) + (chosen.length - 1) * gapSec;
-  const chosenWords = referenceText.trim().split(/\s+/).length;
-  console.log(
-    `[FLEURS] ${language}: selected ${chosen.length} IDs [${fleursIds.join(", ")}] -> ${chosenDur.toFixed(2)}s, ${chosenWords} words`,
-  );
 
-  const cleanSpeech = concatenateWithGaps(chosen, gapSec, SEED + seedOffset + 77);
+  const logZone = (label, z) => {
+    const dur = z.chosen.reduce((s, x) => s + x.durationSec, 0) + (z.chosen.length - 1) * gapSec;
+    const words = z.referenceText.trim().split(/\s+/).length;
+    console.log(
+      `[FLEURS Disjoint] ${language} (${label}): ${z.chosen.length} IDs [${z.fleursIds.join(", ")}] -> ${dur.toFixed(2)}s, ${words} words`,
+    );
+  };
+  logZone("Quiet", partitions.quiet);
+  logZone("Moderate", partitions.moderate);
+  logZone("Noisy", partitions.noisy);
 
-  // Quiet zone: unmodified -24.0 dBFS FLEURS speech
+  // Quiet zone: 10 disjoint unmodified FLEURS utterances
+  const quietSpeech = concatenateWithGaps(partitions.quiet.chosen, gapSec, SEED + seedOffset + 11);
   const quietRel = `benchmarks/audio/${prefix}_01_quiet.wav`;
-  fs.writeFileSync(path.resolve(quietRel), encodeWavPcm16(cleanSpeech, SAMPLE_RATE));
-  const quietHpf = applyHighPassBiquad(cleanSpeech, SAMPLE_RATE, 120, 0.707);
-  const qM = computeAcousticMetrics(cleanSpeech, SAMPLE_RATE, quietHpf);
+  fs.writeFileSync(path.resolve(quietRel), encodeWavPcm16(quietSpeech, SAMPLE_RATE));
+  const quietHpf = applyHighPassBiquad(quietSpeech, SAMPLE_RATE, 120, 0.707);
+  const qM = computeAcousticMetrics(quietSpeech, SAMPLE_RATE, quietHpf);
   const qH = computeAcousticMetrics(quietHpf, SAMPLE_RATE);
   console.log(
     `  -> Quiet: Raw=${qM.rmsDbfs} dBFS, SNR_bb ${qM.broadbandSnrDb} -> ${qH.broadbandSnrDb} dB, Sub-120Hz=${qM.sub120HzPct}%`,
   );
 
-  // Moderate HVAC zone: 55/78/102 Hz + LPF<110Hz pink (80% of noise power) + pink broadband (20%) -> SNR_bb ~15.0 dB
-  const modRumble = generateRumbleSignal(cleanSpeech.length, SAMPLE_RATE, [55, 78, 102], 110, SEED + seedOffset + 1);
-  const modPink = generatePinkNoise(cleanSpeech.length, SEED + seedOffset + 2);
-  const modRes = calibrateZoneMix(cleanSpeech, modRumble, modPink, 15.0, 0.80);
+  // Moderate HVAC zone: 10 DIFFERENT disjoint utterances + 55/78/102 Hz + LPF<110Hz pink (80%) + broadband pink (20%) -> ~15.0 dB
+  const modSpeech = concatenateWithGaps(partitions.moderate.chosen, gapSec, SEED + seedOffset + 22);
+  const modRumble = generateRumbleSignal(modSpeech.length, SAMPLE_RATE, [55, 78, 102], 110, SEED + seedOffset + 1);
+  const modPink = generatePinkNoise(modSpeech.length, SEED + seedOffset + 2);
+  const modRes = calibrateZoneMix(modSpeech, modRumble, modPink, 15.0, 0.80);
   const modRel = `benchmarks/audio/${prefix}_02_moderate.wav`;
   fs.writeFileSync(path.resolve(modRel), encodeWavPcm16(modRes.mixed, SAMPLE_RATE));
   console.log(
     `  -> Moderate: Raw=${modRes.rawMetrics.rmsDbfs} dBFS, SNR_bb ${modRes.rawMetrics.broadbandSnrDb} -> ${modRes.hpfMetrics.broadbandSnrDb} dB, Sub-120Hz=${modRes.rawMetrics.sub120HzPct}%`,
   );
 
-  // Noisy HVAC zone: 50/72/96/112 Hz + LPF<115Hz pink (88% of noise power) + pink broadband (12%) -> SNR_bb ~7.5 dB
-  const noisyRumble = generateRumbleSignal(cleanSpeech.length, SAMPLE_RATE, [50, 72, 96, 112], 115, SEED + seedOffset + 3);
-  const noisyPink = generatePinkNoise(cleanSpeech.length, SEED + seedOffset + 4);
-  const noisyRes = calibrateZoneMix(cleanSpeech, noisyRumble, noisyPink, 7.5, 0.88);
+  // Noisy HVAC zone: 10 DIFFERENT disjoint utterances + 50/72/96/112 Hz + LPF<115Hz pink (88%) + broadband pink (12%) -> ~7.5 dB
+  const noisySpeech = concatenateWithGaps(partitions.noisy.chosen, gapSec, SEED + seedOffset + 33);
+  const noisyRumble = generateRumbleSignal(noisySpeech.length, SAMPLE_RATE, [50, 72, 96, 112], 115, SEED + seedOffset + 3);
+  const noisyPink = generatePinkNoise(noisySpeech.length, SEED + seedOffset + 4);
+  const noisyRes = calibrateZoneMix(noisySpeech, noisyRumble, noisyPink, 7.5, 0.88);
   const noisyRel = `benchmarks/audio/${prefix}_03_noisy.wav`;
   fs.writeFileSync(path.resolve(noisyRel), encodeWavPcm16(noisyRes.mixed, SAMPLE_RATE));
   console.log(
@@ -544,9 +475,9 @@ async function prepareLanguage(langSpec) {
   );
 
   return [
-    { id: `${idPrefix}_01_QUIET`, language, zone: "Quiet", wavPath: quietRel, fleursIds, referenceText },
-    { id: `${idPrefix}_02_MODERATE`, language, zone: "Moderate", wavPath: modRel, fleursIds, referenceText },
-    { id: `${idPrefix}_03_NOISY`, language, zone: "Noisy", wavPath: noisyRel, fleursIds, referenceText },
+    { id: `${idPrefix}_01_QUIET`, language, zone: "Quiet", wavPath: quietRel, fleursIds: partitions.quiet.fleursIds, referenceText: partitions.quiet.referenceText },
+    { id: `${idPrefix}_02_MODERATE`, language, zone: "Moderate", wavPath: modRel, fleursIds: partitions.moderate.fleursIds, referenceText: partitions.moderate.referenceText },
+    { id: `${idPrefix}_03_NOISY`, language, zone: "Noisy", wavPath: noisyRel, fleursIds: partitions.noisy.fleursIds, referenceText: partitions.noisy.referenceText },
   ];
 }
 

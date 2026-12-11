@@ -1,0 +1,962 @@
+[
+  {
+    "id": "WB_EN_ON",
+    "language": "English",
+    "zone": "WebRTC_ON",
+    "refWords": 79,
+    "geminiModelsUsed": [
+      "gemini-3.5-flash-lite"
+    ],
+    "referenceText": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog to digital converter samples the voltage at fixed intervals. According to the Nyquist Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below eight kilohertz, browser capture at forty eight kilohertz preserves vocal formants cleanly while still retaining room rumble below one hundred twenty hertz.",
+    "geminiRawRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today, we examine discrete-time signal sampling in lecture room acoustics, where a microphone captures continuous air pressure waves, and analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist–Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 7.59,
+          "cerPct": 4.09,
+          "subs": 6,
+          "dels": 0,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today, we examine discrete-time signal sampling in lecture room acoustics, where a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist–Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 6.33,
+          "cerPct": 4.31,
+          "subs": 4,
+          "dels": 0,
+          "ins": 1,
+          "distance": 5,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete-time signal sampling in lecture room acoustics, where a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist–Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion, because human speech intelligence sits largely below 8 kHz. Browser capture at 48 kHz preserves vocal formants cleanly, while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 6.33,
+          "cerPct": 4.31,
+          "subs": 4,
+          "dels": 0,
+          "ins": 1,
+          "distance": 5,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today, we examine discrete time signal sampling in lecture room acoustics. Where a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals, according to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 6.33,
+          "cerPct": 4.31,
+          "subs": 4,
+          "dels": 0,
+          "ins": 1,
+          "distance": 5,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete-time signal sampling in lecture room acoustics, where a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly, while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 7.59,
+          "cerPct": 4.53,
+          "subs": 5,
+          "dels": 0,
+          "ins": 1,
+          "distance": 6,
+          "refWords": 79
+        }
+      }
+    ],
+    "geminiHpfRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete-time signal sampling in lecture room acoustics, where a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 7.59,
+          "cerPct": 4.53,
+          "subs": 5,
+          "dels": 0,
+          "ins": 1,
+          "distance": 6,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly, while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 5.06,
+          "cerPct": 3.45,
+          "subs": 4,
+          "dels": 0,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete-time signal sampling in lecture-room acoustics. When a microphone captures continuous air pressure waves, an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist–Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 5.06,
+          "cerPct": 3.45,
+          "subs": 4,
+          "dels": 0,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examined discrete time signal sampling in lecture room acoustics where the microphone captures continuous air pressure waves and analog to digital converter samples the voltage at fixed intervals. According to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 10.13,
+          "cerPct": 4.96,
+          "subs": 8,
+          "dels": 0,
+          "ins": 0,
+          "distance": 8,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals, according to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 6.33,
+          "cerPct": 4.09,
+          "subs": 4,
+          "dels": 0,
+          "ins": 1,
+          "distance": 5,
+          "refWords": 79
+        }
+      }
+    ],
+    "whisperLargeRawText": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure, waves and analog to digital converter samples the voltage at fixed intervals. According to the Nick Weiss-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid alizing distortion. Human Speech Intelligence sits largely below 8 kHz, browser capture at 48 kHz reserves vocal performance cleanly while still retaining room rumble below 120 Hz.",
+    "whisperLargeHpfText": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure, waves and analog to digital converter samples the voltage at fixed intervals. According to the Nick Weiss-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid alizing distortion. Human Speech Intelligence sits largely below 8 kHz, browser capture at 48 kHz reserves vocal performance cleanly while still retaining room rumble below 120 Hz.",
+    "whisperBaseRawText": "Today we examine the Street Times signal sampling in lecture room acoustics. With a microphone capture continuous air pressure, waves and a null of two digital converter samples the voltage at fixed intervals. According to the Nick with Shannon theorem, the sampling rate must exceed why the high-the-signal frequency to avoid rising distortion. because human species intelligence sits largely below 8 kilohertz, browser capture at 48 kilohertz reserves vocal formats cleanly while still retaining room rumble below 120 hertz.",
+    "whisperBaseHpfText": "Today we examine the Street Times signal sampling in lecture room acoustics. When a microphone captures continuous air pressure, waves and a null of two digital converters samples the voltage at fixed intervals. According to the Nick with Shannon theorem, the sampling rate must exceed why the height of signal frequency to avoid rising distortion. Because human species intelligence sits largely below 8 kilohertz, browser capture at 48 kilohertz reserves vocal formats cleanly while still retaining room rumble below 120 hertz.",
+    "kkWhisperSmallRawText": "",
+    "kkWhisperSmallHpfText": ""
+  },
+  {
+    "id": "WB_EN_OFF",
+    "language": "English",
+    "zone": "WebRTC_OFF",
+    "refWords": 79,
+    "geminiModelsUsed": [
+      "gemini-3.5-flash-lite"
+    ],
+    "referenceText": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog to digital converter samples the voltage at fixed intervals. According to the Nyquist Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below eight kilohertz, browser capture at forty eight kilohertz preserves vocal formants cleanly while still retaining room rumble below one hundred twenty hertz.",
+    "geminiRawRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly, while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 6.33,
+          "cerPct": 4.09,
+          "subs": 4,
+          "dels": 0,
+          "ins": 1,
+          "distance": 5,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete-time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formants cleanly, while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 3.8,
+          "cerPct": 3.23,
+          "subs": 3,
+          "dels": 0,
+          "ins": 0,
+          "distance": 3,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog to digital converter samples the voltage at fixed intervals according to the Nyquist Shannon theorem. The sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly, while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 5.06,
+          "cerPct": 3.45,
+          "subs": 4,
+          "dels": 0,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today, we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals, according to the Nyquist–Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser captured at 48 kHz preserves vocal formants cleanly, while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 6.33,
+          "cerPct": 4.09,
+          "subs": 4,
+          "dels": 0,
+          "ins": 1,
+          "distance": 5,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog to digital converter samples the voltage at fixed intervals according to the Nyquist Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion because human speech intelligence sits largely below 8 kHz. Browser capture at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 3.8,
+          "cerPct": 3.23,
+          "subs": 3,
+          "dels": 0,
+          "ins": 0,
+          "distance": 3,
+          "refWords": 79
+        }
+      }
+    ],
+    "geminiHpfRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today, we examine discrete-time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 3.8,
+          "cerPct": 3.23,
+          "subs": 3,
+          "dels": 0,
+          "ins": 0,
+          "distance": 3,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today, we examine discrete-time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog-to-digital converter samples the voltage at fixed intervals. According to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formants cleanly, while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 3.8,
+          "cerPct": 3.23,
+          "subs": 3,
+          "dels": 0,
+          "ins": 0,
+          "distance": 3,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals, according to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing uh distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 6.33,
+          "cerPct": 4.31,
+          "subs": 3,
+          "dels": 0,
+          "ins": 2,
+          "distance": 5,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves and an analog to digital converter samples the voltage at fixed intervals, according to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formants cleanly while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 5.06,
+          "cerPct": 3.88,
+          "subs": 3,
+          "dels": 0,
+          "ins": 1,
+          "distance": 4,
+          "refWords": 79
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves and an analog-to-digital converter samples the voltage at fixed intervals, according to the Nyquist-Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formants cleanly, while still retaining room rumble below 120 Hz.",
+        "metrics": {
+          "werPct": 5.06,
+          "cerPct": 3.88,
+          "subs": 3,
+          "dels": 0,
+          "ins": 1,
+          "distance": 4,
+          "refWords": 79
+        }
+      }
+    ],
+    "whisperLargeRawText": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog to digital converter samples the voltage at fixed intervals. According to the Nikkei's Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formats cleanly, while they're still retaining room rumble below 120 Hz.",
+    "whisperLargeHpfText": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog to digital converter samples the voltage at fixed intervals. According to the Nikkei's Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below 8 kHz, browser capture at 48 kHz preserves vocal formats cleanly, while they're still retaining room rumble below 120 Hz.",
+    "whisperBaseRawText": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves and analog to digital converter samples, the voltage at fixed intervals. According to the nucleus Shannon theorem, the sampling rate must exceed to why the height of signal frequency to avoid Allizing distortion. Because human speech intelligence sits largely below 8 kilohertz, browser capture at 14 kilohertz preserves, vocal formats clearly, while they are still retaining room rumble below 120 hertz.",
+    "whisperBaseHpfText": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves and analog to digital converter samples, the voltage at fixed intervals. According to the nucleus Shannon theorem, the sampling rate must exceed to why the height of signal frequency to avoid Allizing distortion. Because human speech intelligence sits largely below 8 kilohertz, browser capture at 14 kilohertz preserves, vocal formats clearly, while they are still retaining room rumble below 120 hertz.",
+    "kkWhisperSmallRawText": "",
+    "kkWhisperSmallHpfText": ""
+  },
+  {
+    "id": "WB_RU_ON",
+    "language": "Russian",
+    "zone": "WebRTC_ON",
+    "refWords": 68,
+    "geminiModelsUsed": [
+      "gemini-3.5-flash-lite"
+    ],
+    "referenceText": "На сегодняшней лекции разберем хеш таблицы и способы разрешения коллизий при поиске данных. Когда хеш функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже семидесяти процентов.",
+    "geminiRawRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберём хэш-таблицы и способы разрешения коллизий при поиске данных, когда хэш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. Методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 5.8,
+          "subs": 4,
+          "dels": 2,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберём хэш-таблицы и способы разрешения коллизий при поиске данных. Когда хэш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 7.35,
+          "cerPct": 5.56,
+          "subs": 4,
+          "dels": 1,
+          "ins": 0,
+          "distance": 5,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберём хэш-таблицы и способы разрешения коллизий при поиске данных. Когда хэш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. Методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 5.8,
+          "subs": 4,
+          "dels": 2,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберём хэш-таблицы и способы разрешения коллизий при поиске данных, когда хэш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. Методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 5.8,
+          "subs": 4,
+          "dels": 2,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшний лекции разберем хеш-таблицы и способы разрешения коллизии при поиске данных. Когда хеш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. Методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 5.8,
+          "subs": 4,
+          "dels": 2,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 68
+        }
+      }
+    ],
+    "geminiHpfRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хэш-таблицы и способы разрешения коллизии при поиске данных. Когда хэш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 5.8,
+          "subs": 5,
+          "dels": 1,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хэш-таблицы и способы разрешения коллизии при поиске данных, когда хэш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 5.8,
+          "subs": 5,
+          "dels": 1,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберём хеш-таблицы и способы разрешения коллизий при поиске данных, когда хеш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 4.41,
+          "cerPct": 5.07,
+          "subs": 2,
+          "dels": 1,
+          "ins": 0,
+          "distance": 3,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хэш-таблицы и способы разрешения коллизии при поиске данных, когда хэш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 5.8,
+          "subs": 5,
+          "dels": 1,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хэш-таблицы и способы разрешения коллизии при поиске данных. Когда хэш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 5.8,
+          "subs": 5,
+          "dels": 1,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 68
+        }
+      }
+    ],
+    "whisperLargeRawText": "На сегодняшней лекции разберем хэш таблицы и способы разрешения коллизий при поиске данных. Когда хэшт функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячийка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+    "whisperLargeHpfText": "На сегодняшней лекции разберем хэш таблицы и способы разрешения коллизий при поиске данных. Когда хэшт функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячийка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+    "whisperBaseRawText": "На сегодняшней лекции разберем фэш таблиции, способы разрешения коллизии при поиске данных. Когда фэж функция переводит строковой ключ в индекс массива, два разных ключа могут попасть в одной и плюжие чейку памяти. Методиксы почи каждое и чейка фанит связанной список элементов, а при открытой отрисации алгоритм линейна проверяет следующие свободные позиции, чтобы время поиска оставалась близким константамом, коэффициент заполнений таблицы обычно удерживают ниже 70%",
+    "whisperBaseHpfText": "На сегодняшней лекции разберем фэш таблиции способы разрешения коллизии при поиске данных. Когда фэж функция переводит строковой ключ в индекс массива, два разных ключа могут попасть в одной и кружие чейку памяти. Методикция почек каждая и чейка фанит связанной список элементов, а при открытой адресации алгоритм линей напроверяет следующие свободные позиции, чтобы время поиска оставалась близким константамом, коэффициент заполнений таблицы обычно удерживают ниже 70%",
+    "kkWhisperSmallRawText": "",
+    "kkWhisperSmallHpfText": ""
+  },
+  {
+    "id": "WB_RU_OFF",
+    "language": "Russian",
+    "zone": "WebRTC_OFF",
+    "refWords": 68,
+    "geminiModelsUsed": [
+      "gemini-3.5-flash-lite"
+    ],
+    "referenceText": "На сегодняшней лекции разберем хеш таблицы и способы разрешения коллизий при поиске данных. Когда хеш функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже семидесяти процентов.",
+    "geminiRawRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хэш-таблицы и способы разрешения коллизий при поиске данных. Когда хэш-функции переводят строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связной связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 11.76,
+          "cerPct": 7.73,
+          "subs": 6,
+          "dels": 1,
+          "ins": 1,
+          "distance": 8,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хэш-таблицы и способы разрешения коллизий при поиске данных. Когда хэш-функции переводят строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связной связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 11.76,
+          "cerPct": 7.73,
+          "subs": 6,
+          "dels": 1,
+          "ins": 1,
+          "distance": 8,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хеш-таблицы и способы разрешения коллизий при поиске данных. Когда хеш-функции переводят строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связной связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 7.25,
+          "subs": 4,
+          "dels": 1,
+          "ins": 1,
+          "distance": 6,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хэш-таблицы и способы разрешения коллизий при поиске данных. Когда хэш-функции переводят строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связной связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 11.76,
+          "cerPct": 7.73,
+          "subs": 6,
+          "dels": 1,
+          "ins": 1,
+          "distance": 8,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хэш-таблицы и способы разрешения коллизий при поиске данных. Когда хэш-функции переводят строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связной, связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 11.76,
+          "cerPct": 7.73,
+          "subs": 6,
+          "dels": 1,
+          "ins": 1,
+          "distance": 8,
+          "refWords": 68
+        }
+      }
+    ],
+    "geminiHpfRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хеш-таблицы и способы разрешения коллизий при поиске данных. Когда хеш-функции переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связной связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 7.35,
+          "cerPct": 7,
+          "subs": 3,
+          "dels": 1,
+          "ins": 1,
+          "distance": 5,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хеш-таблицы и способы разрешения коллизий при поиске данных. Когда хеш-функции переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит в связной связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 7.25,
+          "subs": 3,
+          "dels": 1,
+          "ins": 2,
+          "distance": 6,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хэш-таблицы и способы разрешения коллизий при поиске данных, когда хэш-функции переводят строковый ключ в индекс массива. Два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 10.29,
+          "cerPct": 6.04,
+          "subs": 6,
+          "dels": 1,
+          "ins": 0,
+          "distance": 7,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хеш-таблицы и способы разрешения коллизий при поиске данных. Когда хеш-функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит в связный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 4.41,
+          "cerPct": 4.83,
+          "subs": 1,
+          "dels": 1,
+          "ins": 1,
+          "distance": 3,
+          "refWords": 68
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "На сегодняшней лекции разберем хеш-таблицы и способы разрешения коллизий при поиске данных. Когда хеш-функции переводят строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связной связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+        "metrics": {
+          "werPct": 8.82,
+          "cerPct": 7.25,
+          "subs": 4,
+          "dels": 1,
+          "ins": 1,
+          "distance": 6,
+          "refWords": 68
+        }
+      }
+    ],
+    "whisperLargeRawText": "На сегодняшней лекции разберём хэш таблицы и способы разрешения коллизий при поиске данных. Когда хэшь функции переводит строковой ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячийка хранит связной, связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, Кэффициент заполнения таблицы обычно удерживают ниже 70%.",
+    "whisperLargeHpfText": "На сегодняшней лекции разберем хэш таблицы и способы разрешения коллизий при поиске данных. Когда хэшт функции переводят строковой ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячийка хранит связной, связанный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже 70%.",
+    "whisperBaseRawText": "На сегодняшней лекции разберем хэш таблицы из способа разрешения коллизий при поиске данных. Когда хэж функции перебудет строковую ключ в индекс массива, два разных ключа могут попасть в одну и ту же ичейку памяти. Методицы почек каждые чейках хранится без мной, связаны с список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. чтобы время поиска оставалась в дискном конантаму, аэффициент заполненей таблицы обычно удерживают ниже 70%.",
+    "whisperBaseHpfText": "На сегодняшней лекции разберем хэш таблицы из способа разрешения коллизий при поиске данных. Когда хэж функции переборит строковую ключ в индекс массива, два разных ключа могут попасть в одну и ту же ичейку памяти. Методицы почек каждые чейках хранится безной, связанной список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. чтобы время поиск оставалось в дискскому конантаму, коэффициент заполненей таблицы обычно удерживают ниже 70%.",
+    "kkWhisperSmallRawText": "",
+    "kkWhisperSmallHpfText": ""
+  },
+  {
+    "id": "WB_KZ_ON",
+    "language": "Kazakh",
+    "zone": "WebRTC_ON",
+    "refWords": 55,
+    "geminiModelsUsed": [
+      "gemini-3.5-flash-lite"
+    ],
+    "referenceText": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады, сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+    "geminiRawRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билегіт қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 5.45,
+          "cerPct": 2.18,
+          "subs": 2,
+          "dels": 1,
+          "ins": 0,
+          "distance": 3,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жыйынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билеет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 7.27,
+          "cerPct": 2.43,
+          "subs": 3,
+          "dels": 1,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билегіт қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 5.45,
+          "cerPct": 2.18,
+          "subs": 2,
+          "dels": 1,
+          "ins": 0,
+          "distance": 3,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өндегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билегіт қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемейді.",
+        "metrics": {
+          "werPct": 9.09,
+          "cerPct": 2.67,
+          "subs": 4,
+          "dels": 1,
+          "ins": 0,
+          "distance": 5,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да биледі қағидаты арқылы массивті бөліктерге бөліп күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 7.27,
+          "cerPct": 2.67,
+          "subs": 3,
+          "dels": 1,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 55
+        }
+      }
+    ],
+    "geminiHpfRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өндегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 5.45,
+          "cerPct": 1.94,
+          "subs": 3,
+          "dels": 0,
+          "ins": 0,
+          "distance": 3,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билегіт қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 5.45,
+          "cerPct": 2.18,
+          "subs": 2,
+          "dels": 1,
+          "ins": 0,
+          "distance": 3,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп алуда бөліктеу қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 10.91,
+          "cerPct": 2.67,
+          "subs": 4,
+          "dels": 2,
+          "ins": 0,
+          "distance": 6,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өндегенде, қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билік ет қағидаты арқылы массифті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 7.27,
+          "cerPct": 2.18,
+          "subs": 4,
+          "dels": 0,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бұл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өндегенде, қарапайым көпіршікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп алу да билік еті қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 7.27,
+          "cerPct": 2.18,
+          "subs": 4,
+          "dels": 0,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 55
+        }
+      }
+    ],
+    "whisperLargeRawText": "бүкілдәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз үлкен деректер жиынын өңдегенде қара-пайым көпіршікті сүрыптіу квадраттық уағыт алады сондықтан нақт түжелерде біріктүру с�рыптыуы немесе жылдам сҰрыптуы қолданылады бұл Әдістр бөліп алда билге қаңидаты арқылы массивті бәліктерге б�өлип кұрделліктік логарифмдік сызықтық деңгейге дейін төмендетеді дұрыс таңдалған алгоритм баңтарламаның жадымен процессорын тиімді үнемдейді",
+    "whisperLargeHpfText": "бүкілдәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз үлкен деректер жиынын өңдегенде қара-пайым көпіршікті сүрыптіу квадраттық уағыт алады сондықтан нақт түжелерде біріктүру с�рыптыуы немесе жылдам сҰрыптуы қолданылады бұл Әдістр бөліп алда билге қаңидаты арқылы массивті бәліктерге б�өлип күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді дұрыс таңдалған алгоритм баңтарламаның жадымен процессорын тиімді үнемдейді",
+    "whisperBaseRawText": "Бұкұл дерсті е алгаритым дердің вакаттіқ кұрдіөліғымін, сүрптав едерст едстеріұн карастрамыз. үлгұң дерекді жейінң жейіҼінді, қарапайым күрыпршікті сұrптауқ адрадіқ вахталаді, ұрыптіүң сҰлдіқті жұраң түрағані месі, жүлың шүrп тауғтал кғлдан лады. Қоладсті�ыр бөлық алді афілігі тғраүді тәргі бәліге тұарқ өрпді әгі діҚлі тіҐрі т қарғді Өрк Ӛлүм Ӫсифді, бөрфтерге бәлып, ұрдің ӯлұті алғарифінді кіз қтұнеге үйгет Ӯйін Ӡң төміндиді ді. ӣүрңстан ӓлҚан алгаретін құм бардаламанын Қадымін ғынғе Әніғен ӊні ңдейді.",
+    "whisperBaseHpfText": "Бұкұл дерсті е алгаритым дердің вакаттіқ кұрдіөліғымін, сүрптав едерст едстеріұн карастрамыз. үлгұң дерекді жейін, жейіінң, ұымдігенді, қарапайым күрыпіршікті сұrпталқу адрадтіҚуахталаді, ғондіқтан нафт жүүілі әрде біріп дұрып с�ырптағунимісі, Қолдам сҰрпдалқ ҕдан ладі. Ґоладстіү өрболіп алдіап ңүзірп түқ Өлгідаап құраң бәсіфті, ґұвілтірге боліп, Ұұйді ҽұтал Ҩұ тұ ҩріпті қтың Ҭ�і Өргеда ӚркғлҚлҼа мақсифті, бөрфтерге бӓліп, ұрдің ӯл ғтола Қарифіндік сіз қтұтінгеге дейін төмінді деде. ңдірң дүріз түнғалған алгаретін Ұмардаламанын жадымін құніғен Әні Ҭңдың бәрдалі қынң,",
+    "kkWhisperSmallRawText": "Бүкіл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өндегенде, қара пайым көпіршікті сүрыппау квадраттық уағыт алады. Сондықтан, нақты жүйелерде біріктіру сҚұраптау немесе жылдам с�ұрақтауқолданылады, бұл Әдістр бөліп алда биліге қаңидаты арқылы массивті бәліктеріп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм баңғдаламаның жадымен процесарын тиімді үнемдейді.",
+    "kkWhisperSmallHpfText": "Бүкіл дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өндегенде, қара пайым көпіршікті сүрутау квадраттық уағыт алады. Сондықтан, нақты жүйелерде біріктілу сҚұрутағы немесе жылдам сҰғұртауқұлданылады, бұғл Әдістр бөліп алда биліге қаһидаты арқылы массивті бәліктерге бӨліқті кҮрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм баңғдаламаның жадымен процесорын тиімді үнемдейді."
+  },
+  {
+    "id": "WB_KZ_OFF",
+    "language": "Kazakh",
+    "zone": "WebRTC_OFF",
+    "refWords": 55,
+    "geminiModelsUsed": [
+      "gemini-3.5-flash-lite"
+    ],
+    "referenceText": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады, сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+    "geminiRawRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде, қарапайым көпшілікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жиілерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістерді бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық теңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 9.09,
+          "cerPct": 2.43,
+          "subs": 5,
+          "dels": 0,
+          "ins": 0,
+          "distance": 5,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделігімен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпшілікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жиілерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістерді бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп күрделілікті логарифмдік сызықтық теңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессордың тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 14.55,
+          "cerPct": 3.4,
+          "subs": 7,
+          "dels": 1,
+          "ins": 0,
+          "distance": 8,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпшіліктің сұрыптау квадратық уақыт алады. Сондықтан нақты жиындарда біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістерді бөліп алда билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жадымен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 14.55,
+          "cerPct": 3.16,
+          "subs": 6,
+          "dels": 2,
+          "ins": 0,
+          "distance": 8,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде, қарапайым көпшілікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жиілерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістерді бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 7.27,
+          "cerPct": 2.18,
+          "subs": 4,
+          "dels": 0,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпшіліктің сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістерді бөліп ал да билет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 9.09,
+          "cerPct": 2.18,
+          "subs": 4,
+          "dels": 1,
+          "ins": 0,
+          "distance": 5,
+          "refWords": 55
+        }
+      }
+    ],
+    "geminiHpfRuns": [
+      {
+        "run": 1,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгін дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпшілікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да биле ет қағидаты арқылы массивті бөліктерге бөліп күрделілікті логарифмдік сызықтық теңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 7.27,
+          "cerPct": 1.94,
+          "subs": 4,
+          "dels": 0,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 2,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпшілікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістерді бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық теңгеге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 7.27,
+          "cerPct": 1.94,
+          "subs": 4,
+          "dels": 0,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 3,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде, қарапайым көпшілікті сұрыптау квадратық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да, билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 3.64,
+          "cerPct": 0.97,
+          "subs": 2,
+          "dels": 0,
+          "ins": 0,
+          "distance": 2,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 4,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгін дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпшілікті сұрыптау квадраттық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістерді бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 7.27,
+          "cerPct": 1.94,
+          "subs": 4,
+          "dels": 0,
+          "ins": 0,
+          "distance": 4,
+          "refWords": 55
+        }
+      },
+      {
+        "run": 5,
+        "model": "gemini-3.5-flash-lite",
+        "text": "Бүгін дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде, қарапайым көпшілікті сұрыптау квадратық уақыт алады. Сондықтан нақты жүйелерде біріктіру сұрыптау немесе жылдам сұрыптау қолданылады. Бұл әдістерді бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді.",
+        "metrics": {
+          "werPct": 9.09,
+          "cerPct": 2.18,
+          "subs": 5,
+          "dels": 0,
+          "ins": 0,
+          "distance": 5,
+          "refWords": 55
+        }
+      }
+    ],
+    "whisperLargeRawText": "Бүгінгі дәрісте алгоритмдердің уақыттық күрдеуілігімен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиенін үңдегенде қара пайым көпші жүкті сүрыпталу квадраттық уағыт алады. Сондықтан, нақты жиелерде біріктіру сҰрып тауы немесе жылдам сҮрыптыу қолданылады, ол Әдіслер бөліп алды біліге қаңидаты арқылы массивті бӨліктерге б�өлип, кұрдеуліктік логарифмдік сҚызықтық тенгейген дейін төмен дедеді. Дұрыстанғалған алгоритм бағдарламаның жады мен процесторын тиімді үнемдейді.",
+    "whisperLargeHpfText": "Бүгінгі дәрісте алгоритмдердің уақыттық күрдеуілігімен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиенін үңдегенде қара пайым көпші жүкті сүрыпталу квадраттық уағыт алады. Сондықтан нақты жиелерде біріктіру сҰрып тауы немесе жылдам сҮрыпты қолданылады, ол Әдіслер бөліп алды біліге қаңидаты арқылы массивты бәліктерге б�өлип, кұрдеуліктік логарифмдік сызықтық тенгейген дейін төмендетеді. Дұрыстанғалған алгоритм бағдарламаның жады мен процесторын тиімді үнемдейді",
+    "whisperBaseRawText": "Бұңұ дерсті алгаритым кетін уахтат көрдіңы мен жұрқтав адстерін карастрамыз. Бүл кәрдеріқ тір жейінң үңдегенде, карапайым кӫп жүрқты жңтав кӓді уахта лады. Сондаптан нафты жейлірді, бірқтың жғрұ жҰрқтағы месі жҚлдам ж҈рқ тғлдың ладі. Уладстіғ, бөлі болды білігет капедаді, ақылы мақсифті бӓлігді бүлыф, кӆрдюң дү лұті алғаритміді кізыптартіүті мегиң тейнді деддіде, дүрұстандаған алұаріқтін бұғдарламан жадымін пратсаң тііндығен ғүнің дейді.",
+    "whisperBaseHpfText": "Бұңұ дерсті алгаритым кетін уахтат көрдіңы мен жұрқтав адстерін карастрамыз. Бүл кәрдеріқ тір жейінң үңдегенде, карапайым кӫп жүрқты жңтат қуадрат уахта лады. Сонтахтан нафты жейлірді, бірқтырі жҚтавын емесі жылдам жғрқ тғлдың ладі. Ул адстіү бөлі болды білігет капедаті. Ақылы мақсифті бәліпдірі гі бүлып, кӆрдюң жҰрті ал агаріпінді кі сізыптах тенге гигет, тені тәмінде деді. ңырң үрюстан ған алгарң жәріғың үліүтіҚті ұлігіұті түңіҰ жөрдін ған Қаріҕі тіҼіҫті.",
+    "kkWhisperSmallRawText": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз үлкен деректер жиынын өңдегенде қара пайым көпшілікті сүрутау квадраттық уағыт алады сондықтан нақты жүйелерде біріктілу с�ұрутағы немесе жылдам сҰрутақ қолданылады ол Әдіістерге бөліп-балды билігет қаңидаты арқылы массивті бәліктерге бӯлі кұрделігті логаритмнік сызықтық деңгейге дейін төмендетеді дұрыс таңдалған алгоритм бағдарламаны жадымен процесорын тиімді үнемдейді.",
+    "kkWhisperSmallHpfText": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз үлкен деректер жиынын өңдегенде қара пайым көпшілікті сүрутау квадратық уағыт алады сондықтан нақты жүйелерде біріктүруг сҰұрптаау немесе жылдам сҚұрутаа қолданылады ол Әдіістерге бөліп-балды билігет қаңтаты арқылы массивті бәліктерге бӯлі пәтерліктік кұлдәуліктілі алгоримдік сызықтық деңгейге дейін төмендетеді дұрыс таңдалған алгоритм бағдарламаны жадымен процесорын тиімді үнемдейді."
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "clipId": "WB_EN",
+    "language": "English",
+    "title": "Discrete-Time Signal Sampling & Nyquist Limit",
+    "firstCondition": "ON",
+    "referenceText": "Today we examine discrete time signal sampling in lecture room acoustics. When a microphone captures continuous air pressure waves, an analog to digital converter samples the voltage at fixed intervals. According to the Nyquist Shannon theorem, the sampling rate must exceed twice the highest signal frequency to avoid aliasing distortion. Because human speech intelligence sits largely below eight kilohertz, browser capture at forty eight kilohertz preserves vocal formants cleanly while still retaining room rumble below one hundred twenty hertz."
+  },
+  {
+    "clipId": "WB_RU",
+    "language": "Russian",
+    "title": "Хеш-таблицы и разрешение коллизий",
+    "firstCondition": "OFF",
+    "referenceText": "На сегодняшней лекции разберем хеш таблицы и способы разрешения коллизий при поиске данных. Когда хеш функция переводит строковый ключ в индекс массива, два разных ключа могут попасть в одну и ту же ячейку памяти. В методе цепочек каждая ячейка хранит связный список элементов, а при открытой адресации алгоритм линейно проверяет следующие свободные позиции. Чтобы время поиска оставалось близким к константному, коэффициент заполнения таблицы обычно удерживают ниже семидесяти процентов."
+  },
+  {
+    "clipId": "WB_KZ",
+    "language": "Kazakh",
+    "title": "Алгоритмдердің уақыттық күрделілігі және сұрыптау",
+    "firstCondition": "ON",
+    "referenceText": "Бүгінгі дәрісте алгоритмдердің уақыттық күрделілігі мен сұрыптау әдістерін қарастырамыз. Үлкен деректер жиынын өңдегенде қарапайым көпіршікті сұрыптау квадраттық уақыт алады, сондықтан нақты жүйелерде біріктіру сұрыптауы немесе жылдам сұрыптау қолданылады. Бұл әдістер бөліп ал да билік ет қағидаты арқылы массивті бөліктерге бөліп, күрделілікті логарифмдік сызықтық деңгейге дейін төмендетеді. Дұрыс таңдалған алгоритм бағдарламаның жады мен процессорын тиімді үнемдейді."
+  }
+]

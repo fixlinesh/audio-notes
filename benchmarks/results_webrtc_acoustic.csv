@@ -1,0 +1,7 @@
+id,language,zone,durationSec,refWords,rawRmsDbfs,hpfRmsDbfs,sub120HzPct,rawNoiseFloorDbfs,hpfNoiseFloorDbfs,rawSnrDb,hpfSnrDb
+WB_EN_ON,English,WebRTC_ON,39.85,79,-25.17,-25.65,10.43,-48.72,-49,28.11,27.93
+WB_EN_OFF,English,WebRTC_OFF,40.28,79,-33.16,-33.68,11.1,-42.64,-43.15,13.31,13.35
+WB_RU_ON,Russian,WebRTC_ON,33.96,68,-24.86,-25.28,9.39,-51.39,-51.66,31.08,30.99
+WB_RU_OFF,Russian,WebRTC_OFF,32.94,68,-31.18,-31.64,10.12,-43.62,-44.85,16.27,17.05
+WB_KZ_ON,Kazakh,WebRTC_ON,33.79,55,-25.07,-25.5,9.61,-53.83,-54.11,33.15,33
+WB_KZ_OFF,Kazakh,WebRTC_OFF,30.72,55,-31.41,-31.79,8.38,-42.16,-42.77,14.8,15
