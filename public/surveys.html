@@ -667,7 +667,7 @@
               <tr>
                 <td><strong>Audited Needs Cohort (Table I)</strong></td>
                 <td>n = 13 valid (15 raw) · Aged 18–19 (18.3 ± 0.5)</td>
-                <td>Mandatory digital consent + 18+ gate (2 under-18 screened out) · Google Forms 23.11.2026 16:04–17:04 UTC+5 · benchmarks/survey_responses_verified.csv</td>
+                <td>Mandatory digital consent + 18+ gate (2 under-18 screened out) · Same Google Forms instrument (23.11.2026 16:04–17:04 UTC+5) · benchmarks/survey_responses_verified.csv</td>
                 <td>53.8% often / 30.8% sometimes fall behind; 46.2% never / 53.8% rarely re-listen; 23.1% often / 46.2% sometimes term gap; 38.5% Yes / 53.8% Probably yes (92.3%)</td>
               </tr>
               <tr>
@@ -678,15 +678,15 @@
               </tr>
               <tr>
                 <td><strong>Disjoint ASR & WebRTC Ablation (Tables III–IV)</strong></td>
-                <td>10 disjoint tracks (EN/RU/KZ) + 6 live Chrome WebRTC takes (48 kHz)</td>
-                <td>Oracle-free (T = 0.20, no expectedWords) · gemini-3.5-flash-lite, Whisper-L-v3T, Whisper-Base, KSC2 kk-whisper-small · 2026-12-11</td>
-                <td>120 Hz HPF: no significant WER effect (Wilcoxon p = 0.08–1.00). Kazakh raw WER: Gemini 23.92%, KSC2 kk-small 35.55%, Whisper-L 51.88%. WebRTC OFF+HPF matched/beat ON on Gemini (4.81–7.94%)</td>
+                <td>10 disjoint tracks (EN/RU/KZ) + 6 single-speaker Chrome WebRTC takes (48 kHz)</td>
+                <td>Oracle-free (T = 0.20, no expectedWords) · gemini-3.5-flash-lite, Whisper-L-v3T, Whisper-Base, untuned Whisper-Small, KSC2 kk-whisper-small · 2026-12-11 / 15</td>
+                <td>120 Hz HPF: no significant WER gain (Wilcoxon p = 0.08–1.00; worsened 6/8 Whisper-L &amp; 3/3 kk-small). Kazakh raw WER: Gemini 23.92%, KSC2 kk-small 35.55%, Whisper-L 51.88%, untuned Whisper-Small 138.74%</td>
               </tr>
               <tr>
-                <td><strong>Pilot Synthesis Eval (Section V-C)</strong></td>
-                <td>6 gemini-3.5-flash outputs (EN/RU/KZ) · 2 raters (48 ratings)</td>
-                <td>Kroll & Kraus (2024) 1–5 Likert · benchmarks/synthesis_eval_stats.json</td>
-                <td>Overall 4.96 ± 0.20 (Accuracy 5.00, Completeness 4.92, Hallucination-Free 5.00, Language 4.92); 95.8% pooled exact agreement (α_ord = −0.022 ceiling effect)</td>
+                <td><strong>Internal Synthesis Check (Section V-C)</strong></td>
+                <td>6 gemini-3.5-flash outputs (quiet/EN) · 2 non-blinded co-authors (48 ratings)</td>
+                <td>Preliminary Likert 1–5 inspection (without gold summaries) · benchmarks/synthesis_eval_stats.json</td>
+                <td>Mean 4.96 ± 0.20 (Accuracy 5.00, Completeness 4.92, Hallucination-Free 5.00, Language 4.92); 91.7% (22/24) raw agreement (α_ord = −0.022; reliability not established)</td>
               </tr>
             </tbody>
           </table>

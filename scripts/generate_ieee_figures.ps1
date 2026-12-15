@@ -100,7 +100,7 @@ Draw-Box $g1 $xL $yB $bw $bh $hdrH1 "Tier 4: Supabase DB" @(
 
 # Tier 3: Bottom Right (AI & ASR)
 Draw-Box $g1 $xR $yB $bw $bh $hdrH1 "Tier 3: AI & ASR" @(
-    "- Gemini 3.5 / 3.8",
+    "- Gemini 3.5 Flash / Lite",
     "- Strict JSON Schema",
     "- Whisper & KSC2 eval"
 ) $dark $dark $fTitle1 $fBody1

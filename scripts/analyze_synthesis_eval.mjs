@@ -270,6 +270,10 @@ function main() {
 
   const pooledAllScores = [];
   const pooledUnits = [];
+  let pooledExactPairs = 0;
+  let pooledWithin1Pairs = 0;
+  let pooledTotalPairs = 0;
+  const disagreements = [];
 
   for (const crit of CRITERIA) {
     const allScores = [];
@@ -293,8 +297,17 @@ function main() {
         const sB = sharedIds.map((id) => raters[b].items.get(id).scores[crit.key]);
         for (let i = 0; i < sharedIds.length; i++) {
           totalPairs++;
-          if (sA[i] === sB[i]) exactAgree++;
-          if (Math.abs(sA[i] - sB[i]) <= 1) within1Agree++;
+          pooledTotalPairs++;
+          if (sA[i] === sB[i]) {
+            exactAgree++;
+            pooledExactPairs++;
+          } else {
+            disagreements.push({ itemId: sharedIds[i], criterion: crit.key, scores: [sA[i], sB[i]] });
+          }
+          if (Math.abs(sA[i] - sB[i]) <= 1) {
+            within1Agree++;
+            pooledWithin1Pairs++;
+          }
         }
         const kw = weightedKappaLinear(sA, sB);
         if (kw !== null) kappas.push(kw);
@@ -315,9 +328,19 @@ function main() {
 
   const pooledStats = meanSd(pooledAllScores);
   const pooledAlpha = krippendorffOrdinalAlpha(pooledUnits);
-  summary.pooledOverall = { ...pooledStats, krippendorffAlphaOrd: pooledAlpha };
+  const pooledExactPct = Number(((pooledExactPairs / pooledTotalPairs) * 100).toFixed(1));
+  const pooledWithin1Pct = Number(((pooledWithin1Pairs / pooledTotalPairs) * 100).toFixed(1));
+  summary.pooledOverall = {
+    ...pooledStats,
+    pooledExactPairs,
+    pooledTotalPairs,
+    pooledExactPct,
+    pooledWithin1Pct,
+    disagreements,
+    krippendorffAlphaOrd: pooledAlpha,
+  };
   lines.push(
-    `- **Pooled Across All Criteria (n=${pooledAllScores.length} ratings):** Mean **${pooledStats.mean} ± ${pooledStats.sd}** | Overall Krippendorff $\\alpha_{\\text{ord}}$=${pooledAlpha}`,
+    `- **Pooled Across All Criteria (n=${pooledAllScores.length} ratings):** Mean **${pooledStats.mean} ± ${pooledStats.sd}** | Exact=${pooledExactPairs}/${pooledTotalPairs} (${pooledExactPct}%), Within-1=${pooledWithin1Pct}% | Overall Krippendorff $\\alpha_{\\text{ord}}$=${pooledAlpha}`,
   );
 
   lines.push("");

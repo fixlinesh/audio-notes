@@ -179,6 +179,28 @@
     "sd": 0.2,
     "min": 4,
     "max": 5,
+    "pooledExactPairs": 22,
+    "pooledTotalPairs": 24,
+    "pooledExactPct": 91.7,
+    "pooledWithin1Pct": 100,
+    "disagreements": [
+      {
+        "itemId": "SYN_01_EN_EN",
+        "criterion": "completeness",
+        "scores": [
+          5,
+          4
+        ]
+      },
+      {
+        "itemId": "SYN_04_EN_KZ",
+        "criterion": "language_terminology_quality",
+        "scores": [
+          5,
+          4
+        ]
+      }
+    ],
     "krippendorffAlphaOrd": -0.022
   }
 }
