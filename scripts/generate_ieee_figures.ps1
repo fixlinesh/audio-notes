@@ -102,7 +102,7 @@ Draw-Box $g1 $xL $yB $bw $bh $hdrH1 "Tier 4: Supabase DB" @(
 Draw-Box $g1 $xR $yB $bw $bh $hdrH1 "Tier 3: AI & ASR" @(
     "- Gemini 3.5 Flash / Lite",
     "- Strict JSON Schema",
-    "- Whisper & KSC2 eval"
+    "- Whisper & KK-ASR eval"
 ) $dark $dark $fTitle1 $fBody1
 
 $arrowPen = [System.Drawing.Pen]::new([System.Drawing.Color]::FromArgb(30, 30, 30), 3.0)

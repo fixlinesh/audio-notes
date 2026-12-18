@@ -592,7 +592,7 @@
       </div>
 
       <div class="form-card">
-        <h3 class="question-title">Per-Device Breakdown (Matches Paper Table IV)</h3>
+        <h3 class="question-title">Per-Device Breakdown (Matches Paper Table V)</h3>
         <p class="question-sub">Computed directly by <code>scripts/analyze_survey_csv.mjs</code> from <code>benchmarks/survey_responses_verified.csv</code></p>
         <div class="data-table-wrapper">
           <table class="data-table">
@@ -647,7 +647,7 @@
         <div class="summary-header">
           <div>
             <h3 class="question-title">Audited Studies & Benchmark Summary (2026-12-11)</h3>
-            <p class="question-sub">Only fully archived, timestamped, and reproducible datasets are reported: N = 13 needs survey, N = 12 SUS evaluation, 10-track disjoint oracle-free ASR benchmark, 6-take WebRTC ablation, and 48-rating Kroll–Kraus synthesis evaluation.</p>
+            <p class="question-sub">Only fully archived, timestamped, and reproducible datasets are reported: N = 13 needs survey, N = 12 SUS evaluation, 10-track disjoint oracle-free ASR benchmark, 6-take WebRTC ablation, and 48-rating preliminary internal synthesis check.</p>
           </div>
           <span style="font-size: 11px; background: #e8f0fe; color: #1a73e8; padding: 4px 8px; border-radius: 4px; font-weight: 500;">
             100% Audited Archive (Table I–V)
@@ -679,8 +679,8 @@
               <tr>
                 <td><strong>Disjoint ASR & WebRTC Ablation (Tables III–IV)</strong></td>
                 <td>10 disjoint tracks (EN/RU/KZ) + 6 single-speaker Chrome WebRTC takes (48 kHz)</td>
-                <td>Oracle-free (T = 0.20, no expectedWords) · gemini-3.5-flash-lite, Whisper-L-v3T, Whisper-Base, untuned Whisper-Small, KSC2 kk-whisper-small · 2026-12-11 / 15</td>
-                <td>120 Hz HPF: no significant WER gain (Wilcoxon p = 0.08–1.00; worsened 6/8 Whisper-L &amp; 3/3 kk-small). Kazakh raw WER: Gemini 23.92%, KSC2 kk-small 35.55%, Whisper-L 51.88%, untuned Whisper-Small 138.74%</td>
+                <td>Oracle-free (T = 0.20, no expectedWords) · gemini-3.5-flash-lite, Whisper-L-v3T, Whisper-Base, untuned Whisper-Small, Kazakh-fine-tuned kk-whisper-small · 2026-12-11 / 15</td>
+                <td>120 Hz HPF: no significant WER gain (Wilcoxon p = 0.08–1.00; worsened 6/8 Whisper-L &amp; 3/3 kk-small). Kazakh raw WER: Gemini 23.92%, kk-whisper-small 35.55%, Whisper-L 51.88%, untuned Whisper-Small 138.74%</td>
               </tr>
               <tr>
                 <td><strong>Internal Synthesis Check (Section V-C)</strong></td>
