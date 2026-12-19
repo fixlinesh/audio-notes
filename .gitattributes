@@ -144,3 +144,6 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+
+# Keep consent form PDF as a normal Git blob (non-LFS) for direct browser viewing/download
+Informed_Consent_Form_L-easy.pdf -filter -diff -merge -text
