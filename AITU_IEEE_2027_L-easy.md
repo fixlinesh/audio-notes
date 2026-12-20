@@ -3,22 +3,12 @@
 
 # Evaluating Client-Side Acoustic Preprocessing and Multilingual Synthesis for Trilingual University Lectures: The L-easy System
 
-| Yeraly Amangeldinov | Askhat Klenov | Zhibek Auelbek |
-| :---: | :---: | :---: |
-| *School of Artificial Intelligence and Data Science* | *School of Artificial Intelligence and Data Science* | *School of Artificial Intelligence and Data Science* |
-| *Astana IT University* | *Astana IT University* | *Astana IT University* |
-| Astana, Kazakhstan | Astana, Kazakhstan | Astana, Kazakhstan |
-| 260458@astanait.edu.kz | 262592@astanait.edu.kz | 261493@astanait.edu.kz |
-
-<div align="center">
-
-**Akzharkyn Zholmyrza***  
-*School of Software Engineering*  
-*Astana IT University*  
-Astana, Kazakhstan  
-akzharkyn.zholmyrza@astanait.edu.kz  
-
-</div>
+| Yeraly Amangeldinov | Akzharkyn Zholmyrza* |
+| :---: | :---: |
+| *School of Artificial Intelligence and Data Science* | *School of Software Engineering* |
+| *Astana IT University* | *Astana IT University* |
+| Astana, Kazakhstan | Astana, Kazakhstan |
+| 260458@astanait.edu.kz | akzharkyn.zholmyrza@astanait.edu.kz |
 
 *Corresponding author: akzharkyn.zholmyrza@astanait.edu.kz
 
@@ -147,7 +137,7 @@ In an exploratory single-speaker ablation inside Chrome, one author read separat
 | WB-KZ (55w) | -53.8 / -42.2 | 33.2 / 14.8 | 6.91 / 10.91 / 6.91 | 45.45 / 54.55 / 54.55 | 38.18 / 43.64 / 45.45 |
 
 ### C. Preliminary Internal Check of Trilingual Study Synthesis
-Two non-blinded co-authors conducted a preliminary internal check of six `gemini-3.5-flash` (T = 0.20) outputs drawn solely from quiet or English tracks (EN-1, EN-3, RU-1, KZ-1; 1 EN, 2 RU, and 3 KZ summaries and glossaries, without gold reference summaries) across four 1–5 Likert criteria (48 ratings). Mean scores were 4.96 ± 0.20 (Accuracy 5.00, Completeness 4.92, Hallucination-Free 5.00, Language Quality 4.92), but pooled raw pair agreement was 91.7% (22/24 pairs; two disagreements on EN-1 completeness and one EN→KZ terminology score) with Krippendorff's $\alpha_{\text{ord}} = -0.022$ due to ceiling-effect variance collapse. Thus, inter-rater reliability is not established, and quizzes and AI tutor dialogues were not evaluated; blinded external evaluation following Kroll and Kraus [12] remains necessary.
+Two non-blinded project members (the first author and a student contributor) conducted a preliminary internal check of six `gemini-3.5-flash` (T = 0.20) outputs drawn solely from quiet or English tracks (EN-1, EN-3, RU-1, KZ-1; 1 EN, 2 RU, and 3 KZ summaries and glossaries, without gold reference summaries) across four 1–5 Likert criteria (48 ratings). Mean scores were 4.96 ± 0.20 (Accuracy 5.00, Completeness 4.92, Hallucination-Free 5.00, Language Quality 4.92), but pooled raw pair agreement was 91.7% (22/24 pairs; two disagreements on EN-1 completeness and one EN→KZ terminology score) with Krippendorff's $\alpha_{\text{ord}} = -0.022$ due to ceiling-effect variance collapse. Thus, inter-rater reliability is not established, and quizzes and AI tutor dialogues were not evaluated; blinded external evaluation following Kroll and Kraus [12] remains necessary.
 
 ### D. Classmate Cross-Device Usability Evaluation
 Within the same Google Forms survey, 12 of the 13 consenting classmates aged 18–19 (1 skipped device testing via the branch gate) evaluated the guest prototype across four device classes (Table V); 4/12 (33.3%) completed all five steps and 8/12 (66.7%) completed partial exploration. Mean Brooke SUS [13] was 70.6 ± 16.0 (95% confidence interval [CI] [60.5, 80.8]; range 47.5–100.0; 72.5 ± 15.3 excluding one all-5s straight-lined iPad score of 50.0). A one-sample *t*-test against the 68.0 benchmark [14], [15] yields $t(11) = 0.57$, $p = 0.58$—statistically indistinguishable from 68.0—alongside 4.17 ± 0.72 satisfaction and 12/12 recommendation from this non-independent classmate cohort.
@@ -166,7 +156,7 @@ Within the same Google Forms survey, 12 of the 13 consenting classmates aged 18�
 
 Returning to the research questions: (RQ1) A 120 Hz Butterworth HPF produced no statistically significant WER improvement ($p = 0.08$–$1.00$) and tended to worsen local Whisper models (6/8 non-tied tracks worse on Whisper Large-v3-Turbo; 3/3 worse on `Jazira1992/kk-whisper-small`), motivating keeping HPF user-toggleable and off by default. (RQ2) Exploratory WebRTC ablation showed descriptive 0–1.6 word differences between OFF + HPF and ON on Gemini across three language pairs (and $p = 0.19$ for paired Raw versus HPF across six takes), confounded by reading variance and `channelCount` negotiation, while local Whisper scored lower with WebRTC ON. (RQ3) On Kazakh, `gemini-3.5-flash-lite` led (23.92% raw), multi-corpus Kazakh-fine-tuned `Jazira1992/kk-whisper-small` (KSC2, KSD, FLEURS, Common Voice, noise augmentations) achieved lower WER (35.55%) than both untuned `Xenova/whisper-small` (138.74%) and 809M Whisper Large-v3-Turbo (51.88%), and Whisper Base failed (>100%).
 
-Key limitations include: small sample sizes ($N = 10$ benchmark tracks, $n = 1$ per WebRTC take, $N = 13$ non-independent classmates in both survey and SUS with 8/12 partial completion), synthetic 50–112 Hz tones and sub-115 Hz pink noise tailored below 120 Hz that do not represent broadband classroom HVAC or babble noise [8], [9], non-blinded co-author synthesis checks on quiet tracks only ($\alpha_{\text{ord}} = -0.022$; quizzes and tutor unrated), smartphone M4A capture on EN-1 to EN-4, in-domain advantage for `Jazira1992/kk-whisper-small` because its training included FLEURS (train split; disjoint utterances via FLEURS test only, yet shared domain partially favors its 35.55% versus 51.88% margin), potential foundation-model overlap on public FLEURS [6], and closed API versioning.
+Key limitations include: small sample sizes ($N = 10$ benchmark tracks, $n = 1$ per WebRTC take, $N = 13$ non-independent classmates in both survey and SUS with 8/12 partial completion), synthetic 50–112 Hz tones and sub-115 Hz pink noise tailored below 120 Hz that do not represent broadband classroom HVAC or babble noise [8], [9], non-blinded internal synthesis checks on quiet tracks only ($\alpha_{\text{ord}} = -0.022$; quizzes and tutor unrated), smartphone M4A capture on EN-1 to EN-4, in-domain advantage for `Jazira1992/kk-whisper-small` because its training included FLEURS (train split; disjoint utterances via FLEURS test only, yet shared domain partially favors its 35.55% versus 51.88% margin), potential foundation-model overlap on public FLEURS [6], and closed API versioning.
 
 ## VII. CONCLUSION
 
@@ -174,11 +164,11 @@ This study presented the proposed L-easy framework and an empirical evaluation o
 
 ## DATA AVAILABILITY
 
-Source code, benchmark runner (`scripts/wer_benchmark.mjs`), untuned small-model script (`scripts/eval_whisper_small_kz.mjs`), manifests, WER/acoustic logs, WebRTC recorder/metadata, verified survey CSV (`benchmarks/survey_responses_verified.csv`), synthesis ratings, and consent template (`Informed_Consent_Form_L-easy.pdf` and `.docx`) are archived at https://github.com/fixlinesh/audio-notes (tag v1.3-ieee2027); raw student audio is withheld.
+Source code, benchmark runner (`scripts/wer_benchmark.mjs`), untuned small-model script (`scripts/eval_whisper_small_kz.mjs`), manifests, WER/acoustic logs, WebRTC recorder/metadata, verified survey CSV (`benchmarks/survey_responses_verified.csv`), synthesis ratings, and consent template (`Informed_Consent_Form_L-easy.pdf` and `.docx`) are archived at https://github.com/fixlinesh/audio-notes (tag v1.4-ieee2027); raw student audio is withheld.
 
 ## ACKNOWLEDGMENT
 
-The authors thank Astana IT University participants for anonymous survey feedback and presentation scripts. AI tools (Figma Make and coding assistants) were used for initial UI scaffolding, code assistance, language polishing, and document build scripting; all experimental designs, data collection, benchmark runs, statistical analyses, and manual script-verified transcripts were executed and verified directly by the authors.
+The authors thank Astana IT University participants for anonymous survey feedback and presentation scripts, and Askhat Klenov and Zhibek Auelbek for project development and internal synthesis evaluation assistance. AI tools (Figma Make and coding assistants) were used for initial UI scaffolding, code assistance, language polishing, and document build scripting; all experimental designs, data collection, benchmark runs, statistical analyses, and manual script-verified transcripts were executed and verified directly by the authors.
 
 ## REFERENCES
 
