@@ -615,13 +615,13 @@ docBody += bodyP(
 // DATA AVAILABILITY & ACKNOWLEDGMENT (heading5)
 docBody += heading5("Data Availability");
 docBody += bodyP(
-  "Source code, benchmark runner (`scripts/wer_benchmark.mjs`), untuned small-model script (`scripts/eval_whisper_small_kz.mjs`), manifests, WER/acoustic logs, WebRTC recorder/metadata, verified survey CSV (`benchmarks/survey_responses_verified.csv`), synthesis ratings, and consent template (`Informed_Consent_Form_L-easy.pdf` and `.docx`) are archived at https://github.com/fixlinesh/audio-notes (tag v1.5-ieee2027); raw student audio is withheld.",
+  "Source code, benchmark runner (`scripts/wer_benchmark.mjs`), untuned small-model script (`scripts/eval_whisper_small_kz.mjs`), manifests, WER/acoustic logs, WebRTC recorder/metadata, verified survey CSV (`benchmarks/survey_responses_verified.csv`), synthesis ratings, and consent template (`Informed_Consent_Form_L-easy.pdf` and `.docx`) are archived at https://github.com/fixlinesh/audio-notes (tag v1.6-ieee2027); raw student audio is withheld.",
   { noFirstIndent: true },
 );
 
 docBody += heading5("Acknowledgment");
 docBody += bodyP(
-  "The authors thank the Astana IT University students who voluntarily participated in the anonymous survey and provided presentation scripts. The authors also thank Askhat Klenov and Zhibek Auelbek for their assistance with project development, testing, and internal synthesis evaluation. The authors used AI tools (Figma Make and AI coding assistants) for initial UI scaffolding, code assistance, language editing, and document build scripting; all experimental designs, data, analyses, and content were reviewed and verified by the authors.",
+  "The authors thank the Astana IT University students who voluntarily participated in the anonymous survey. The authors also thank Askhat Klenov and Zhibek Auelbek for their assistance with project testing and internal synthesis evaluation. The authors used Figma Make (2026) and Google Antigravity 2.0 (Gemini 4 Neon) for initial UI scaffolding and language editing; all experimental designs, data, analyses, and content were reviewed and verified by the authors.",
 );
 
 // REFERENCES (strictly <= 25: 23 refs ordered [1]..[23], all URLs with Accessed: Dec. 15, 2026.)
@@ -921,11 +921,11 @@ This study presented the proposed L-easy framework and an empirical evaluation o
 
 ## DATA AVAILABILITY
 
-Source code, benchmark runner (\`scripts/wer_benchmark.mjs\`), untuned small-model script (\`scripts/eval_whisper_small_kz.mjs\`), manifests, WER/acoustic logs, WebRTC recorder/metadata, verified survey CSV (\`benchmarks/survey_responses_verified.csv\`), synthesis ratings, and consent template (\`Informed_Consent_Form_L-easy.pdf\` and \`.docx\`) are archived at https://github.com/fixlinesh/audio-notes (tag v1.5-ieee2027); raw student audio is withheld.
+Source code, benchmark runner (\`scripts/wer_benchmark.mjs\`), untuned small-model script (\`scripts/eval_whisper_small_kz.mjs\`), manifests, WER/acoustic logs, WebRTC recorder/metadata, verified survey CSV (\`benchmarks/survey_responses_verified.csv\`), synthesis ratings, and consent template (\`Informed_Consent_Form_L-easy.pdf\` and \`.docx\`) are archived at https://github.com/fixlinesh/audio-notes (tag v1.6-ieee2027); raw student audio is withheld.
 
 ## ACKNOWLEDGMENT
 
-The authors thank the Astana IT University students who voluntarily participated in the anonymous survey and provided presentation scripts. The authors also thank Askhat Klenov and Zhibek Auelbek for their assistance with project development, testing, and internal synthesis evaluation. The authors used AI tools (Figma Make and AI coding assistants) for initial UI scaffolding, code assistance, language editing, and document build scripting; all experimental designs, data, analyses, and content were reviewed and verified by the authors.
+The authors thank the Astana IT University students who voluntarily participated in the anonymous survey. The authors also thank Askhat Klenov and Zhibek Auelbek for their assistance with project testing and internal synthesis evaluation. The authors used Figma Make (2026) and Google Antigravity 2.0 (Gemini 4 Neon) for initial UI scaffolding and language editing; all experimental designs, data, analyses, and content were reviewed and verified by the authors.
 
 ## REFERENCES
 
